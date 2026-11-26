@@ -1,24 +1,21 @@
-import { NavLink, Outlet } from 'react-router'
-import { useTranslation } from 'react-i18next'
+import { Outlet } from 'react-router'
+import { PublicFooter } from './public/public-footer'
+import { PublicHeader } from './public/public-header'
 
 export function PublicLayout() {
-  const { t } = useTranslation('common')
-
   return (
-    <div className="app-shell">
-      <header className="app-header">
-        <NavLink to="/" className="app-brand">
-          {t('app.name')}
-        </NavLink>
-        <nav aria-label="Main navigation" className="app-nav">
-          <NavLink to="/">{t('navigation.home')}</NavLink>
-          <NavLink to="/discover">{t('navigation.discover')}</NavLink>
-          <NavLink to="/auth/login">{t('navigation.login')}</NavLink>
-        </nav>
-      </header>
-      <main className="app-main">
+    <div className="flex min-h-screen flex-col">
+      <a
+        className="fixed start-4 top-[-4rem] z-50 rounded-md bg-primary px-4 py-2 text-primary-contrast focus:top-4"
+        href="#main-content"
+      >
+        تخطَّ إلى المحتوى الرئيسي
+      </a>
+      <PublicHeader />
+      <main id="main-content" className="flex-1">
         <Outlet />
       </main>
+      <PublicFooter />
     </div>
   )
 }

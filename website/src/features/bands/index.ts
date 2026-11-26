@@ -1,5 +1,0 @@
-export { BandsPage } from './pages/bands-page'
-export { BandCard } from './components/band-card'
-export { useBand, useBands } from './hooks/use-bands'
-export { bandsKeys } from './query-keys'
-export type { Band, BandsListParams } from './types'

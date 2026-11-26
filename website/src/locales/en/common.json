@@ -4,15 +4,26 @@
     "loading": "Loading...",
     "error": "Something went wrong",
     "retry": "Try again",
-    "notFound": "Page not found"
+    "notFound": "Page not found",
+    "skipToContent": "Skip to main content"
   },
   "navigation": {
     "home": "Home",
-    "discover": "Discover Bands",
+    "packages": "Ready-made packages",
+    "about": "About us",
+    "contact": "Contact us",
+    "designEvent": "Design an event",
     "dashboard": "Dashboard",
     "login": "Log in",
     "register": "Sign up",
-    "logout": "Log out"
+    "profile": "My profile",
+    "myReservations": "My bookings",
+    "primary": "Main navigation",
+    "quickLinks": "Quick links",
+    "usefulLinks": "Useful links",
+    "account": "Your account",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "actions": {
     "save": "Save",
@@ -21,5 +32,118 @@
     "delete": "Delete",
     "edit": "Edit",
     "search": "Search"
+  },
+  "footer": {
+    "description": "Browse live music bands and arrange bookings for events in Syria.",
+    "imageCredits": "Image credits",
+    "rights": "All rights reserved"
+  },
+  "home": {
+    "hero": {
+      "title": "Every celebration has its own character",
+      "subtitle": "From dabke and live singing to the smallest details, we help you plan a celebration that feels like you and brings your loved ones together.",
+      "cta": "Design your event",
+      "join": "Join us",
+      "imageAlt": "A music band performing at a wedding procession among guests"
+    },
+    "benefits": {
+      "title": "Platform benefits",
+      "schedule": "Flexible dates and secure booking",
+      "atmosphere": "Authentic, distinctive atmosphere",
+      "bands": "Trusted, professional bands",
+      "support": "Ongoing support and follow-up"
+    },
+    "options": {
+      "title": "How would you like to start?",
+      "alts": {
+        "oud": "Close-up of a musician playing the oud",
+        "dabke": "A troupe performing traditional dabke"
+      },
+      "design": {
+        "title": "Design",
+        "description": "Choose the band, performers and details that suit your event.",
+        "cta": "Design your event"
+      },
+      "packages": {
+        "title": "Ready-made packages",
+        "description": "Prepared packages for different event types, ready to browse.",
+        "cta": "Browse packages"
+      }
+    },
+    "assistance": {
+      "title": "Not sure? We can help",
+      "subtitle": "Tell us about your event and we will help you choose a suitable band or package.",
+      "cta": "Contact us"
+    },
+    "gallery": {
+      "title": "Wedding moments",
+      "label": "Wedding moments photo gallery",
+      "alts": {
+        "levantine": "A musician playing a traditional frame drum",
+        "jordanianDabke": "People dancing dabke",
+        "entrance": "A couple entering a wedding celebration",
+        "singer": "A singer performing on stage",
+        "drums": "A drummer performing live"
+      },
+      "captions": {
+        "levantine": "Levantine grace",
+        "jordanianDabke": "Jordanian dabke",
+        "entrance": "The entrance",
+        "singer": "Live singing",
+        "drums": "Drum performance"
+      }
+    },
+    "carousel": {
+      "previous": "Previous image",
+      "next": "Next image",
+      "position": "{{current}} of {{total}}"
+    }
+  },
+  "contact": {
+    "title": "Contact us",
+    "subtitle": "Use an available channel to ask about bands and bookings.",
+    "methods": {
+      "support": "Help and support",
+      "whatsapp": "WhatsApp",
+      "email": "Email"
+    },
+    "empty": "No contact channels have been configured yet. You can start by designing your event and choosing what suits you.",
+    "browse": "Design your event"
+  },
+  "packages": {
+    "title": "Ready-made packages",
+    "subtitle": "Packages and what each one includes will appear here.",
+    "empty": "Packages are not connected to platform data yet, so no packages or prices are shown here.",
+    "help": "Need help?"
+  },
+  "about": {
+    "title": "About us",
+    "subtitle": "Al-Daqqa connects event organisers and music bands in Syria.",
+    "body": "The platform helps visitors explore bands, compare what they offer, and send a booking request in clear steps. Public information is available without signing in.",
+    "browse": "Start designing your event"
+  },
+  "design": {
+    "title": "Design your event",
+    "subtitle": "Start arranging your event around the bands and details you choose.",
+    "integrationNotice": "The event designer is not connected to band data yet. You can browse packages or ask for help.",
+    "packages": "Browse packages",
+    "help": "Need help?"
+  },
+  "join": {
+    "title": "Join us",
+    "subtitle": "For bands and performers who want to join the platform.",
+    "integrationNotice": "Band and performer registration is not available yet. Send your enquiry through the contact page.",
+    "contact": "Send an enquiry"
+  },
+  "profile": {
+    "title": "My profile",
+    "subtitle": "Your account information and preferences.",
+    "integrationNotice": "Your profile details will appear here once this page is connected to your account."
+  },
+  "reservations": {
+    "title": "My bookings",
+    "subtitle": "Follow your booking requests in one place.",
+    "empty": "Your bookings will appear here once this page is connected to your account data.",
+    "browse": "Design your event"
   }
 }

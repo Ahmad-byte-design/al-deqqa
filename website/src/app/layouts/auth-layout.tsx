@@ -1,9 +1,10 @@
 import { Outlet } from 'react-router'
+import { appMainClass, appShellClass } from '@/shared/styles/classes'
 
 export function AuthLayout() {
   return (
-    <div className="app-shell app-shell--auth">
-      <main className="app-main">
+    <div className={appShellClass}>
+      <main className={appMainClass}>
         <Outlet />
       </main>
     </div>

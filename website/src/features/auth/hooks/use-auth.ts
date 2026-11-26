@@ -8,11 +8,10 @@ export interface UseAuthResult {
 
 /**
  * Authentication integration point.
- * Replace this implementation with the real auth state source
- * (cookie/session check, token store, /me query, etc.) once the backend strategy is known.
+ * Replace this with the real session/token/user query once the backend strategy
+ * is known. Until then guests are represented honestly as anonymous.
  */
 function getCurrentUser(): AuthUser | null {
-  // Integration point: replace with real auth state (session/cookie/token/user query).
   return null
 }
 
@@ -23,9 +22,6 @@ export function useAuth(): UseAuthResult {
   return {
     status,
     user,
-    hasRole: (role) => {
-      if (!user) return false
-      return user.roles.includes(role)
-    },
+    hasRole: (role) => (user ? user.roles.includes(role) : false),
   }
 }

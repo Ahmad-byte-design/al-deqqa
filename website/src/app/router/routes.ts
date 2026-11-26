@@ -1,0 +1,44 @@
+/** Public destinations shared by the router, public shell and homepage. */
+export const PUBLIC_ROUTES = {
+  home: '/',
+  about: '/about',
+  packages: '/packages',
+  contact: '/contact',
+  design: '/events/new',
+  join: '/join',
+  reservations: '/reservations',
+} as const
+
+export const PROFILE_ROUTES = {
+  customer: '/profile',
+} as const
+
+export const AUTH_ROUTES = {
+  login: '/auth/login',
+  register: '/auth/register',
+} as const
+
+export const PUBLIC_NAV_ITEMS = [
+  { to: PUBLIC_ROUTES.home, labelKey: 'navigation.home', end: true },
+  { to: PUBLIC_ROUTES.about, labelKey: 'navigation.about', end: false },
+  { to: PUBLIC_ROUTES.packages, labelKey: 'navigation.packages', end: false },
+] as const
+
+/** Preserve the page a visitor meant to reach when sign-in is required. */
+export function buildLoginUrl(returnTo: string): string {
+  return `${AUTH_ROUTES.login}?returnTo=${encodeURIComponent(returnTo)}`
+}
+
+/** Only internal absolute paths may be used as a post-login destination. */
+export function isSafeReturnTo(value: string | null): value is string {
+  return value !== null && value.startsWith('/') && !value.startsWith('//')
+}
+
+/**
+ * Customer profile is a placeholder until role-specific areas are implemented.
+ * Staff areas can still be mapped here once roles are available from the backend.
+ */
+export function getProfileRoute(): string {
+  // TODO(profile): accept the user and use roles to select a role-specific area.
+  return PROFILE_ROUTES.customer
+}
