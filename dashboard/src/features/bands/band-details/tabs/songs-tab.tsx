@@ -1,5 +1,5 @@
-import { EmptyState } from '@/components/empty-state'
 import { MusicIcon } from 'lucide-react'
+import { EmptyState } from '@/components/empty-state'
 
 export function SongsTab() {
   return (

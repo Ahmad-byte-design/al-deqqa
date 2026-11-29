@@ -20,7 +20,7 @@ export function Dashboard() {
             مرحباً بك في لوحة تحكم منصة علدقة
           </p>
         </div>
-        
+
         <div className='flex min-h-[400px] items-center justify-center rounded-md border border-dashed'>
           <div className='flex flex-col items-center gap-2 text-center'>
             <p className='text-sm text-muted-foreground'>

@@ -1,5 +1,5 @@
-import { EmptyState } from '@/components/empty-state'
 import { Image } from 'lucide-react'
+import { EmptyState } from '@/components/empty-state'
 
 export function MediaTab() {
   return (

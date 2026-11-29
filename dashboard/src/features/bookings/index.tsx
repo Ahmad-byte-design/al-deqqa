@@ -1,12 +1,11 @@
 // BLOCKED-BY-BACKEND: the contract has no admin list endpoint for bookings (nor approve/reject/complete status change). See docs/band-booking-api-bands-updated.yaml.
-
+import { CalendarCheck } from 'lucide-react'
+import { EmptyState } from '@/components/empty-state'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
 import { ThemeSwitch } from '@/components/theme-switch'
-import { EmptyState } from '@/components/empty-state'
-import { CalendarCheck } from 'lucide-react'
 
 export function Bookings() {
   return (

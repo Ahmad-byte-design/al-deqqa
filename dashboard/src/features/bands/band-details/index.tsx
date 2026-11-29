@@ -1,17 +1,17 @@
 import { Link } from '@tanstack/react-router'
 import { ArrowRight } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Header } from '@/components/layout/header'
 import { Main } from '@/components/layout/main'
 import { ProfileDropdown } from '@/components/profile-dropdown'
 import { Search } from '@/components/search'
 import { ThemeSwitch } from '@/components/theme-switch'
-import { Button } from '@/components/ui/button'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { PackagesTab } from './tabs/packages-tab'
 import { AddonsTab } from './tabs/addons-tab'
 import { MediaTab } from './tabs/media-tab'
-import { SongsTab } from './tabs/songs-tab'
+import { PackagesTab } from './tabs/packages-tab'
 import { ReviewsTab } from './tabs/reviews-tab'
+import { SongsTab } from './tabs/songs-tab'
 
 export function BandDetails() {
   return (
@@ -32,9 +32,7 @@ export function BandDetails() {
           </Button>
 
           <div className='mb-4 flex flex-col gap-2'>
-            <h1 className='text-2xl font-bold tracking-tight'>
-              تفاصيل الفرقة
-            </h1>
+            <h1 className='text-2xl font-bold tracking-tight'>تفاصيل الفرقة</h1>
             <p className='text-muted-foreground'>
               إدارة محتوى الفرقة والباقات والإضافات
             </p>

@@ -18,7 +18,6 @@ import { routeTree } from './routeTree.gen'
 // Styles
 import './styles/index.css'
 
-
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
