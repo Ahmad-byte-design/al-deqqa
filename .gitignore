@@ -32,3 +32,12 @@ dist-ssr
 # Vitest artifacts (browser screenshots/attachments)
 **/__screenshots__/
 .vitest-attachments/
+
+./website/node_modules
+./dashboard/node_modules
+
+./website/dist
+./dashboard/dist
+
+./website/.env
+./dashboard/.env
