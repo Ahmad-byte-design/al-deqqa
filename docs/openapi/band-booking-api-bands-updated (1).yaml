@@ -382,10 +382,13 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/Song'
+        '404':
+          $ref: '#/components/responses/NotFound'
     post:
-      tags: [Band Content]
+      tags: [Bands]
+      security: []
       summary: Add a song to a band's library
-      description: Admin only.
+      description: Public endpoint. A visitor can add a song to the selected band's song library without logging in. The performanceTypeId must belong to the band identified by bandId.
       parameters:
         - $ref: '#/components/parameters/BandId'
       requestBody:
@@ -401,23 +404,10 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Song'
-
-  /bands/{bandId}/songs/{songId}:
-    delete:
-      tags: [Band Content]
-      summary: Remove a song from a band's library
-      description: Admin only.
-      parameters:
-        - $ref: '#/components/parameters/BandId'
-        - name: songId
-          in: path
-          required: true
-          schema:
-            type: string
-            format: uuid
-      responses:
-        '204':
-          description: Song removed
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
 
   /bands/{bandId}/addons:
     get:
@@ -1200,7 +1190,29 @@ components:
             performanceTypes:
               type: array
               items:
-                $ref: '#/components/schemas/Lookup'
+                $ref: '#/components/schemas/PerformanceType'
+
+    BandListItem:
+      allOf:
+        - $ref: '#/components/schemas/Band'
+        - type: object
+          properties:
+            performanceTypes:
+              type: array
+              items:
+                $ref: '#/components/schemas/PerformanceType'
+
+    PerformanceType:
+      type: object
+      required: [id, name, description]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        description:
+          type: string
 
     PaginatedBands:
       type: object
@@ -1209,7 +1221,7 @@ components:
         items:
           type: array
           items:
-            $ref: '#/components/schemas/Band'
+            $ref: '#/components/schemas/BandListItem'
         page:
           type: integer
         limit:
@@ -1320,25 +1332,30 @@ components:
 
     Song:
       type: object
-      required: [id, bandId, title]
+      required: [id, title, performanceTypeId, performanceTypeName]
       properties:
         id:
           type: string
           format: uuid
-        bandId:
-          type: string
-          format: uuid
         title:
           type: string
           maxLength: 150
+        performanceTypeId:
+          type: string
+          format: uuid
+        performanceTypeName:
+          type: string
 
     SongInput:
       type: object
-      required: [title]
+      required: [title, performanceTypeId]
       properties:
         title:
           type: string
           maxLength: 150
+        performanceTypeId:
+          type: string
+          format: uuid
 
     BandAddon:
       type: object
