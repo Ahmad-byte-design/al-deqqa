@@ -1,133 +1,93 @@
-# Shadcn Admin Dashboard
+# لوحة تحكم علدقة
 
-Admin Dashboard UI crafted with Shadcn and Vite. Built with responsiveness and accessibility in mind.
+لوحة التحكم الإدارية لمنصة حجز الفرق الفنية الشامية (أعراس شامية، دبكات، فرق موسيقية).
 
-![alt text](public/images/shadcn-admin.png)
+## المزايا
 
-I've been creating dashboard UIs at work and for my personal projects. I always wanted to make a reusable collection of dashboard UI for future projects; and here it is now. While I've created a few custom components, some of the code is directly adapted from ShadcnUI examples.
+- **إدارة الفرق**: عرض الفرق الفنية، تعديل الحالة (نشط/معطل)
+- **الباقات والإضافات**: إدارة باقات وإضافات الفرق
+- **الوسائط**: إدارة صور وفيديوهات الفرق
+- **الحجوزات**: متابعة حجوزات العملاء
+- **العملاء**: إدارة حسابات المستخدمين
+- **المدفوعات**: متابعة المعاملات المالية
+- **الإعدادات**: إدارة الملف الشخصي ومظهر اللوحة
 
-> This is not a starter project (template) though. I'll probably make one in the future.
+## التقنيات
 
-## Features
+- **React 19** + **TypeScript** + **Vite 8**
+- **Tailwind CSS 4** + **shadcn/ui** (RTL فقط)
+- **TanStack Router** للتوجيه
+- **TanStack Query** للبيانات
+- **TanStack Table** للجداول
+- **Zustand** لإدارة الحالة
+- **React Hook Form** + **Zod** للنماذج
+- **Axios** للاتصال بالـ API
 
-- Light/dark mode
-- Responsive
-- Accessible
-- With built-in Sidebar component
-- Global search command
-- 10+ pages
-- Extra custom components
-- RTL support
-
-<details>
-<summary>Customized Components (click to expand)</summary>
-
-This project uses Shadcn UI components, but some have been slightly modified for better RTL (Right-to-Left) support and other improvements. These customized components differ from the original Shadcn UI versions.
-
-If you want to update components using the Shadcn CLI (e.g., `npx shadcn@latest add <component>`), it's generally safe for non-customized components. For the listed customized ones, you may need to manually merge changes to preserve the project's modifications and avoid overwriting RTL support or other updates.
-
-> If you don't require RTL support, you can safely update the 'RTL Updated Components' via the Shadcn CLI, as these changes are primarily for RTL compatibility. The 'Modified Components' may have other customizations to consider.
-
-### Modified Components
-
-- scroll-area
-- sonner
-- separator
-
-### RTL Updated Components
-
-- alert-dialog
-- calendar
-- command
-- dialog
-- dropdown-menu
-- select
-- table
-- sheet
-- sidebar
-- switch
-
-**Notes:**
-
-- **Modified Components**: These have general updates, potentially including RTL adjustments.
-- **RTL Updated Components**: These have specific changes for RTL language support (e.g., layout, positioning).
-- For implementation details, check the source files in `src/components/ui/`.
-- All other Shadcn UI components in the project are standard and can be safely updated via the CLI.
-
-</details>
-
-## Tech Stack
-
-**UI:** [ShadcnUI](https://ui.shadcn.com) (TailwindCSS + RadixUI)
-
-**Build Tool:** [Vite](https://vitejs.dev/)
-
-**Routing:** [TanStack Router](https://tanstack.com/router/latest)
-
-**Type Checking:** [TypeScript](https://www.typescriptlang.org/)
-
-**Linting/Formatting:** [ESLint](https://eslint.org/) & [Prettier](https://prettier.io/)
-
-**Icons:** [Lucide Icons](https://lucide.dev/icons/), [Tabler Icons](https://tabler.io/icons) (Brand icons only)
-
-**Auth (partial):** [Clerk](https://go.clerk.com/GttUAaK)
-
-## Run Locally
-
-Clone the project
+## التثبيت
 
 ```bash
-  git clone https://github.com/satnaing/shadcn-admin.git
+npm install
 ```
 
-Go to the project directory
+## ملف البيئة
+
+انسخ `.env.example` إلى `.env` وعدّل المتغيرات:
+
+```
+VITE_API_BASE_URL=http://localhost:8000/api/v1
+```
+
+## التشغيل
+
+### بيئة التطوير
 
 ```bash
-  cd shadcn-admin
+npm run dev
 ```
 
-Install dependencies
+الموقع سيعمل على: `http://localhost:5173`
+
+### بناء الإنتاج
 
 ```bash
-  pnpm install
+npm run build
 ```
 
-Start the server
+### معاينة البناء
 
 ```bash
-  pnpm run dev
+npm run preview
 ```
 
-## Sponsoring this project ❤️
+## الأوامر الأخرى
 
-If you find this project helpful or use this in your own work, consider [sponsoring me](https://github.com/sponsors/satnaing) to support development and maintenance. You can [buy me a coffee](https://buymeacoffee.com/satnaing) as well. Don’t worry, every penny helps. Thank you! 🙏
+```bash
+npm run lint       # فحص الكود
+npm run format     # تنسيق الكود
+npm run test       # تشغيل الاختبارات
+npm run knip       # فحص الملفات غير المستخدمة
+```
 
-For questions or sponsorship inquiries, feel free to reach out at [satnaingdev@gmail.com](mailto:satnaingdev@gmail.com).
+## البنية
 
-### Current Sponsors
+```
+src/
+  ├── components/       مكونات قابلة لإعادة الاستخدام
+  ├── config/          إعدادات التطبيق (env, fonts)
+  ├── context/         سياقات React (theme, layout, font, direction)
+  ├── features/        المزايا الرئيسية (auth, bands, bookings, customers, payments, settings, dashboard)
+  ├── hooks/           React hooks مخصصة
+  ├── lib/             أدوات مساعدة (api, utils)
+  ├── routes/          صفحات TanStack Router
+  ├── stores/          مخازن Zustand (auth-store)
+  ├── styles/          ملفات CSS عامة
+  └── types/           أنواع TypeScript المشتركة
+```
 
-<table>
-  <tr>
-    <td align="center" width="140">
-      <a href="https://www.shadcnblocks.com/admin-dashboard">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset=".github/assets/sponsors/shadcnblocks-white.svg">
-          <img src=".github/assets/sponsors/shadcnblocks.svg" alt="" height="64">
-        </picture>
-        <br>
-        <b>Shadcnblocks</b>
-      </a>
-    </td>
-    <td align="center" width="140">
-      <a href="mailto:satnaingdev@gmail.com?subject=shadcn-admin%20sponsorship">Your logo here</a>
-    </td>
-  </tr>
-</table>
+## الاستضافة
 
-## Author
+تم تكوين المشروع للاستضافة على **Vercel**. ملف `vercel.json` يحتوي على إعدادات SPA rewrite.
 
-Crafted with 🤍 by [@satnaing](https://github.com/satnaing)
+## الترخيص
 
-## License
-
-Licensed under the [MIT License](https://choosealicense.com/licenses/mit/)
+MIT - مع الشكر لمشروع [shadcn-admin](https://github.com/satnaing/shadcn-admin) الأصلي.
