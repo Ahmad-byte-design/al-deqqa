@@ -1,4 +1,4 @@
-import { StrictMode } from 'react'
+import { StrictMode, useEffect, useState } from 'react'
 import ReactDOM from 'react-dom/client'
 import { AxiosError } from 'axios'
 import {
@@ -9,7 +9,10 @@ import {
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { useAuthStore } from '@/stores/auth-store'
+import { setUnauthorizedHandler, getErrorMessage } from '@/lib/api'
 import { handleServerError } from '@/lib/handle-server-error'
+import { refresh, getMe } from '@/features/auth/api/auth.api'
+import { sanitizeRedirect } from '@/lib/sanitize-redirect'
 import { DirectionProvider } from './context/direction-provider'
 import { FontProvider } from './context/font-provider'
 import { ThemeProvider } from './context/theme-provider'
@@ -22,11 +25,7 @@ const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       retry: (failureCount, error) => {
-        // eslint-disable-next-line no-console
-        if (import.meta.env.DEV) console.log({ failureCount, error })
-
-        if (failureCount >= 0 && import.meta.env.DEV) return false
-        if (failureCount > 3 && import.meta.env.PROD) return false
+        if (failureCount > 3) return false
 
         return !(
           error instanceof AxiosError &&
@@ -34,38 +33,19 @@ const queryClient = new QueryClient({
         )
       },
       refetchOnWindowFocus: import.meta.env.PROD,
-      staleTime: 10 * 1000, // 10s
+      staleTime: 10 * 1000,
     },
     mutations: {
       onError: (error) => {
         handleServerError(error)
-
-        if (error instanceof AxiosError) {
-          if (error.response?.status === 304) {
-            toast.error('Content not modified!')
-          }
-        }
       },
     },
   },
   queryCache: new QueryCache({
     onError: (error) => {
       if (error instanceof AxiosError) {
-        if (error.response?.status === 401) {
-          toast.error('Session expired!')
-          useAuthStore.getState().auth.reset()
-          const redirect = `${router.history.location.href}`
-          router.navigate({ to: '/sign-in', search: { redirect } })
-        }
-        if (error.response?.status === 500) {
-          toast.error('Internal Server Error!')
-          // Only navigate to error page in production to avoid disrupting HMR in development
-          if (import.meta.env.PROD) {
-            router.navigate({ to: '/500' })
-          }
-        }
         if (error.response?.status === 403) {
-          // router.navigate("/forbidden", { replace: true });
+          toast.error('ليس لديك صلاحية لتنفيذ هذا الإجراء')
         }
       }
     },
@@ -75,7 +55,7 @@ const queryClient = new QueryClient({
 // Create a new router instance
 const router = createRouter({
   routeTree,
-  context: { queryClient },
+  context: { queryClient, authStore: useAuthStore },
   defaultPreload: 'intent',
   defaultPreloadStaleTime: 0,
 })
@@ -85,6 +65,71 @@ declare module '@tanstack/react-router' {
   interface Register {
     router: typeof router
   }
+}
+
+// Set up unauthorized handler for the API client
+setUnauthorizedHandler(() => {
+  const currentPath = window.location.pathname + window.location.search
+  toast.error('انتهت الجلسة، الرجاء تسجيل الدخول مجددًا')
+  router.navigate({
+    to: '/sign-in',
+    search: { redirect: sanitizeRedirect(currentPath) },
+  })
+})
+
+// Bootstrap component: handles initial auth state
+function AppBootstrap({ children }: { children: React.ReactNode }) {
+  const [isBootstrapping, setIsBootstrapping] = useState(true)
+  const { refreshToken, setSession, setStatus, reset } = useAuthStore()
+
+  useEffect(() => {
+    async function bootstrap() {
+      if (!refreshToken) {
+        setStatus('unauthenticated')
+        setIsBootstrapping(false)
+        return
+      }
+
+      try {
+        setStatus('loading')
+
+        // Refresh tokens
+        const tokens = await refresh(refreshToken)
+        
+        // Get user info
+        const user = await getMe()
+
+        // Admin-only check
+        if (user.role !== 'admin') {
+          reset()
+          toast.error('هذا الحساب لا يملك صلاحية الوصول إلى لوحة التحكم')
+          setIsBootstrapping(false)
+          return
+        }
+
+        setSession({ ...tokens, user })
+      } catch (error) {
+        const message = getErrorMessage(error)
+        // eslint-disable-next-line no-console
+        console.warn('Bootstrap failed:', message)
+        reset()
+      } finally {
+        setIsBootstrapping(false)
+      }
+    }
+
+    bootstrap()
+  }, []) // Run once on mount
+
+  if (isBootstrapping) {
+    return (
+      <div className='flex min-h-screen items-center justify-center'>
+        <div className='animate-spin rounded-full size-8 border-b-2 border-primary' />
+      </div>
+    )
+  }
+
+  return <>{children}</>
 }
 
 // Render the app
@@ -97,7 +142,9 @@ if (!rootElement.innerHTML) {
         <ThemeProvider>
           <FontProvider>
             <DirectionProvider>
-              <RouterProvider router={router} />
+              <AppBootstrap>
+                <RouterProvider router={router} />
+              </AppBootstrap>
             </DirectionProvider>
           </FontProvider>
         </ThemeProvider>

@@ -6,10 +6,14 @@ import { Toaster } from '@/components/ui/sonner'
 import { NavigationProgress } from '@/components/navigation-progress'
 import { GeneralError } from '@/features/errors/general-error'
 import { NotFoundError } from '@/features/errors/not-found-error'
+import type { useAuthStore } from '@/stores/auth-store'
 
-export const Route = createRootRouteWithContext<{
+interface RouterContext {
   queryClient: QueryClient
-}>()({
+  authStore: typeof useAuthStore
+}
+
+export const Route = createRootRouteWithContext<RouterContext>()({
   component: () => {
     return (
       <>
