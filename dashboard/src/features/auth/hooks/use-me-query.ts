@@ -10,12 +10,10 @@ export function useMeQuery() {
     queryKey: ['auth', 'me'],
     queryFn: async () => {
       const user = await getMe()
-      
+
       // Admin-only check
       if (user.role !== 'admin') {
-        throw new Error(
-          'هذا الحساب لا يملك صلاحية الوصول إلى لوحة التحكم'
-        )
+        throw new Error('هذا الحساب لا يملك صلاحية الوصول إلى لوحة التحكم')
       }
 
       setUser(user)

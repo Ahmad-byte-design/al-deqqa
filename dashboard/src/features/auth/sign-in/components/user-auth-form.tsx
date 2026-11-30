@@ -3,10 +3,10 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useNavigate, useSearch } from '@tanstack/react-router'
 import { Loader2, LogIn } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { toast } from 'sonner'
 import { getErrorMessage } from '@/lib/api'
 import { sanitizeRedirect } from '@/lib/sanitize-redirect'
-import { useLoginMutation } from '@/features/auth/hooks'
+import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -18,7 +18,7 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/password-input'
-import { toast } from 'sonner'
+import { useLoginMutation } from '@/features/auth/hooks'
 
 const formSchema = z.object({
   email: z.string().email({ message: 'الرجاء إدخال بريد إلكتروني صحيح' }),
@@ -45,7 +45,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
   async function onSubmit(data: z.infer<typeof formSchema>) {
     try {
       await loginMutation.mutateAsync(data)
-      
+
       // Navigate to redirect or home
       const redirectPath = sanitizeRedirect(search.redirect)
       navigate({ to: redirectPath })

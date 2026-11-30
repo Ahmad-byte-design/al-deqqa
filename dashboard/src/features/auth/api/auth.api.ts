@@ -1,4 +1,3 @@
-import { apiClient } from '@/lib/api'
 import type {
   LoginRequest,
   AuthResponse,
@@ -6,6 +5,7 @@ import type {
   User,
   UpdateProfileRequest,
 } from '@/types'
+import { apiClient } from '@/lib/api'
 
 export async function login(credentials: LoginRequest): Promise<AuthResponse> {
   const { data } = await apiClient.post<AuthResponse>(
@@ -37,9 +37,7 @@ export async function getMe(): Promise<User> {
   return data
 }
 
-export async function updateMe(
-  updates: UpdateProfileRequest
-): Promise<User> {
+export async function updateMe(updates: UpdateProfileRequest): Promise<User> {
   const { data } = await apiClient.patch<User>('/users/me', updates)
   return data
 }

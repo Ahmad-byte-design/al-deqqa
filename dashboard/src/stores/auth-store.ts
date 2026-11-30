@@ -1,5 +1,5 @@
-import { create } from 'zustand'
 import type { User, AuthResponse, TokenPair } from '@/types'
+import { create } from 'zustand'
 
 const REFRESH_TOKEN_KEY = 'aldeqqa_refresh_token'
 

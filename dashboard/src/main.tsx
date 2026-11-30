@@ -11,8 +11,8 @@ import { toast } from 'sonner'
 import { useAuthStore } from '@/stores/auth-store'
 import { setUnauthorizedHandler, getErrorMessage } from '@/lib/api'
 import { handleServerError } from '@/lib/handle-server-error'
-import { refresh, getMe } from '@/features/auth/api/auth.api'
 import { sanitizeRedirect } from '@/lib/sanitize-redirect'
+import { refresh, getMe } from '@/features/auth/api/auth.api'
 import { DirectionProvider } from './context/direction-provider'
 import { FontProvider } from './context/font-provider'
 import { ThemeProvider } from './context/theme-provider'
@@ -95,7 +95,7 @@ function AppBootstrap({ children }: { children: React.ReactNode }) {
 
         // Refresh tokens
         const tokens = await refresh(refreshToken)
-        
+
         // Get user info
         const user = await getMe()
 
@@ -124,7 +124,7 @@ function AppBootstrap({ children }: { children: React.ReactNode }) {
   if (isBootstrapping) {
     return (
       <div className='flex min-h-screen items-center justify-center'>
-        <div className='animate-spin rounded-full size-8 border-b-2 border-primary' />
+        <div className='size-8 animate-spin rounded-full border-b-2 border-primary' />
       </div>
     )
   }
