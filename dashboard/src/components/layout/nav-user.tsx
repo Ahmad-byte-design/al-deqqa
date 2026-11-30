@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { BadgeCheck, ChevronsUpDown, LogOut, Settings } from 'lucide-react'
+import { useAuthStore } from '@/stores/auth-store'
 import useDialogState from '@/hooks/use-dialog-state'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import {
@@ -27,9 +28,21 @@ type NavUserProps = {
   }
 }
 
-export function NavUser({ user }: NavUserProps) {
+function getInitials(fullName: string): string {
+  if (!fullName) return 'AD'
+  const parts = fullName.trim().split(/\s+/)
+  if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase()
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+}
+
+export function NavUser({ user: _user }: NavUserProps) {
   const { isMobile } = useSidebar()
   const [open, setOpen] = useDialogState()
+  const authUser = useAuthStore((state) => state.user)
+
+  const displayName = authUser?.fullName || 'المسؤول'
+  const displayEmail = authUser?.email || 'admin@example.com'
+  const initials = getInitials(displayName)
 
   return (
     <>
@@ -41,19 +54,15 @@ export function NavUser({ user }: NavUserProps) {
                 size='lg'
                 className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
               >
-                <Avatar className='h-8 w-8 rounded-lg'>
-                  <AvatarImage src={user.avatar} alt={user.name} />
+                <Avatar className='size-8 rounded-lg'>
+                  <AvatarImage src={_user.avatar} alt={displayName} />
                   <AvatarFallback className='rounded-lg'>
-                    المسؤول
+                    {initials}
                   </AvatarFallback>
                 </Avatar>
                 <div className='grid flex-1 text-start text-sm leading-tight'>
-                  <span className='truncate font-semibold'>
-                    {user.name || 'المسؤول'}
-                  </span>
-                  <span className='truncate text-xs'>
-                    {user.email || 'admin@example.com'}
-                  </span>
+                  <span className='truncate font-semibold'>{displayName}</span>
+                  <span className='truncate text-xs'>{displayEmail}</span>
                 </div>
                 <ChevronsUpDown className='ms-auto size-4' />
               </SidebarMenuButton>
@@ -66,19 +75,17 @@ export function NavUser({ user }: NavUserProps) {
             >
               <DropdownMenuLabel className='p-0 font-normal'>
                 <div className='flex items-center gap-2 px-1 py-1.5 text-start text-sm'>
-                  <Avatar className='h-8 w-8 rounded-lg'>
-                    <AvatarImage src={user.avatar} alt={user.name} />
+                  <Avatar className='size-8 rounded-lg'>
+                    <AvatarImage src={_user.avatar} alt={displayName} />
                     <AvatarFallback className='rounded-lg'>
-                      المسؤول
+                      {initials}
                     </AvatarFallback>
                   </Avatar>
                   <div className='grid flex-1 text-start text-sm leading-tight'>
                     <span className='truncate font-semibold'>
-                      {user.name || 'المسؤول'}
+                      {displayName}
                     </span>
-                    <span className='truncate text-xs'>
-                      {user.email || 'admin@example.com'}
-                    </span>
+                    <span className='truncate text-xs'>{displayEmail}</span>
                   </div>
                 </div>
               </DropdownMenuLabel>
@@ -93,7 +100,7 @@ export function NavUser({ user }: NavUserProps) {
                 <DropdownMenuItem asChild>
                   <Link to='/settings/appearance'>
                     <Settings />
-                    المظهر
+                    الإعدادات
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuGroup>

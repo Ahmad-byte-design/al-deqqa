@@ -1,4 +1,3 @@
-import { clearCookies } from '@/test-utils/cookies'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 async function importAuthStore() {
@@ -7,70 +6,61 @@ async function importAuthStore() {
 }
 
 const sampleUser = {
-  accountNo: 'ACC-1',
+  id: 'uuid-1',
+  fullName: 'Test User',
   email: 'user@example.com',
-  role: ['user'],
-  exp: 1_700_000_000,
+  phone: null,
+  role: 'user' as const,
+}
+
+const sampleAuthResponse = {
+  user: sampleUser,
+  accessToken: 'access-token',
+  refreshToken: 'refresh-token',
 }
 
 describe('useAuthStore', () => {
   beforeEach(() => {
-    clearCookies()
+    localStorage.clear()
     vi.resetModules()
   })
 
-  it('starts with an empty access token when nothing is persisted', async () => {
+  it('starts with null tokens when nothing is persisted', async () => {
     const useAuthStore = await importAuthStore()
 
-    expect(useAuthStore.getState().auth.accessToken).toBe('')
-    expect(useAuthStore.getState().auth.user).toBeNull()
+    expect(useAuthStore.getState().accessToken).toBeNull()
+    expect(useAuthStore.getState().user).toBeNull()
+    expect(useAuthStore.getState().status).toBe('idle')
   })
 
-  it('persists access token so a new store instance reads it back', async () => {
+  it('persists only refresh token to localStorage', async () => {
     const useAuthStore = await importAuthStore()
-    useAuthStore.getState().auth.setAccessToken('session-token')
+    useAuthStore.getState().setSession(sampleAuthResponse)
 
-    vi.resetModules()
-    const useAuthStoreAfterReload = await importAuthStore()
-
-    expect(useAuthStoreAfterReload.getState().auth.accessToken).toBe(
-      'session-token'
-    )
+    expect(localStorage.getItem('aldeqqa_refresh_token')).toBe('refresh-token')
+    expect(useAuthStore.getState().accessToken).toBe('access-token')
+    expect(useAuthStore.getState().refreshToken).toBe('refresh-token')
   })
 
-  it('clears persisted access token when resetAccessToken is used', async () => {
+  it('reads refresh token from localStorage on mount', async () => {
+    localStorage.setItem('aldeqqa_refresh_token', 'stored-refresh')
+
     const useAuthStore = await importAuthStore()
-    useAuthStore.getState().auth.setAccessToken('to-clear')
-    useAuthStore.getState().auth.resetAccessToken()
 
-    vi.resetModules()
-    const useAuthStoreAfterReload = await importAuthStore()
-
-    expect(useAuthStoreAfterReload.getState().auth.accessToken).toBe('')
+    expect(useAuthStore.getState().refreshToken).toBe('stored-refresh')
+    expect(useAuthStore.getState().accessToken).toBeNull() // Memory only
   })
 
-  it('updates the signed-in user via setUser', async () => {
+  it('reset clears everything including localStorage', async () => {
     const useAuthStore = await importAuthStore()
+    useAuthStore.getState().setSession(sampleAuthResponse)
 
-    useAuthStore.getState().auth.setUser({ ...sampleUser })
+    useAuthStore.getState().reset()
 
-    expect(useAuthStore.getState().auth.user).toEqual(sampleUser)
-  })
-
-  it('reset clears user and access token and drops persistence', async () => {
-    const useAuthStore = await importAuthStore()
-    useAuthStore.getState().auth.setAccessToken('will-be-cleared')
-    useAuthStore.getState().auth.setUser({ ...sampleUser })
-
-    useAuthStore.getState().auth.reset()
-
-    expect(useAuthStore.getState().auth.user).toBeNull()
-    expect(useAuthStore.getState().auth.accessToken).toBe('')
-
-    vi.resetModules()
-    const useAuthStoreAfterReload = await importAuthStore()
-
-    expect(useAuthStoreAfterReload.getState().auth.user).toBeNull()
-    expect(useAuthStoreAfterReload.getState().auth.accessToken).toBe('')
+    expect(useAuthStore.getState().user).toBeNull()
+    expect(useAuthStore.getState().accessToken).toBeNull()
+    expect(useAuthStore.getState().refreshToken).toBeNull()
+    expect(useAuthStore.getState().status).toBe('unauthenticated')
+    expect(localStorage.getItem('aldeqqa_refresh_token')).toBeNull()
   })
 })
