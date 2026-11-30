@@ -1,53 +1,88 @@
 import { create } from 'zustand'
-import { getCookie, setCookie, removeCookie } from '@/lib/cookies'
+import type { User, AuthResponse, TokenPair } from '@/types'
 
-const ACCESS_TOKEN = 'aldeqqa_access_token'
+const REFRESH_TOKEN_KEY = 'aldeqqa_refresh_token'
 
-interface AuthUser {
-  accountNo: string
-  email: string
-  role: string[]
-  exp: number
-}
+type AuthStatus = 'idle' | 'loading' | 'authenticated' | 'unauthenticated'
 
 interface AuthState {
-  auth: {
-    user: AuthUser | null
-    setUser: (user: AuthUser | null) => void
-    accessToken: string
-    setAccessToken: (accessToken: string) => void
-    resetAccessToken: () => void
-    reset: () => void
+  user: User | null
+  accessToken: string | null
+  refreshToken: string | null
+  status: AuthStatus
+  setSession: (data: AuthResponse | TokenPair) => void
+  setUser: (user: User | null) => void
+  setStatus: (status: AuthStatus) => void
+  reset: () => void
+}
+
+function getRefreshTokenFromStorage(): string | null {
+  if (typeof window === 'undefined') return null
+  try {
+    return localStorage.getItem(REFRESH_TOKEN_KEY)
+  } catch {
+    return null
   }
 }
 
-export const useAuthStore = create<AuthState>()((set) => {
-  const cookieState = getCookie(ACCESS_TOKEN)
-  const initToken = cookieState ? JSON.parse(cookieState) : ''
-  return {
-    auth: {
-      user: null,
-      setUser: (user) =>
-        set((state) => ({ ...state, auth: { ...state.auth, user } })),
-      accessToken: initToken,
-      setAccessToken: (accessToken) =>
-        set((state) => {
-          setCookie(ACCESS_TOKEN, JSON.stringify(accessToken))
-          return { ...state, auth: { ...state.auth, accessToken } }
-        }),
-      resetAccessToken: () =>
-        set((state) => {
-          removeCookie(ACCESS_TOKEN)
-          return { ...state, auth: { ...state.auth, accessToken: '' } }
-        }),
-      reset: () =>
-        set((state) => {
-          removeCookie(ACCESS_TOKEN)
-          return {
-            ...state,
-            auth: { ...state.auth, user: null, accessToken: '' },
-          }
-        }),
-    },
+function saveRefreshToken(token: string) {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.setItem(REFRESH_TOKEN_KEY, token)
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error('Failed to save refresh token:', error)
   }
-})
+}
+
+function removeRefreshToken() {
+  if (typeof window === 'undefined') return
+  try {
+    localStorage.removeItem(REFRESH_TOKEN_KEY)
+  } catch (error) {
+    // eslint-disable-next-line no-console
+    console.error('Failed to remove refresh token:', error)
+  }
+}
+
+export const useAuthStore = create<AuthState>()((set) => ({
+  user: null,
+  accessToken: null,
+  refreshToken: getRefreshTokenFromStorage(),
+  status: 'idle',
+
+  setSession: (data) => {
+    const user = 'user' in data ? data.user : null
+    const accessToken = data.accessToken
+    const refreshToken = data.refreshToken
+
+    saveRefreshToken(refreshToken)
+
+    set({
+      user,
+      accessToken,
+      refreshToken,
+      status: user ? 'authenticated' : 'unauthenticated',
+    })
+  },
+
+  setUser: (user) => set({ user }),
+
+  setStatus: (status) => set({ status }),
+
+  reset: () => {
+    removeRefreshToken()
+    set({
+      user: null,
+      accessToken: null,
+      refreshToken: null,
+      status: 'unauthenticated',
+    })
+  },
+}))
+
+// Expose store globally for the API client
+if (typeof window !== 'undefined') {
+  ;(window as unknown as { __authStore: typeof useAuthStore }).__authStore =
+    useAuthStore
+}
