@@ -2,8 +2,12 @@ import { useState } from 'react'
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useNavigate, useSearch } from '@tanstack/react-router'
 import { Loader2, LogIn } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { getErrorMessage } from '@/lib/api'
+import { sanitizeRedirect } from '@/lib/sanitize-redirect'
+import { useLoginMutation } from '@/features/auth/hooks'
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -15,13 +19,11 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/password-input'
+import { toast } from 'sonner'
 
 const formSchema = z.object({
   email: z.string().email({ message: 'الرجاء إدخال بريد إلكتروني صحيح' }),
-  password: z
-    .string()
-    .min(1, 'الرجاء إدخال كلمة المرور')
-    .min(6, 'يجب أن تحتوي كلمة المرور على 6 أحرف على الأقل'),
+  password: z.string().min(1, 'الرجاء إدخال كلمة المرور'),
 })
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLFormElement> {
@@ -29,7 +31,9 @@ interface UserAuthFormProps extends React.HTMLAttributes<HTMLFormElement> {
 }
 
 export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
-  const [isLoading, setIsLoading] = useState(false)
+  const navigate = useNavigate()
+  const search = useSearch({ from: '/(auth)/sign-in' })
+  const loginMutation = useLoginMutation()
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -39,12 +43,17 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
     },
   })
 
-  function onSubmit(data: z.infer<typeof formSchema>) {
-    setIsLoading(true)
-    // TODO (Step 2): implement actual login with API
-    // eslint-disable-next-line no-console
-    console.log('Sign in attempt:', data)
-    setIsLoading(false)
+  async function onSubmit(data: z.infer<typeof formSchema>) {
+    try {
+      await loginMutation.mutateAsync(data)
+      
+      // Navigate to redirect or home
+      const redirectPath = sanitizeRedirect(search.redirect)
+      navigate({ to: redirectPath })
+    } catch (error) {
+      const message = getErrorMessage(error)
+      toast.error(message)
+    }
   }
 
   return (
@@ -80,8 +89,16 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
             </FormItem>
           )}
         />
-        <Button className='mt-2' disabled={isLoading}>
-          {isLoading ? <Loader2 className='animate-spin' /> : <LogIn />}
+        <Button
+          className='mt-2'
+          disabled={loginMutation.isPending}
+          type='submit'
+        >
+          {loginMutation.isPending ? (
+            <Loader2 className='animate-spin' />
+          ) : (
+            <LogIn />
+          )}
           تسجيل الدخول
         </Button>
       </form>
