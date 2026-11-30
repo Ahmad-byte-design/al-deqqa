@@ -1,6 +1,6 @@
 import { useNavigate } from '@tanstack/react-router'
-import { useLogoutMutation } from '@/features/auth/hooks'
 import { ConfirmDialog } from '@/components/confirm-dialog'
+import { useLogoutMutation } from '@/features/auth/hooks'
 
 interface SignOutDialogProps {
   open: boolean
