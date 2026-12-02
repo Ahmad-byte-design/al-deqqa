@@ -1,0 +1,4 @@
+- generic [ref=f2e2]:
+  - main [ref=f2e4]:
+    - status [ref=f2e6]: جارٍ التحميل...
+  - button "Open Tanstack query devtools" [ref=f2e57] [cursor=pointer]

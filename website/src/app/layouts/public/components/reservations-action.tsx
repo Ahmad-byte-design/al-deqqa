@@ -1,9 +1,9 @@
-import { Link } from 'react-router'
-import { useTranslation } from 'react-i18next'
 import { CalendarDays } from 'lucide-react'
-import { useAuth } from '@/features/auth/hooks/use-auth'
+import { useTranslation } from 'react-i18next'
 import { PUBLIC_ROUTES, buildLoginUrl } from '@/app/router/routes'
-import { publicAction, publicActionLoading } from '@/shared/styles/classes'
+import { useAuth } from '@/features/auth/hooks/use-auth'
+import { LinkButton } from '@/shared/components/link-button'
+import { publicActionLoading } from '@/shared/styles/classes'
 
 export function ReservationsAction() {
   const { t } = useTranslation('common')
@@ -23,9 +23,9 @@ export function ReservationsAction() {
       : buildLoginUrl(PUBLIC_ROUTES.reservations)
 
   return (
-    <Link className={publicAction} to={destination}>
+    <LinkButton className="w-[106px]" variant="secondaryCompact" to={destination}>
       <CalendarDays aria-hidden="true" />
       {t('navigation.myReservations')}
-    </Link>
+    </LinkButton>
   )
 }

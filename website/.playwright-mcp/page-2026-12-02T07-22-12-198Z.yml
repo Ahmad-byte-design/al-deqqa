@@ -1,0 +1,32 @@
+- generic [ref=f5e2]:
+  - main [ref=f5e4]:
+    - generic [ref=f5e7]:
+      - generic [ref=f5e9]:
+        - heading "تسجيل دخول" [level=1] [ref=f5e13]
+        - paragraph [ref=f5e15]: مرحبا بعودتك مجدداً
+        - generic [ref=f5e17]:
+          - generic [ref=f5e18]:
+            - generic [ref=f5e19]: البريد الألكتروني
+            - textbox "البريد الألكتروني" [ref=f5e21]
+          - generic [ref=f5e22]:
+            - generic [ref=f5e23]: كلمة المرور
+            - generic [ref=f5e24]:
+              - textbox "كلمة المرور" [ref=f5e25]
+              - button "إظهار كلمة المرور" [ref=f5e26]
+          - generic [ref=f5e30]:
+            - generic [ref=f5e31] [cursor=pointer]:
+              - generic [ref=f5e32]: تذكرني
+              - checkbox "تذكرني" [checked] [ref=f5e34]
+            - button "نسيت كلمة المرور؟" [ref=f5e35]
+          - button "تسجيل دخول" [ref=f5e37]
+          - paragraph [ref=f5e40]: تسجيل الدخول غير متصل بخدمة الهوية بعد.
+          - generic [ref=f5e43]: أو
+          - generic [ref=f5e45]:
+            - button "المتابعة باستخدام Google" [disabled] [ref=f5e46]
+            - button "المتابعة باستخدام Apple" [disabled] [ref=f5e49]
+        - generic [ref=f5e53]:
+          - generic [ref=f5e54]: ليس لديك حساب.
+          - link "إنشاء حساب جديد" [ref=f5e55] [cursor=pointer]:
+            - /url: /auth/register
+      - complementary [aria-hidden] [ref=f5e56]
+  - button "Open Tanstack query devtools" [ref=f5e109] [cursor=pointer]

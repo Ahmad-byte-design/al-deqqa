@@ -2,6 +2,92 @@
 
 @theme {
   --font-sans: 'Tajawal', 'Noto Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-cairo: 'Cairo', 'Tajawal', 'Noto Sans Arabic', system-ui, sans-serif;
+  --font-latin: 'Inter', 'Tajawal', system-ui, -apple-system, sans-serif;
+
+  /* Figma home-page palette (node 3:3) */
+  --color-cream: #faf5ef;
+  --color-brand: #2a5764;
+  --color-brand-deep: #104d54;
+  --color-brand-muted: #20555e;
+  --color-teal: #2a7a74;
+  --color-mint: #37beb8;
+  --color-mint-light: #41bfb6;
+  --color-price: #69374a;
+  --color-card-cream: #fffdfa;
+  --color-footer-ink: #fef8f2;
+
+  /* Figma shared footer palette (node 131:1289) */
+  --color-footer-body: rgba(231, 226, 220, 0.8);
+  --color-footer-body-muted: rgba(231, 226, 220, 0.75);
+  --color-footer-chip: rgba(254, 248, 242, 0.1);
+  --color-footer-mint: #7ff6ed;
+
+  /* Figma About Us palette (node 134:1850) */
+  --color-ink: #334155;
+  --color-card-mint: #e6f7f5;
+  --color-badge-cream: #f2e8dc;
+  --color-badge-border: #e1d1c1;
+  --color-line-mint: #8fd9d2;
+  --color-banner-rose: #ffe4e6;
+
+  /* Figma event designer palette */
+  --color-event-canvas: #f4f6f6;
+  --color-event-card: #ffffff;
+  --color-event-border: #eee5df;
+  --color-event-option-border: #eadfd6;
+  --color-event-heading: #285967;
+  --color-event-help: #777f80;
+  --color-event-step-line: #d7dfdf;
+  --color-event-badge: #ececec;
+  --color-event-gradient-start: #285967;
+  --color-event-gradient-mid: #3c8496;
+  --color-event-gradient-end: #51b2c7;
+
+  /* Figma button styles (nodes 58:703, 58:710, 105:597) */
+  --color-button-on-dark: #ffffff;
+  --color-button-outline: #000000;
+  --color-button-tinted: #e3f3f0;
+
+  /* Figma packages page palette (node 242:3691) */
+  --color-filter-chip: #f0e7d8;
+  --color-filter-field: #f8f5ee;
+  --color-filter-border: #ede4d5;
+  --color-card-border: #dadada;
+  --color-muted-copy: #666666;
+  --color-star: #fad70f;
+
+  /* Figma band details palette (node 257:1413) */
+  --color-band-border: #e7ded6;
+
+  /* Figma register frame (node 317:2097) */
+  --color-register-canvas: #f4f6f6;
+  --color-register-heading: #155b65;
+  --color-register-muted: #6b7272;
+  --color-register-field: #ffffff;
+  --color-register-border: #e8ddd4;
+  --color-register-placeholder: #69777a;
+  --color-register-icon: #4a5958;
+  --color-register-link: #218e91;
+  --color-register-social: #fbf5ed;
+  --color-register-social-border: #b9aaa1;
+  --color-register-divider: #dddcd4;
+  --color-register-on-dark: #f9f3ed;
+  --color-register-ribbon-light: #7dcac2;
+  --color-register-ribbon-mid: #2ba39f;
+  --color-register-ribbon-dark: #69374a;
+
+  /* Figma login frame (node 318:609) */
+  --color-login-field: #ffffff;
+  --color-login-social: #ffffff;
+
+  /* Figma contact frame (node 398:1326) */
+  --color-contact-canvas: #f4f6f6;
+  --color-contact-line: #bdcfd0;
+  --color-contact-divider: #e2eae8;
+  --color-contact-field-border: #cfd2d1;
+  --color-contact-muted: #828282;
+  --color-contact-badge: #41bfb7;
 
   --color-bg: #ffffff;
   --color-surface: #f5f5f5;

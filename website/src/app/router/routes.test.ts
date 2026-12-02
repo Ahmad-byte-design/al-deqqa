@@ -5,6 +5,9 @@ import {
   PUBLIC_NAV_ITEMS,
   PUBLIC_ROUTES,
   buildLoginUrl,
+  getBandDetailsRoute,
+  getBandCustomizeRoute,
+  getBandOccasionRoute,
   getProfileRoute,
   isSafeReturnTo,
 } from './routes'
@@ -33,5 +36,18 @@ describe('route helpers', () => {
       PUBLIC_ROUTES.about,
       PUBLIC_ROUTES.packages,
     ])
+  })
+
+  it('builds a band details route from a band id', () => {
+    expect(getBandDetailsRoute('leiali-al-sham')).toBe('/packages/leiali-al-sham')
+  })
+
+  it('builds the customize and occasion steps for a band', () => {
+    expect(getBandCustomizeRoute('leiali-al-sham')).toBe(
+      '/packages/leiali-al-sham/customize',
+    )
+    expect(getBandOccasionRoute('leiali-al-sham')).toBe(
+      '/packages/leiali-al-sham/occasion',
+    )
   })
 })

@@ -1,0 +1,183 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - link "تخطَّ إلى المحتوى الرئيسي" [ref=e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=e5]:
+      - navigation "القائمة الرئيسية" [ref=e7]:
+        - button "فتح القائمة" [ref=e355]
+    - main [ref=e22]:
+      - generic [ref=e73]:
+        - region "صمم مناسبتك على طابعك الخاص" [ref=e75]:
+          - generic [ref=e76]:
+            - heading "صمم مناسبتك على طابعك الخاص" [level=1] [ref=e77]:
+              - generic [ref=e78]: صمم مناسبتك
+              - generic [ref=e79]: على طابعك الخاص
+            - paragraph [ref=e80]: من اصالة التراث الى ايقاعات العالم صمم مع عالدقة احتفالك متل ما بتتخيله
+            - generic [ref=e81]:
+              - button "تواصل معنا" [ref=e82]
+              - button "صمم مناسبتك" [ref=e83]
+          - img "احتفال شامي مع فرقة موسيقية وزفة" [ref=e85]
+        - region "أرقامنا" [ref=e87]:
+          - heading "أرقامنا" [level=2] [ref=e88]
+          - generic [ref=e90]:
+            - generic [ref=e91]:
+              - term [ref=e92]: عميل شاركنا فرحته
+              - definition [ref=e93]:
+                - generic [aria-hidden] [ref=e96]: "+0"
+                - generic [ref=e97]: +10,000
+                - generic [ref=e98]: عميل شاركنا فرحته
+            - generic [ref=e99]:
+              - term [ref=e100]: مناسبة ناجحة
+              - definition [ref=e101]:
+                - generic [aria-hidden] [ref=e104]: "+0"
+                - generic [ref=e105]: +3,500
+                - generic [ref=e106]: مناسبة ناجحة
+            - generic [ref=e107]:
+              - term [ref=e108]: فرقة فنية وموسيقية
+              - definition [ref=e109]:
+                - generic [aria-hidden] [ref=e112]: "+0"
+                - generic [ref=e113]: "+150"
+                - generic [ref=e114]: فرقة فنية وموسيقية
+            - generic [ref=e115]:
+              - term [ref=e116]: معدل التقييم ورضا العملاء
+              - definition [ref=e117]:
+                - generic [aria-hidden] [ref=e120]: "0.0"
+                - generic [ref=e121]: "4.8"
+                - generic [ref=e122]: معدل التقييم ورضا العملاء
+        - region "لحظات من الفرح" [ref=e124]:
+          - heading "لحظات من الفرح" [level=2] [ref=e127]
+          - list "معرض لحظات الفرح" [ref=e130]:
+            - listitem [ref=e131]:
+              - figure "فرحة تخرج" [ref=e132]:
+                - img "احتفال تخرج مع فرقة موسيقية" [ref=e134]
+            - listitem [ref=e136]:
+              - figure "فرحة خطوبة" [ref=e137]:
+                - img "احتفال خطوبة وسط المحتفلين" [ref=e139]
+            - listitem [ref=e141]:
+              - figure "عودة مغترب" [ref=e142]:
+                - img "استقبال عائد من الخارج بين أهله" [ref=e144]
+            - listitem [ref=e146]:
+              - figure "فرحة عرس" [ref=e147]:
+                - img "فرحة زفاف مع زفة وغناء" [ref=e149]
+            - listitem [ref=e151]:
+              - figure "فرحة افتتاح" [ref=e152]:
+                - img "حفل افتتاح مع عروض فنية" [ref=e154]
+        - region "اكثر الفرق طلبا" [ref=e157]:
+          - heading "اكثر الفرق طلبا" [level=2] [ref=e160]
+          - list [ref=e162]:
+            - listitem [ref=e163]:
+              - article [ref=e164]:
+                - img "فرقة ليالي الشام في زفة شامية" [ref=e165]
+                - generic [ref=e166]:
+                  - generic [ref=e167]:
+                    - generic [ref=e168]: "4.8"
+                    - heading "فرقة ليالي الشام" [level=3] [ref=e171]
+                  - paragraph [ref=e172]: عراضة وزفة شامية اصلية
+                  - paragraph [ref=e173]: ابتداء من 350 $
+            - listitem [ref=e174]:
+              - article [ref=e175]:
+                - img "فرقة اسطنبول تؤدي عروض المولوية" [ref=e176]
+                - generic [ref=e177]:
+                  - generic [ref=e178]:
+                    - generic [ref=e179]: "4.7"
+                    - heading "فرقة اسطنبول" [level=3] [ref=e182]
+                  - paragraph [ref=e183]: عروض المولوية على انغام تركية
+                  - paragraph [ref=e184]: ابتداء من 325 $
+            - listitem [ref=e185]:
+              - article [ref=e186]:
+                - img "فرقة ايقاع بوليود في عرض راقص" [ref=e187]
+                - generic [ref=e188]:
+                  - generic [ref=e189]:
+                    - generic [ref=e190]: "4.7"
+                    - heading "فرقة ايقاع بوليود" [level=3] [ref=e193]
+                  - paragraph [ref=e194]: عروض راقصة بطابع هندي
+                  - paragraph [ref=e195]: ابتداء من 330 $
+        - region "كيف حابب تبلش" [ref=e197]:
+          - heading "كيف حابب تبلش" [level=2] [ref=e200]
+          - generic [ref=e202]:
+            - article [ref=e203]:
+              - img "باقة فنية جاهزة لمناسبة" [ref=e204]
+              - generic [ref=e206]:
+                - heading "باقات جاهزة" [level=3] [ref=e207]
+                - paragraph [ref=e208]: اكتشف باقات فنية متكاملة مختارة بعناية لتناسب مختلف المناسبات
+                - button "تصفح الباقات" [ref=e209]
+            - article [ref=e210]:
+              - img "فرقة وعروض فنية في مناسبة مصممة حسب الطلب" [ref=e211]
+              - generic [ref=e213]:
+                - heading "صمم مناسبتك" [level=3] [ref=e214]
+                - paragraph [ref=e215]: صمم عرضك باختيار الفرق والفقرات الفنية التي تخدم مناسبتك
+                - button "ابدأ بالتصميم" [ref=e216]
+        - region "محتار ؟ منساعدك" [ref=e218]:
+          - generic [ref=e219]:
+            - generic [ref=e221]:
+              - heading "محتار ؟ منساعدك" [level=2] [ref=e222]
+              - paragraph [ref=e223]: احكيلي عن مناسبتك وخلي فريقنا يساعدك بالاختيار
+            - button "تواصل مع فريقنا" [ref=e224]
+        - region "كيف يتم الحجز" [ref=e226]:
+          - heading "كيف يتم الحجز" [level=2] [ref=e229]
+          - list [ref=e231]:
+            - listitem [ref=e232]:
+              - generic [ref=e233]:
+                - img "اختيار عرض فني أو باقة جاهزة" [ref=e235]
+                - generic [ref=e236]: "1"
+              - generic [ref=e237]:
+                - heading "اختر عرضك" [level=3] [ref=e238]
+                - paragraph [ref=e239]: صمم عرضك الفني او اختار باقة جاهزة بتناسبك
+            - listitem [ref=e240]:
+              - generic [ref=e241]:
+                - img "تحديد تاريخ ومكان المناسبة" [ref=e243]
+                - generic [ref=e244]: "2"
+              - generic [ref=e245]:
+                - heading "حدد الموعد والمكان" [level=3] [ref=e246]
+                - paragraph [ref=e247]: اختر تاريخ مناسبتك و وقتها ومكانها
+            - listitem [ref=e248]:
+              - generic [ref=e249]:
+                - img "مراجعة تفاصيل الحجز وتأكيده" [ref=e251]
+                - generic [ref=e252]: "3"
+              - generic [ref=e253]:
+                - heading "اكد حجزك" [level=3] [ref=e254]
+                - paragraph [ref=e255]: راجع تفاصيل عرضك واكد حجزك ثم استعد لفرحك
+    - contentinfo [ref=e25]:
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - link "عالدّقّة" [ref=e29] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=e30]: منصة رقمية موثوقة لحجز وتنسيق الفرق الموسيقية الأصيلة، التخوت الشرقية، والعروض الفلكلورية الحية للمناسبات الخاصة
+          - generic [ref=e31]: مرخص ومعتمد رسمياً
+          - group [ref=e33]:
+            - generic "اعتمادات الصور · © 2026 عالدقة. جميع الحقوق محفوظة" [ref=e34] [cursor=pointer]
+        - navigation "روابط سريعة" [ref=e35]:
+          - heading "روابط سريعة" [level=2] [ref=e36]
+          - generic [ref=e37]:
+            - link "الرئيسية" [ref=e38] [cursor=pointer]:
+              - /url: /
+            - link "من نحن" [ref=e39] [cursor=pointer]:
+              - /url: /about
+            - link "باقات جاهزة" [ref=e40] [cursor=pointer]:
+              - /url: /packages
+            - link "صمم مناسبتك" [ref=e41] [cursor=pointer]:
+              - /url: /events/new
+            - link "حجوزاتي" [ref=e42] [cursor=pointer]:
+              - /url: /auth/login?returnTo=%2Freservations
+        - region "تواصل معنا" [ref=e43]:
+          - heading "تواصل معنا" [level=2] [ref=e44]
+          - generic [ref=e45]:
+            - link "+966 11 450 8920" [ref=e47] [cursor=pointer]:
+              - /url: tel:+966114508920
+            - link "contact@aaldeqqah.sa" [ref=e50] [cursor=pointer]:
+              - /url: mailto:contact@aaldeqqah.sa
+            - generic [ref=e52]: دمشق سوريا
+            - generic [ref=e55]: "دعم الحجوزات: على مدار الساعة"
+            - link "تسجيل الدخول" [ref=e59] [cursor=pointer]:
+              - /url: /auth/login
+        - region "معايير الثقة والأمان" [ref=e60]:
+          - heading "معايير الثقة والأمان" [level=2] [ref=e61]
+          - paragraph [ref=e62]: ضمان كامل لجاهزية وتواجد الفرق في الوقت المحدد وفق شروط تعاقدية واضحة ودفع إلكتروني آمن.
+          - list [ref=e63]:
+            - listitem [ref=e64]:
+              - generic [ref=e65]: دفع مؤمّن بالكامل
+            - listitem [ref=e67]:
+              - generic [ref=e68]: ضمان جودة الأداء
+            - listitem [ref=e70]:
+              - generic [ref=e71]: عقود حفظ الحقوق
+  - button "Open Tanstack query devtools" [ref=e306] [cursor=pointer]

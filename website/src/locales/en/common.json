@@ -40,11 +40,19 @@
   },
   "home": {
     "hero": {
-      "title": "Every celebration has its own character",
-      "subtitle": "From dabke and live singing to the smallest details, we help you plan a celebration that feels like you and brings your loved ones together.",
+      "title": "Design your event your way",
+      "titleFirst": "Design your event",
+      "titleSecond": "your way",
+      "titleSecondLead": "your",
+      "titleSecondAccent": " way",
+      "subtitle": "From authentic heritage to global rhythms, design your celebration exactly as you imagine it with Al-Daqqa.",
+      "subtitleLead": "From authentic heritage to global rhythms, design with ",
+      "brand": "Al-Daqqa",
+      "subtitleTail": " the celebration you imagine",
       "cta": "Design your event",
+      "contactCta": "Contact us",
       "join": "Join us",
-      "imageAlt": "A music band performing at a wedding procession among guests"
+      "imageAlt": "A Levantine celebration with a live band and wedding procession"
     },
     "benefits": {
       "title": "Platform benefits",
@@ -72,11 +80,11 @@
     },
     "assistance": {
       "title": "Not sure? We can help",
-      "subtitle": "Tell us about your event and we will help you choose a suitable band or package.",
-      "cta": "Contact us"
+      "subtitle": "Tell us about your event and let our team help you choose.",
+      "cta": "Contact our team"
     },
     "gallery": {
-      "title": "Wedding moments",
+      "title": "Moments of joy",
       "label": "Wedding moments photo gallery",
       "alts": {
         "levantine": "A musician playing a traditional frame drum",
@@ -97,37 +105,382 @@
       "previous": "Previous image",
       "next": "Next image",
       "position": "{{current}} of {{total}}"
+    },
+    "nav": {
+      "label": "Main navigation",
+      "brand": "Al-Daqqa",
+      "home": "Home",
+      "about": "About us",
+      "packages": "Ready packages",
+      "design": "Design your event",
+      "reservations": "My bookings",
+      "designCta": "Design your event",
+      "reservationsCta": "My bookings",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
+    "stats": {
+      "title": "Our numbers",
+      "clients": "clients celebrated with us",
+      "events": "successful events",
+      "bands": "artists and music bands",
+      "rating": "average customer satisfaction"
+    },
+    "moments": {
+      "label": "Moments of joy gallery",
+      "alts": {
+        "graduation": "Graduation celebration with a live band",
+        "engagement": "Engagement celebration with guests",
+        "homecoming": "A homecoming celebration with family",
+        "wedding": "Wedding celebration with singing and a procession",
+        "opening": "Opening ceremony with live performances"
+      },
+      "captions": {
+        "graduation": "Graduation joy",
+        "engagement": "Engagement joy",
+        "homecoming": "Homecoming",
+        "wedding": "Wedding joy",
+        "opening": "Opening joy"
+      }
+    },
+    "bands": {
+      "title": "Most requested bands",
+      "alts": {
+        "leiali": "Leiali Al-Sham band in a Levantine procession",
+        "istanbul": "Istanbul band performing whirling dervish music",
+        "bollywood": "Bollywood Beats band in a dance performance"
+      },
+      "names": {
+        "leiali": "Leiali Al-Sham",
+        "istanbul": "Istanbul Band",
+        "bollywood": "Bollywood Beats"
+      },
+      "descriptions": {
+        "leiali": "An authentic Levantine procession and parade",
+        "istanbul": "Whirling dervish shows to Turkish melodies",
+        "bollywood": "Dance performances with an Indian flavour"
+      },
+      "prices": {
+        "leiali": "Starting from $350",
+        "istanbul": "Starting from $325",
+        "bollywood": "Starting from $330"
+      }
+    },
+    "start": {
+      "title": "How would you like to start?",
+      "alts": {
+        "design": "Performers at a custom-designed celebration",
+        "packages": "A ready-made entertainment package for an event"
+      },
+      "design": {
+        "title": "Design your event",
+        "description": "Build your show from the bands and performances that suit your occasion",
+        "cta": "Start designing"
+      },
+      "packages": {
+        "title": "Ready packages",
+        "description": "Explore complete entertainment packages carefully selected for every occasion",
+        "cta": "Browse packages"
+      }
+    },
+    "booking": {
+      "title": "How booking works",
+      "alts": {
+        "choose": "Choosing a show or a ready package",
+        "schedule": "Selecting the date and venue",
+        "confirm": "Reviewing and confirming the booking"
+      },
+      "steps": {
+        "choose": {
+          "title": "Choose your offer",
+          "description": "Design your own show or pick a ready package that suits you"
+        },
+        "schedule": {
+          "title": "Set the date and venue",
+          "description": "Choose the date, time and place of your celebration"
+        },
+        "confirm": {
+          "title": "Confirm your booking",
+          "description": "Review your offer, confirm the booking and get ready to celebrate"
+        }
+      }
+    },
+    "footerHome": {
+      "brand": "Al-Daqqa",
+      "description": "A trusted digital platform for booking and coordinating authentic music bands, Eastern takhts and live folk performances for private celebrations",
+      "licensed": "Officially licensed",
+      "trustTitle": "Trust and safety standards",
+      "trustDescription": "Full guarantee that bands arrive on time under clear contractual terms and secure electronic payment.",
+      "quality": "Performance quality guarantee",
+      "payment": "Fully secure payment",
+      "contract": "Rights-preserving contracts",
+      "contactTitle": "Contact us",
+      "linksTitle": "Quick links",
+      "phone": "+966 11 450 8920",
+      "email": "contact@aaldeqqah.sa",
+      "location": "Damascus, Syria",
+      "support": "Booking support: around the clock",
+      "links": {
+        "home": "Home",
+        "about": "About us",
+        "packages": "Ready packages",
+        "design": "Design your event",
+        "reservations": "My bookings"
+      },
+      "copyright": "© 2026 Al-Daqqa. All rights reserved"
+    }
+  },
+  "events": {
+    "design": {
+      "stepper": {
+        "label": "Event design steps",
+        "preferences": "Event preferences",
+        "program": "Program design",
+        "details": "Event details",
+        "review": "Booking review"
+      },
+      "eyebrow": "Your joy, your taste",
+      "title": "Design your event",
+      "subtitle": "Every celebration has its own rhythm. Let’s find the rhythm of yours.",
+      "heroAlt": "A collection of Levantine instruments used at celebrations",
+      "sections": {
+        "occasion": {
+          "title": "What is your occasion?",
+          "helper": "Choose the occasion whose joy we will share."
+        },
+        "style": {
+          "title": "Which style do you like?",
+          "helper": "We can blend more than one style for your celebration."
+        },
+        "regional": {
+          "title": "Which regional style do you prefer?",
+          "helper": "Choose one or more styles from each group."
+        },
+        "schedule": {
+          "title": "When is your event?",
+          "helper": "Optional, you can set the date later.",
+          "unknown": "I haven’t set the date yet",
+          "startTime": "Event start time",
+          "date": "Event date"
+        }
+      },
+      "occasions": {
+        "homecoming": "Homecoming",
+        "opening": "Opening",
+        "birthday": "Birthday",
+        "graduation": "Graduation",
+        "engagement": "Engagement",
+        "wedding": "Wedding"
+      },
+      "styles": {
+        "asian": "Asian",
+        "european": "European",
+        "latin": "Latin",
+        "african": "African",
+        "arab": "Arab and Middle Eastern"
+      },
+      "groups": {
+        "arab": "Arab and Middle Eastern",
+        "latin": "Latin"
+      },
+      "regional": {
+        "gulf": "Gulf",
+        "iraqi": "Iraqi",
+        "egyptian": "Egyptian",
+        "levantine": "Levantine",
+        "pakistani": "Pakistani",
+        "chinese": "Chinese",
+        "korean": "Korean",
+        "indian": "Indian"
+      },
+      "cta": "Let’s design your program",
+      "selected": "Selected",
+      "saved": "Your preferences are saved. Program design is the next step."
     }
   },
   "contact": {
     "title": "Contact us",
-    "subtitle": "Use an available channel to ask about bands and bookings.",
-    "methods": {
-      "support": "Help and support",
-      "whatsapp": "WhatsApp",
-      "email": "Email"
+    "subtitle": "Have a question? Send us a message and we’ll get back to you.",
+    "features": {
+      "title": "What does Al-Daqqa offer?",
+      "booking": {
+        "title": "Easy booking",
+        "description": "The date, venue and duration."
+      },
+      "preview": {
+        "title": "Watch before you choose",
+        "description": "Videos of the bands."
+      },
+      "bands": {
+        "title": "Bands for every taste",
+        "description": "From many cultures and styles"
+      },
+      "details": {
+        "title": "Details to your taste",
+        "description": "The songs and atmosphere you choose."
+      },
+      "packages": {
+        "title": "Packages that fit",
+        "description": "Several options to choose from."
+      },
+      "occasions": {
+        "title": "Events of every kind",
+        "description": "Weddings, graduations and holidays."
+      }
     },
-    "empty": "No contact channels have been configured yet. You can start by designing your event and choosing what suits you.",
-    "browse": "Design your event"
+    "details": {
+      "title": "Let’s hear from you!",
+      "cardTitle": "Contact details",
+      "cardSubtitle": "We’d love to hear from you.",
+      "phone": "+963 912345678",
+      "email": "info@gmail.com",
+      "location": "Syria , Damascus",
+      "sampleNotice": "Details shown here come from the design; replace them with verified channels before launch."
+    },
+    "form": {
+      "cardTitle": "Send your message",
+      "name": "Name *",
+      "namePlaceholder": "Enter your full name",
+      "phone": "Phone number *",
+      "phonePrefix": "+963",
+      "phonePlaceholder": "Phone number",
+      "inquiry": "Inquiry type *",
+      "inquiryPlaceholder": "Select an inquiry type",
+      "inquiryOptions": {
+        "customer": "Customer",
+        "band": "Band looking to join"
+      },
+      "message": "Message",
+      "messagePlaceholder": "For any question or note ...",
+      "submit": "Send",
+      "errors": {
+        "nameRequired": "Enter your full name",
+        "phoneRequired": "Enter your phone number",
+        "phoneInvalid": "Enter a valid phone number",
+        "inquiryRequired": "Select an inquiry type"
+      },
+      "integrationNotice": "Message sending is not connected to a backend yet."
+    },
+    "whatsapp": {
+      "title": "Talk to us directly on WhatsApp",
+      "subtitle": "For a quick answer and easy questions.",
+      "cta": "Chat on WhatsApp",
+      "notice": "WhatsApp is not connected to a verified number yet."
+    }
   },
   "packages": {
     "title": "Ready-made packages",
-    "subtitle": "Packages and what each one includes will appear here.",
-    "empty": "Packages are not connected to platform data yet, so no packages or prices are shown here.",
-    "help": "Need help?"
+    "subtitle": "Choose a ready package that fits your occasion, then open the band details.",
+    "available": "Available packages",
+    "filter": "Filter",
+    "fromPrice": "From ${{price}}",
+    "next": "Next →",
+    "noMatches": "No packages match this filter. Try removing one of the options.",
+    "help": "Need help?",
+    "filterGroups": {
+      "gender": "Gender",
+      "type": "Type",
+      "performance": "Performance"
+    },
+    "filters": {
+      "all": "All",
+      "men": "Men",
+      "women": "Women",
+      "mixed": "Mixed",
+      "anyone": "Anyone",
+      "shami": "Levantine",
+      "indian": "Indian",
+      "korean": "Korean",
+      "dabkeDance": "Dabke dance"
+    },
+    "bands": {
+      "names": {
+        "aldqa": "Al-Daqqa",
+        "laylatTarab": "Laylat Tarab",
+        "leiali": "Leiali Al-Sham",
+        "saharatAlSham": "Saharat Al-Sham",
+        "ahlAlFarah": "Ahl Al-Farah",
+        "daqqaWaFarha": "Daqqa Wa Farha"
+      },
+      "descriptions": {
+        "aldqa": "Levantine dabke and singing",
+        "laylatTarab": "Authentic Levantine tarab",
+        "leiali": "An authentic Levantine procession and parade",
+        "saharatAlSham": "Eastern tarab and Levantine dabke",
+        "ahlAlFarah": "Celebration songs and varied dabke",
+        "daqqaWaFarha": "Folk singing and authentic dabke"
+      },
+      "alts": {
+        "aldqa": "Al-Daqqa band performing Levantine dabke and singing",
+        "laylatTarab": "Laylat Tarab band performing authentic Levantine tarab",
+        "leiali": "Leiali Al-Sham band in a Levantine procession",
+        "saharatAlSham": "Saharat Al-Sham band performing Eastern tarab",
+        "ahlAlFarah": "Ahl Al-Farah band in a celebratory performance",
+        "daqqaWaFarha": "Daqqa Wa Farha band performing folk singing"
+      },
+      "prices": {
+        "aldqa": "From $330",
+        "laylatTarab": "From $325",
+        "leiali": "From $350",
+        "saharatAlSham": "From $300",
+        "ahlAlFarah": "From $250",
+        "daqqaWaFarha": "From $290"
+      }
+    }
   },
   "about": {
     "title": "About us",
     "subtitle": "Al-Daqqa connects event organisers and music bands in Syria.",
     "body": "The platform helps visitors explore bands, compare what they offer, and send a booking request in clear steps. Public information is available without signing in.",
-    "browse": "Start designing your event"
-  },
-  "design": {
-    "title": "Design your event",
-    "subtitle": "Start arranging your event around the bands and details you choose.",
-    "integrationNotice": "The event designer is not connected to band data yet. You can browse packages or ask for help.",
-    "packages": "Browse packages",
-    "help": "Need help?"
+    "browse": "Start designing your event",
+    "figma": {
+      "labels": {
+        "cards": "Platform mission and values"
+      },
+      "alts": {
+        "percussionist": "Percussionist playing a traditional daf",
+        "oud": "Musician playing a traditional oud",
+        "folkloric": "Performer in an embroidered folkloric costume",
+        "dervish": "Whirling dervish performer",
+        "takht": "Traditional Eastern musical takht ensemble",
+        "lanterns": "Lanterns and a warm celebration setting"
+      },
+      "hero": {
+        "title": "About us?",
+        "intro1": "A digital platform bringing art and culture",
+        "intro2": "and entertainment together, so you can book bands and shows",
+        "intro3": "from different cultures for your celebrations with ease and confidence."
+      },
+      "story": {
+        "title": "How did the story begin?",
+        "beforeBrand": "It began with ",
+        "brand": "Al-Daqqa",
+        "afterBrand": ", born from our passion for art and cultural diversity,",
+        "line2": "to bridge the gap between performers and event",
+        "line3": "organisers."
+      },
+      "vision": {
+        "title": "Our vision",
+        "line1": "To be the leading platform for choosing artistic",
+        "line2": "and cultural performances in our region."
+      },
+      "mission": {
+        "title": "Our mission",
+        "line1": "To offer diverse, high-quality bands and shows,",
+        "line2": "with professional planning worthy of every occasion."
+      },
+      "values": {
+        "title": "Our values",
+        "authenticity": "Authenticity",
+        "quality": "Quality",
+        "professionalism": "Professionalism"
+      },
+      "banner": {
+        "title": "Design your event",
+        "line1": "Choose from a variety of bands and artistic shows",
+        "line2": "and make your celebration an unforgettable experience."
+      }
+    }
   },
   "join": {
     "title": "Join us",
@@ -142,8 +495,326 @@
   },
   "reservations": {
     "title": "My bookings",
-    "subtitle": "Follow your booking requests in one place.",
-    "empty": "Your bookings will appear here once this page is connected to your account data.",
-    "browse": "Design your event"
+    "subtitle": "Track your requests and finish booking your special moments",
+    "empty": "There are no bookings in this category.",
+    "browse": "Browse packages",
+    "sampleNotice": "These bookings are design samples. Confirm and cancel actions are not connected to a booking service yet.",
+    "tabs": {
+      "label": "Filter bookings",
+      "all": "All",
+      "processing": "Processing",
+      "awaitingConfirmation": "Awaiting your confirmation",
+      "confirmed": "Confirmed",
+      "cancelled": "Cancelled"
+    },
+    "statuses": {
+      "awaitingConfirmation": "Awaiting your confirmation",
+      "processing": "Processing",
+      "confirmed": "Confirmed",
+      "cancelled": "Cancelled"
+    },
+    "notices": {
+      "awaitingConfirmation": "Your request was approved. Pay the deposit to secure your booking.",
+      "cancelled": "The request was cancelled at your request.",
+      "reasonLabel": "Reason:"
+    },
+    "actions": {
+      "cancel": "Cancel request",
+      "confirm": "Confirm booking",
+      "confirmNotice": "Confirming a booking is not connected to a booking service yet.",
+      "cancelNotice": "Cancelling a request is not connected to a booking service yet."
+    },
+    "details": {
+      "open": "Open booking details",
+      "close": "Close booking details",
+      "reference": "Booking reference",
+      "deposit": "Deposit",
+      "remaining": "Remaining"
+    },
+    "priceLabel": "Total price",
+    "bands": {
+      "leiali": "Leiali Al-Sham",
+      "latino": "Latino Rhythm Band",
+      "dan": "Dan Band",
+      "nagham": "Nagham Band"
+    },
+    "locations": {
+      "rifDimashq": "Rif Dimashq",
+      "damascusHotel": "Cham Hotel, Damascus"
+    },
+    "times": {
+      "730pm": "7:30 PM",
+      "830pm": "8:30 PM"
+    },
+    "dates": {
+      "tueFeb17": "Tuesday, February 17, 2026",
+      "thuMay7": "Thursday, May 7, 2026"
+    },
+    "reasons": {
+      "scheduleChange": "Schedule change"
+    },
+    "images": {
+      "leiali": "Leiali Al-Sham performing a heritage show",
+      "latino": "Latino Rhythm Band on stage",
+      "dan": "Dan Band performing a folk show",
+      "nagham": "Nagham Band at a live concert"
+    }
+  },
+  "bandDetails": {
+    "steps": {
+      "preview": "Band preview",
+      "details": "Band details",
+      "occasion": "Occasion details",
+      "confirm": "Confirm booking",
+      "label": "Booking steps"
+    },
+    "availability": "Available for booking this week",
+    "watchShow": "Watch the show",
+    "live": "Live",
+    "ratingFrom": "From {{count}} reviews",
+    "startingFrom": "Starting from",
+    "currency": "$",
+    "next": "Next",
+    "experiencesEyebrow": "What makes the show special?",
+    "experiencesTitle": "Three experiences,",
+    "experiencesTitleEmphasis": "one story",
+    "booking": {
+      "eyebrow": "Book your moment",
+      "title": "Choose a ",
+      "titleEmphasis": "booking date",
+      "description": "The days shown are currently available. Choose a suitable time and we’ll hold it temporarily while you complete the booking details.",
+      "selected": "Selected",
+      "available": "Available",
+      "unavailable": "Unavailable",
+      "availableTimes": "Available times on this day",
+      "selectedSummary": "Selected: Sunday, May 19 at 7:00 PM"
+    },
+    "days": {
+      "sat": "Saturday",
+      "sun": "Sunday",
+      "mon": "Monday",
+      "tue": "Tuesday",
+      "wed": "Wednesday",
+      "thu": "Thursday"
+    },
+    "months": {
+      "may": "May"
+    },
+    "timeSlots": {
+      "4pm": "4:00 PM",
+      "5pm": "5:00 PM",
+      "7pm": "7:00 PM",
+      "8pm": "8:00 PM"
+    },
+    "reviewsEyebrow": "From their celebrations",
+    "reviewsTitle": "Customer reviews",
+    "basedOn": "Based on",
+    "reviewCount": "{{count}} reviews",
+    "bands": {
+      "leiali": {
+        "name": "Leiali Al-Sham",
+        "availability": "Available for booking this week",
+        "description": "A Levantine heritage troupe delivering authentic performances that bring together the Sham arada, dabke, and traditional folk rhythms, giving your occasion joy, energy, and the true spirit of Sham.",
+        "tagline": "Core show and Levantine dance",
+        "priceNote": "Transport and additional customizations are calculated separately after your occasion details are confirmed.",
+        "videoDuration": "01:24 min",
+        "gallery": {
+          "main": "Leiali Al-Sham performing a heritage show in a Damascene courtyard",
+          "thumb1": "The troupe’s drummer",
+          "thumb2": "Musicians in a Levantine performance",
+          "thumb3": "Levantine dabke performers"
+        }
+      }
+    },
+    "experiences": {
+      "arada": {
+        "title": "Sham Arada",
+        "description": "A majestic celebratory welcome with authentic drum rhythms and chants.",
+        "tag": "20–30 min"
+      },
+      "zaffa": {
+        "title": "Sham Zaffa",
+        "description": "A joyful artistic procession accompanying the couple in their most beautiful moment.",
+        "tag": "Customizable"
+      },
+      "dabke": {
+        "title": "Heritage Dabke",
+        "description": "Energetic group formations that engage guests and fill the venue with joy.",
+        "tag": "6 performers"
+      }
+    },
+    "reviews": {
+      "r1": {
+        "name": "Sara Al-Khatib",
+        "initials": "SK",
+        "date": "May 12, 2024",
+        "quote": "The band added an unforgettable spirit to our wedding. The performance was authentic, and their communication was graceful from first contact until the end of the event."
+      },
+      "r2": {
+        "name": "Omar Al-Daroubi",
+        "initials": "OD",
+        "date": "April 28, 2024",
+        "quote": "Excellent organization and a strong presence. The arada was a beautiful surprise for guests, and every detail was delivered exactly as we agreed."
+      },
+      "r3": {
+        "name": "Layan Al-Ahmad",
+        "initials": "LA",
+        "date": "April 19, 2024",
+        "quote": "The dabke and interaction with guests were wonderful. I recommend them to anyone who wants a truly authentic Levantine atmosphere with professional quality."
+      }
+    },
+    "genericPriceNote": "Transport and additional customizations are calculated separately after your occasion details are confirmed.",
+    "customize": {
+      "heroEyebrow": "Details make the difference",
+      "heroTitle": "Customize your",
+      "heroTitleEmphasis": "show",
+      "heroDescription": "Choose the band size, show duration, songs, and add-ons that fit your occasion.",
+      "songsEyebrow": "Show playlist",
+      "songsTitle": "Choose the rhythm of your occasion",
+      "songsDescription": "Listen to a short preview and select the songs you love.",
+      "selectedSongs": "Selected tracks",
+      "play": "Play",
+      "pause": "Pause",
+      "selectSong": "Select song",
+      "otherTitle": "Other",
+      "otherDescription": "Have a special request? Add it here",
+      "uploadAudio": "Upload audio file",
+      "uploadedAudio": "Uploaded file",
+      "removeAudio": "Remove file",
+      "dedicationEyebrow": "A moment from the heart",
+      "dedicationTitle": "Special dedication",
+      "dedicationDescription": "Add a personal touch to the show",
+      "dedicationHint": "Example: “A special dedication to the newlyweds on this beautiful night...”",
+      "dedicationPlaceholder": "Write your special dedication or callout...",
+      "charCount": "{{count}} / {{max}}",
+      "addonsEyebrow": "Optional",
+      "addonsTitle": "Add-ons",
+      "addonsDescription": "Add optional services for a more distinctive experience.",
+      "addToService": "Add to service",
+      "summaryEyebrow": "Your selections summary",
+      "summaryTitle": "Your custom show",
+      "summarySongs": "Selected songs",
+      "summaryAddons": "Additional services",
+      "summaryAddonsTotal": "Add-ons total",
+      "summaryBaseExcluded": "Does not include the base booking price",
+      "summaryEditHint": "You can edit your selections at any time",
+      "songs": {
+        "source": "From Alaqa picks",
+        "yaSham": {
+          "title": "Ya Sham"
+        },
+        "ahdAlArab": {
+          "title": "Ahd Al-Arab"
+        },
+        "dabkeShamiya": {
+          "title": "Dabke Shamiya"
+        },
+        "mawalSham": {
+          "title": "Mawal Sham"
+        }
+      },
+      "addons": {
+        "photography": {
+          "title": "Photography",
+          "category": "Unforgettable moments",
+          "alt": "Event photography"
+        },
+        "videography": {
+          "title": "Videography",
+          "category": "Full coverage",
+          "alt": "Event videography"
+        },
+        "soundSystem": {
+          "title": "Sound system",
+          "category": "Exceptional atmosphere",
+          "alt": "Performance sound system"
+        },
+        "stageLighting": {
+          "title": "Stage lighting",
+          "category": "Complete scene",
+          "alt": "Event stage lighting"
+        }
+      }
+    },
+    "occasion": {
+      "eyebrow": "Step three",
+      "title": "Occasion details",
+      "description": "Set the occasion's date and place so we can prepare the right show.",
+      "edit": "Edit",
+      "schedule": {
+        "title": "Occasion schedule",
+        "description": "Choose a suitable date and time",
+        "time": "Time",
+        "day": "Day",
+        "date": "Date"
+      },
+      "place": {
+        "title": "Occasion location",
+        "description": "Where will the show take place?",
+        "address": "Address",
+        "area": "Area",
+        "transport": "Transport included",
+        "transportNote": "Within Damascus and nearby areas"
+      },
+      "type": {
+        "title": "Place type",
+        "description": "Choose the venue setting so we can prepare accordingly",
+        "outdoor": "Outdoor",
+        "outdoorDescription": "Garden, square, or open space",
+        "indoor": "Indoor",
+        "indoorDescription": "Hall, venue, or enclosed space"
+      },
+      "outdoorDetails": {
+        "title": "Outdoor details",
+        "publicGarden": "Public garden",
+        "street": "Street",
+        "openSpace": "Open space",
+        "privateGarden": "Private garden"
+      },
+      "permits": {
+        "title": "Permits",
+        "description": "Some outdoor venues require a permit to host a performance.",
+        "hasPermit": "I already have a permit",
+        "needHelp": "I need help obtaining a permit",
+        "helpNote": "Our team will contact you to explain the requirements."
+      },
+      "dates": {
+        "feb15": "February 15, 2026",
+        "feb16": "February 16, 2026",
+        "feb17": "February 17, 2026"
+      },
+      "defaults": {
+        "address": "Damascus, Syria",
+        "area": "Al-Mazzeh"
+      },
+      "summary": {
+        "eyebrow": "Booking summary",
+        "title": "Cost breakdown",
+        "base": "Base band price",
+        "customization": "Customization",
+        "services": "Additional services",
+        "transport": "Transport",
+        "total": "Total",
+        "deposit": "Deposit",
+        "depositRate": "20%",
+        "remaining": "Remaining on the day"
+      },
+      "submit": "Continue to confirmation",
+      "savedNotice": "Occasion details saved. The final confirmation step is not connected yet."
+    },
+    "confirm": {
+      "title": "Your details",
+      "subtitle": "So we can review your request and contact you",
+      "nameLabel": "Full name",
+      "namePlaceholder": "Enter your full name",
+      "phoneLabel": "Phone number",
+      "phonePlaceholder": "+963",
+      "notesLabel": "Additional notes",
+      "optional": "(Optional)",
+      "notesPlaceholder": "Any details you would like to share...",
+      "notice": "This is a booking details preview. No request has been sent and no payment has been made.",
+      "submit": "Confirm booking",
+      "close": "Close"
+    }
   }
 }

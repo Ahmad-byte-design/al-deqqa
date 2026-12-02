@@ -1,0 +1,5 @@
+[     464ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5199/node_modules/.vite/deps/react-dom_client.js?v=0d7702f8:15803
+[     474ms] [INFO] 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙 @ http://localhost:5199/node_modules/.vite/deps/i18next.js?v=0d7702f8:1534
+[  172581ms] [LOG] [vite] server connection lost. Polling for restart... @ http://localhost:5199/@vite/client:1078
+[  173067ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5199/node_modules/.vite/deps/react-dom_client.js?v=0d7702f8:15803
+[  173091ms] [INFO] 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙 @ http://localhost:5199/node_modules/.vite/deps/i18next.js?v=0d7702f8:1534

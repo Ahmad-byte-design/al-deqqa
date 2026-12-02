@@ -1,0 +1,65 @@
+- generic [ref=e3]:
+  - link "تخطَّ إلى المحتوى الرئيسي" [ref=e4] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e5]:
+    - navigation "القائمة الرئيسية" [ref=e7]:
+      - generic [ref=e8]:
+        - link "الدقة" [ref=e9] [cursor=pointer]:
+          - /url: /
+        - generic [ref=e10]:
+          - link "الرئيسية" [ref=e11] [cursor=pointer]:
+            - /url: /
+          - link "من نحن" [ref=e13] [cursor=pointer]:
+            - /url: /about
+          - link "باقات جاهزة" [ref=e15] [cursor=pointer]:
+            - /url: /packages
+        - generic [ref=e17]:
+          - link "صمم مناسبة" [ref=e18] [cursor=pointer]:
+            - /url: /events/new
+          - link "حجوزاتي" [ref=e19] [cursor=pointer]:
+            - /url: /auth/login?returnTo=%2Freservations
+  - main [ref=e21]:
+    - status [ref=e23]: جارٍ التحميل...
+  - contentinfo [ref=e24]:
+    - generic [ref=e26]:
+      - generic [ref=e27]:
+        - link "عالدّقّة" [ref=e28] [cursor=pointer]:
+          - /url: /
+        - paragraph [ref=e29]: منصة رقمية موثوقة لحجز وتنسيق الفرق الموسيقية الأصيلة، التخوت الشرقية، والعروض الفلكلورية الحية للمناسبات الخاصة
+        - generic [ref=e30]: مرخص ومعتمد رسمياً
+        - group [ref=e32]:
+          - generic "اعتمادات الصور · © 2026 عالدقة. جميع الحقوق محفوظة" [ref=e33] [cursor=pointer]
+      - navigation "روابط سريعة" [ref=e34]:
+        - heading "روابط سريعة" [level=2] [ref=e35]
+        - generic [ref=e36]:
+          - link "الرئيسية" [ref=e37] [cursor=pointer]:
+            - /url: /
+          - link "من نحن" [ref=e38] [cursor=pointer]:
+            - /url: /about
+          - link "باقات جاهزة" [ref=e39] [cursor=pointer]:
+            - /url: /packages
+          - link "صمم مناسبتك" [ref=e40] [cursor=pointer]:
+            - /url: /events/new
+          - link "حجوزاتي" [ref=e41] [cursor=pointer]:
+            - /url: /auth/login?returnTo=%2Freservations
+      - region "تواصل معنا" [ref=e42]:
+        - heading "تواصل معنا" [level=2] [ref=e43]
+        - generic [ref=e44]:
+          - link "+966 11 450 8920" [ref=e46] [cursor=pointer]:
+            - /url: tel:+966114508920
+          - link "contact@aaldeqqah.sa" [ref=e49] [cursor=pointer]:
+            - /url: mailto:contact@aaldeqqah.sa
+          - generic [ref=e51]: دمشق سوريا
+          - generic [ref=e54]: "دعم الحجوزات: على مدار الساعة"
+          - link "تسجيل الدخول" [ref=e58] [cursor=pointer]:
+            - /url: /auth/login
+      - region "معايير الثقة والأمان" [ref=e59]:
+        - heading "معايير الثقة والأمان" [level=2] [ref=e60]
+        - paragraph [ref=e61]: ضمان كامل لجاهزية وتواجد الفرق في الوقت المحدد وفق شروط تعاقدية واضحة ودفع إلكتروني آمن.
+        - list [ref=e62]:
+          - listitem [ref=e63]:
+            - generic [ref=e64]: دفع مؤمّن بالكامل
+          - listitem [ref=e66]:
+            - generic [ref=e67]: ضمان جودة الأداء
+          - listitem [ref=e69]:
+            - generic [ref=e70]: عقود حفظ الحقوق

@@ -1,0 +1,148 @@
+- generic [ref=f5e2]:
+  - generic [ref=f5e3]:
+    - link "تخطَّ إلى المحتوى الرئيسي" [ref=f5e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f5e5]:
+      - navigation "القائمة الرئيسية" [ref=f5e7]:
+        - button "فتح القائمة" [ref=f5e8]
+    - main [ref=f5e10]:
+      - region "صمم مناسبتك" [ref=f5e160]:
+        - generic [ref=f5e161]:
+          - navigation "مراحل تصميم المناسبة" [ref=f5e163]:
+            - list [ref=f5e164]:
+              - listitem [ref=f5e165]:
+                - generic [ref=f5e166]:
+                  - generic [ref=f5e167]: تفضيلات المناسبة
+                  - generic [ref=f5e168]: "1"
+              - listitem [ref=f5e169]:
+                - generic [ref=f5e171]:
+                  - generic [ref=f5e172]: تصميم البرنامج
+                  - generic [ref=f5e173]: "2"
+              - listitem [ref=f5e174]:
+                - generic [ref=f5e176]:
+                  - generic [ref=f5e177]: تفاصيل المناسبة
+                  - generic [ref=f5e178]: "3"
+              - listitem [ref=f5e179]:
+                - generic [ref=f5e181]:
+                  - generic [ref=f5e182]: مراجعة الحجز
+                  - generic [ref=f5e183]: "4"
+          - generic [ref=f5e185]:
+            - generic [ref=f5e186]:
+              - paragraph [ref=f5e187]: فرحتك، على ذوقك
+              - heading "صمم مناسبتك" [level=1] [ref=f5e189]
+              - paragraph [ref=f5e190]: كل فرحة إلها إيقاعها… خلينا نلاقي إيقاع فرحتك.
+            - img "تشكيلة من الآلات الشامية المستخدمة في المناسبات" [ref=f5e191]
+          - generic [ref=f5e192]:
+            - region "شو مناسبتك؟" [ref=f5e194]:
+              - generic [ref=f5e195]:
+                - heading "شو مناسبتك؟" [level=2] [ref=f5e196]:
+                  - text: شو مناسبتك؟
+                  - generic [aria-hidden] [ref=f5e197]: "1"
+                - paragraph [ref=f5e198]: اختار المناسبة اللي رح نشاركك فرحتها.
+              - generic [ref=f5e199]:
+                - button "عودة مغترب" [ref=f5e200]
+                - button "افتتاح" [ref=f5e203]
+                - button "عيد ميلاد" [ref=f5e206]
+                - button "تخرج" [ref=f5e209]
+                - button "خطوبة" [ref=f5e212]
+                - button "زواج" [pressed] [ref=f5e215]:
+                  - generic [aria-hidden] [ref=f5e216]: ✓
+            - region "شو الطابع اللي بتحبه؟" [ref=f5e220]:
+              - generic [ref=f5e221]:
+                - heading "شو الطابع اللي بتحبه؟" [level=2] [ref=f5e222]:
+                  - text: شو الطابع اللي بتحبه؟
+                  - generic [aria-hidden] [ref=f5e223]: "2"
+                - paragraph [ref=f5e224]: فينا نمزج أكتر من طابع لفرحتك.
+              - generic [ref=f5e225]:
+                - button "آسيوي" [pressed] [ref=f5e226]:
+                  - generic [aria-hidden] [ref=f5e227]: ✓
+                - button "أوروبي" [ref=f5e230]
+                - button "لاتيني" [ref=f5e233]
+                - button "أفريقي" [ref=f5e236]
+                - button "عربي وشرق أوسطي" [pressed] [ref=f5e239]:
+                  - generic [aria-hidden] [ref=f5e240]: ✓
+            - region "أي ستايل بتفضل؟" [ref=f5e244]:
+              - generic [ref=f5e245]:
+                - heading "أي ستايل بتفضل؟" [level=2] [ref=f5e246]:
+                  - text: أي ستايل بتفضل؟
+                  - generic [aria-hidden] [ref=f5e247]: "3"
+                - paragraph [ref=f5e248]: اختار ستايل أو أكتر من كل طابع.
+              - generic [ref=f5e249]:
+                - group "عربي وشرق أوسطي" [ref=f5e250]:
+                  - paragraph [ref=f5e251]: عربي وشرق أوسطي
+                  - generic [ref=f5e252]:
+                    - button "خليجي" [ref=f5e253]
+                    - button "عراقي" [ref=f5e254]
+                    - button "مصري" [ref=f5e255]
+                    - button "شامي" [ref=f5e256]
+                - group "لاتيني" [ref=f5e257]:
+                  - paragraph [ref=f5e258]: لاتيني
+                  - generic [ref=f5e259]:
+                    - button "باكستيني" [ref=f5e260]
+                    - button "صيني" [ref=f5e261]
+                    - button "كوري" [ref=f5e262]
+                    - button "هندي" [ref=f5e263]
+            - region "إيمتى مناسبتك؟" [ref=f5e265]:
+              - generic [ref=f5e266]:
+                - heading "إيمتى مناسبتك؟" [level=2] [ref=f5e267]:
+                  - text: إيمتى مناسبتك؟
+                  - generic [aria-hidden] [ref=f5e268]: "5"
+                - paragraph [ref=f5e269]: اختياري، فيك تحدد الموعد بعدين.
+              - generic [ref=f5e270]:
+                - generic [ref=f5e271] [cursor=pointer]:
+                  - generic [ref=f5e272]: لسا ما حددت الموعد
+                  - radio "لسا ما حددت الموعد" [checked] [ref=f5e273]
+                - generic [ref=f5e274]:
+                  - generic [ref=f5e275]: ساعة بداية المناسبة
+                  - textbox "ساعة بداية المناسبة" [ref=f5e276]
+                - generic [ref=f5e277]:
+                  - generic [ref=f5e278]: تاريخ المناسبة
+                  - textbox "تاريخ المناسبة" [ref=f5e279]
+            - button "يلا نصمم برنامجك" [ref=f5e281]:
+              - generic [aria-hidden] [ref=f5e282]: ←
+              - text: يلا نصمم برنامجك
+            - status [ref=f5e283]
+    - contentinfo [ref=f5e13]:
+      - generic [ref=f5e15]:
+        - generic [ref=f5e16]:
+          - link "عالدّقّة" [ref=f5e17] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=f5e18]: منصة رقمية موثوقة لحجز وتنسيق الفرق الموسيقية الأصيلة، التخوت الشرقية، والعروض الفلكلورية الحية للمناسبات الخاصة
+          - generic [ref=f5e19]: مرخص ومعتمد رسمياً
+          - group [ref=f5e21]:
+            - generic "اعتمادات الصور · © 2026 عالدقة. جميع الحقوق محفوظة" [ref=f5e22] [cursor=pointer]
+        - navigation "روابط سريعة" [ref=f5e23]:
+          - heading "روابط سريعة" [level=2] [ref=f5e24]
+          - generic [ref=f5e25]:
+            - link "الرئيسية" [ref=f5e26] [cursor=pointer]:
+              - /url: /
+            - link "من نحن" [ref=f5e27] [cursor=pointer]:
+              - /url: /about
+            - link "باقات جاهزة" [ref=f5e28] [cursor=pointer]:
+              - /url: /packages
+            - link "صمم مناسبتك" [ref=f5e29] [cursor=pointer]:
+              - /url: /events/new
+            - link "حجوزاتي" [ref=f5e30] [cursor=pointer]:
+              - /url: /auth/login?returnTo=%2Freservations
+        - region "تواصل معنا" [ref=f5e31]:
+          - heading "تواصل معنا" [level=2] [ref=f5e32]
+          - generic [ref=f5e33]:
+            - link "+966 11 450 8920" [ref=f5e35] [cursor=pointer]:
+              - /url: tel:+966114508920
+            - link "contact@aaldeqqah.sa" [ref=f5e38] [cursor=pointer]:
+              - /url: mailto:contact@aaldeqqah.sa
+            - generic [ref=f5e40]: دمشق سوريا
+            - generic [ref=f5e43]: "دعم الحجوزات: على مدار الساعة"
+            - link "تسجيل الدخول" [ref=f5e47] [cursor=pointer]:
+              - /url: /auth/login
+        - region "معايير الثقة والأمان" [ref=f5e48]:
+          - heading "معايير الثقة والأمان" [level=2] [ref=f5e49]
+          - paragraph [ref=f5e50]: ضمان كامل لجاهزية وتواجد الفرق في الوقت المحدد وفق شروط تعاقدية واضحة ودفع إلكتروني آمن.
+          - list [ref=f5e51]:
+            - listitem [ref=f5e52]:
+              - generic [ref=f5e53]: دفع مؤمّن بالكامل
+            - listitem [ref=f5e55]:
+              - generic [ref=f5e56]: ضمان جودة الأداء
+            - listitem [ref=f5e58]:
+              - generic [ref=f5e59]: عقود حفظ الحقوق
+  - button "Open Tanstack query devtools" [ref=f5e111] [cursor=pointer]

@@ -1,0 +1,5 @@
+[    1500ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://127.0.0.1:4175/node_modules/.vite/deps/react-dom_client.js?v=0d7702f8:15803
+[    1629ms] [INFO] 🌐 i18next is made possible by our own product, Locize — consider powering your project with managed localization (AI, CDN, integrations): https://locize.com 💙 @ http://127.0.0.1:4175/node_modules/.vite/deps/i18next.js?v=0d7702f8:1534
+[   42032ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_RESET @ http://127.0.0.1:4175/src/styles/globals.css?t=1796149673702:1
+[   42033ms] [ERROR] [vite] Failed to reload /src/styles/globals.css. This could be due to syntax errors or importing non-existent modules. (see errors above) @ http://127.0.0.1:4175/@vite/client:364
+[   42036ms] [LOG] [vite] server connection lost. Polling for restart... @ http://127.0.0.1:4175/@vite/client:1078

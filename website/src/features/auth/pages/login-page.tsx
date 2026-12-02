@@ -1,25 +1,41 @@
-import { Link, useSearchParams } from 'react-router'
-import { useTranslation } from 'react-i18next'
-import { AUTH_ROUTES, PUBLIC_ROUTES, isSafeReturnTo } from '@/app/router/routes'
-import { buttonSecondary, buttonText, pageNote, pageSection } from '@/shared/styles/classes'
+import { useSearchParams } from 'react-router'
+import { isSafeReturnTo } from '@/app/router/routes'
+import { AppImage } from '@/shared/components/app-image'
+import { AuthStage } from '../components/auth-stage'
+import { LoginForm } from '../components/login-form'
+import { LoginVisual } from '../components/login-visual'
+import { LOGIN_ASSETS } from '../data/login-content'
 
 export function LoginPage() {
-  const { t } = useTranslation('auth')
   const [searchParams] = useSearchParams()
   const returnTo = searchParams.get('returnTo')
 
   return (
-    <section className={pageSection}>
-      <h1 className="text-2xl">{t('login.title')}</h1>
-      <p className="max-w-[62ch] text-text-muted">{t('login.subtitle')}</p>
-      {isSafeReturnTo(returnTo) && <p>{t('login.returnNotice')}</p>}
-      <p className={pageNote}>{t('login.integrationNotice')}</p>
-      <Link className={buttonSecondary} to={PUBLIC_ROUTES.home}>
-        {t('login.backHome')}
-      </Link>
-      <Link className={buttonText} to={AUTH_ROUTES.register}>
-        {t('register.title')}
-      </Link>
-    </section>
+    <AuthStage>
+      <div className="relative z-10 order-2 w-full xl:absolute xl:left-[579px] xl:top-[59px] xl:w-[707px]">
+        <LoginForm hasSafeReturnTo={isSafeReturnTo(returnTo)} />
+      </div>
+
+      <LoginVisual className="order-first w-full xl:absolute xl:left-[-4px] xl:top-[-8px] xl:w-[665px]" />
+
+      <AppImage
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-0 z-20 hidden w-[131px] xl:block"
+        height={191}
+        loading="lazy"
+        src={LOGIN_ASSETS.topDecoration}
+        width={131}
+      />
+      <AppImage
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[42px] top-[880px] z-20 hidden w-[120px] rotate-[12.46deg] xl:block"
+        height={142}
+        loading="lazy"
+        src={LOGIN_ASSETS.cornerDecoration}
+        width={120}
+      />
+    </AuthStage>
   )
 }

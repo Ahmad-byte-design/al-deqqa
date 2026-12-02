@@ -4,10 +4,22 @@ export const PUBLIC_ROUTES = {
   about: '/about',
   packages: '/packages',
   contact: '/contact',
-  design: '/events/new',
   join: '/join',
   reservations: '/reservations',
+  eventDesign: '/events/new',
 } as const
+
+export function getBandDetailsRoute(bandId: string): string {
+  return `${PUBLIC_ROUTES.packages}/${bandId}`
+}
+
+export function getBandCustomizeRoute(bandId: string): string {
+  return `${PUBLIC_ROUTES.packages}/${bandId}/customize`
+}
+
+export function getBandOccasionRoute(bandId: string): string {
+  return `${PUBLIC_ROUTES.packages}/${bandId}/occasion`
+}
 
 export const PROFILE_ROUTES = {
   customer: '/profile',

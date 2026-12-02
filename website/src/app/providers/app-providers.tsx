@@ -1,3 +1,4 @@
+import { MotionConfig } from 'motion/react'
 import type { PropsWithChildren } from 'react'
 import { I18nProvider } from './i18n-provider'
 import { QueryProvider } from './query-provider'
@@ -7,7 +8,9 @@ export function AppProviders({ children }: PropsWithChildren) {
   return (
     <I18nProvider>
       <ThemeProvider>
-        <QueryProvider>{children}</QueryProvider>
+        <MotionConfig reducedMotion="user">
+          <QueryProvider>{children}</QueryProvider>
+        </MotionConfig>
       </ThemeProvider>
     </I18nProvider>
   )

@@ -1,5 +1,6 @@
-import { NavLink, Outlet } from 'react-router'
+import { NavLink, useOutlet } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import { PageTransition } from '@/shared/components/motion'
 import {
   activeNavLinkClass,
   appMainClass,
@@ -14,6 +15,7 @@ import {
 
 export function DashboardLayout() {
   const { t } = useTranslation('common')
+  const outlet = useOutlet()
 
   return (
     <div className={dashboardShellClass}>
@@ -37,7 +39,7 @@ export function DashboardLayout() {
           <span>{t('navigation.dashboard')}</span>
         </header>
         <main className={appMainClass}>
-          <Outlet />
+          <PageTransition compact>{outlet}</PageTransition>
         </main>
       </div>
     </div>

@@ -1,17 +1,79 @@
+/* eslint-disable react-refresh/only-export-components -- route config owns its lazy page components */
+import { lazy } from 'react'
 import { createBrowserRouter } from 'react-router'
 import { AuthLayout, PublicLayout } from '@/app/layouts'
 import { ProtectedRoute } from '@/app/guards'
-import { AboutPage } from '@/features/about/pages/about-page'
-import { LoginPage } from '@/features/auth/pages/login-page'
-import { RegisterPage } from '@/features/auth/pages/register-page'
-import { ContactPage } from '@/features/contact/pages/contact-page'
-import { EventDesignPage } from '@/features/events/pages/event-design-page'
-import { HomePage } from '@/features/home/pages/home-page'
-import { JoinPage } from '@/features/join/pages/join-page'
-import { PackagesPage } from '@/features/packages/pages/packages-page'
-import { ProfilePage } from '@/features/profile/pages/profile-page'
-import { ReservationsPage } from '@/features/reservations/pages/reservations-page'
-import { NotFoundPage } from '@/shared/components/feedback'
+
+const AboutPage = lazy(() =>
+  import('@/features/about/pages/about-page').then((module) => ({
+    default: module.AboutPage,
+  })),
+)
+const LoginPage = lazy(() =>
+  import('@/features/auth/pages/login-page').then((module) => ({
+    default: module.LoginPage,
+  })),
+)
+const RegisterPage = lazy(() =>
+  import('@/features/auth/pages/register-page').then((module) => ({
+    default: module.RegisterPage,
+  })),
+)
+const ContactPage = lazy(() =>
+  import('@/features/contact/pages/contact-page').then((module) => ({
+    default: module.ContactPage,
+  })),
+)
+const HomePage = lazy(() =>
+  import('@/features/home/pages/home-page').then((module) => ({
+    default: module.HomePage,
+  })),
+)
+const JoinPage = lazy(() =>
+  import('@/features/join/pages/join-page').then((module) => ({
+    default: module.JoinPage,
+  })),
+)
+const PackagesPage = lazy(() =>
+  import('@/features/packages/pages/packages-page').then((module) => ({
+    default: module.PackagesPage,
+  })),
+)
+const BandDetailsPage = lazy(() =>
+  import('@/features/band-details/pages/band-details-page').then((module) => ({
+    default: module.BandDetailsPage,
+  })),
+)
+const BandCustomizePage = lazy(() =>
+  import('@/features/band-details/pages/band-customize-page').then((module) => ({
+    default: module.BandCustomizePage,
+  })),
+)
+const BandOccasionPage = lazy(() =>
+  import('@/features/band-details/pages/band-occasion-page').then((module) => ({
+    default: module.BandOccasionPage,
+  })),
+)
+const ProfilePage = lazy(() =>
+  import('@/features/profile/pages/profile-page').then((module) => ({
+    default: module.ProfilePage,
+  })),
+)
+const ReservationsPage = lazy(() =>
+  import('@/features/reservations/pages/reservations-page').then((module) => ({
+    default: module.ReservationsPage,
+  })),
+)
+const EventDesignPage = lazy(() =>
+  import('@/features/events/pages/event-design-page').then((module) => ({
+    default: module.EventDesignPage,
+  })),
+)
+const NotFoundPage = lazy(() =>
+  import('@/shared/components/feedback/not-found-page').then((module) => ({
+    default: module.NotFoundPage,
+  })),
+)
 
 export const router = createBrowserRouter([
   {
@@ -21,6 +83,9 @@ export const router = createBrowserRouter([
       { index: true, element: <HomePage /> },
       { path: 'about', element: <AboutPage /> },
       { path: 'packages', element: <PackagesPage /> },
+      { path: 'packages/:bandId', element: <BandDetailsPage /> },
+      { path: 'packages/:bandId/customize', element: <BandCustomizePage /> },
+      { path: 'packages/:bandId/occasion', element: <BandOccasionPage /> },
       { path: 'contact', element: <ContactPage /> },
       { path: 'events/new', element: <EventDesignPage /> },
       { path: 'join', element: <JoinPage /> },

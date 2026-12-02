@@ -1,0 +1,162 @@
+- generic [ref=f1e2]:
+  - generic [ref=f1e3]:
+    - link "تخطَّ إلى المحتوى الرئيسي" [ref=f1e4] [cursor=pointer]:
+      - /url: "#main-content"
+    - banner [ref=f1e5]:
+      - navigation "القائمة الرئيسية" [ref=f1e7]:
+        - generic [ref=f1e8]:
+          - link "الدقة" [ref=f1e9] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f1e10]:
+            - link "الرئيسية" [ref=f1e11] [cursor=pointer]:
+              - /url: /
+            - link "من نحن" [ref=f1e13] [cursor=pointer]:
+              - /url: /about
+            - link "باقات جاهزة" [ref=f1e15] [cursor=pointer]:
+              - /url: /packages
+          - generic [ref=f1e17]:
+            - link "صمم مناسبة" [ref=f1e18] [cursor=pointer]:
+              - /url: /events/new
+            - link "حجوزاتي" [ref=f1e19] [cursor=pointer]:
+              - /url: /auth/login?returnTo=%2Freservations
+    - main [ref=f1e21]:
+      - region "صمم مناسبتك" [ref=f1e171]:
+        - generic [ref=f1e172]:
+          - navigation "مراحل تصميم المناسبة" [ref=f1e174]:
+            - list [ref=f1e175]:
+              - listitem [ref=f1e176]:
+                - generic [ref=f1e177]:
+                  - generic [ref=f1e178]: تفضيلات المناسبة
+                  - generic [ref=f1e179]: "1"
+              - listitem [ref=f1e180]:
+                - generic [ref=f1e182]:
+                  - generic [ref=f1e183]: تصميم البرنامج
+                  - generic [ref=f1e184]: "2"
+              - listitem [ref=f1e185]:
+                - generic [ref=f1e187]:
+                  - generic [ref=f1e188]: تفاصيل المناسبة
+                  - generic [ref=f1e189]: "3"
+              - listitem [ref=f1e190]:
+                - generic [ref=f1e192]:
+                  - generic [ref=f1e193]: مراجعة الحجز
+                  - generic [ref=f1e194]: "4"
+          - generic [ref=f1e196]:
+            - generic [ref=f1e197]:
+              - paragraph [ref=f1e198]: فرحتك، على ذوقك
+              - heading "صمم مناسبتك" [level=1] [ref=f1e200]
+              - paragraph [ref=f1e201]: كل فرحة إلها إيقاعها… خلينا نلاقي إيقاع فرحتك.
+            - img "تشكيلة من الآلات الشامية المستخدمة في المناسبات" [ref=f1e202]
+          - generic [ref=f1e203]:
+            - region "شو مناسبتك؟" [ref=f1e205]:
+              - generic [ref=f1e206]:
+                - heading "شو مناسبتك؟" [level=2] [ref=f1e207]:
+                  - text: شو مناسبتك؟
+                  - generic [aria-hidden] [ref=f1e208]: "1"
+                - paragraph [ref=f1e209]: اختار المناسبة اللي رح نشاركك فرحتها.
+              - generic [ref=f1e210]:
+                - button "عودة مغترب" [ref=f1e211]
+                - button "افتتاح" [pressed] [ref=f1e214]:
+                  - generic [aria-hidden] [ref=f1e296]: ✓
+                - button "عيد ميلاد" [ref=f1e217]
+                - button "تخرج" [ref=f1e220]
+                - button "خطوبة" [ref=f1e223]
+                - button "زواج" [ref=f1e226]
+            - region "شو الطابع اللي بتحبه؟" [ref=f1e231]:
+              - generic [ref=f1e232]:
+                - heading "شو الطابع اللي بتحبه؟" [level=2] [ref=f1e233]:
+                  - text: شو الطابع اللي بتحبه؟
+                  - generic [aria-hidden] [ref=f1e234]: "2"
+                - paragraph [ref=f1e235]: فينا نمزج أكتر من طابع لفرحتك.
+              - generic [ref=f1e236]:
+                - button "آسيوي" [pressed] [ref=f1e237]:
+                  - generic [aria-hidden] [ref=f1e238]: ✓
+                - button "أوروبي" [ref=f1e241]
+                - button "لاتيني" [ref=f1e244]
+                - button "أفريقي" [ref=f1e247]
+                - button "عربي وشرق أوسطي" [pressed] [ref=f1e250]:
+                  - generic [aria-hidden] [ref=f1e251]: ✓
+            - region "أي ستايل بتفضل؟" [ref=f1e255]:
+              - generic [ref=f1e256]:
+                - heading "أي ستايل بتفضل؟" [level=2] [ref=f1e257]:
+                  - text: أي ستايل بتفضل؟
+                  - generic [aria-hidden] [ref=f1e258]: "3"
+                - paragraph [ref=f1e259]: اختار ستايل أو أكتر من كل طابع.
+              - generic [ref=f1e260]:
+                - group "عربي وشرق أوسطي" [ref=f1e261]:
+                  - paragraph [ref=f1e262]: عربي وشرق أوسطي
+                  - generic [ref=f1e263]:
+                    - button "خليجي" [ref=f1e264]
+                    - button "عراقي" [ref=f1e265]
+                    - button "مصري" [ref=f1e266]
+                    - button "شامي" [ref=f1e267]
+                - group "لاتيني" [ref=f1e268]:
+                  - paragraph [ref=f1e269]: لاتيني
+                  - generic [ref=f1e270]:
+                    - button "باكستيني" [ref=f1e271]
+                    - button "صيني" [ref=f1e272]
+                    - button "كوري" [ref=f1e273]
+                    - button "هندي" [ref=f1e274]
+            - region "إيمتى مناسبتك؟" [ref=f1e276]:
+              - generic [ref=f1e277]:
+                - heading "إيمتى مناسبتك؟" [level=2] [ref=f1e278]:
+                  - text: إيمتى مناسبتك؟
+                  - generic [aria-hidden] [ref=f1e279]: "5"
+                - paragraph [ref=f1e280]: اختياري، فيك تحدد الموعد بعدين.
+              - generic [ref=f1e281]:
+                - generic [ref=f1e282] [cursor=pointer]:
+                  - generic [ref=f1e283]: لسا ما حددت الموعد
+                  - radio "لسا ما حددت الموعد" [checked] [ref=f1e284]
+                - generic [ref=f1e285]:
+                  - generic [ref=f1e286]: ساعة بداية المناسبة
+                  - textbox "ساعة بداية المناسبة" [ref=f1e287]
+                - generic [ref=f1e288]:
+                  - generic [ref=f1e289]: تاريخ المناسبة
+                  - textbox "تاريخ المناسبة" [ref=f1e290]
+            - button "يلا نصمم برنامجك" [ref=f1e293]:
+              - generic [aria-hidden] [ref=f1e294]: ←
+              - text: يلا نصمم برنامجك
+            - status [ref=f1e295]: حفظنا تفضيلاتك. خطوة تصميم البرنامج هي التالية.
+    - contentinfo [ref=f1e24]:
+      - generic [ref=f1e26]:
+        - generic [ref=f1e27]:
+          - link "عالدّقّة" [ref=f1e28] [cursor=pointer]:
+            - /url: /
+          - paragraph [ref=f1e29]: منصة رقمية موثوقة لحجز وتنسيق الفرق الموسيقية الأصيلة، التخوت الشرقية، والعروض الفلكلورية الحية للمناسبات الخاصة
+          - generic [ref=f1e30]: مرخص ومعتمد رسمياً
+          - group [ref=f1e32]:
+            - generic "اعتمادات الصور · © 2026 عالدقة. جميع الحقوق محفوظة" [ref=f1e33] [cursor=pointer]
+        - navigation "روابط سريعة" [ref=f1e34]:
+          - heading "روابط سريعة" [level=2] [ref=f1e35]
+          - generic [ref=f1e36]:
+            - link "الرئيسية" [ref=f1e37] [cursor=pointer]:
+              - /url: /
+            - link "من نحن" [ref=f1e38] [cursor=pointer]:
+              - /url: /about
+            - link "باقات جاهزة" [ref=f1e39] [cursor=pointer]:
+              - /url: /packages
+            - link "صمم مناسبتك" [ref=f1e40] [cursor=pointer]:
+              - /url: /events/new
+            - link "حجوزاتي" [ref=f1e41] [cursor=pointer]:
+              - /url: /auth/login?returnTo=%2Freservations
+        - region "تواصل معنا" [ref=f1e42]:
+          - heading "تواصل معنا" [level=2] [ref=f1e43]
+          - generic [ref=f1e44]:
+            - link "+966 11 450 8920" [ref=f1e46] [cursor=pointer]:
+              - /url: tel:+966114508920
+            - link "contact@aaldeqqah.sa" [ref=f1e49] [cursor=pointer]:
+              - /url: mailto:contact@aaldeqqah.sa
+            - generic [ref=f1e51]: دمشق سوريا
+            - generic [ref=f1e54]: "دعم الحجوزات: على مدار الساعة"
+            - link "تسجيل الدخول" [ref=f1e58] [cursor=pointer]:
+              - /url: /auth/login
+        - region "معايير الثقة والأمان" [ref=f1e59]:
+          - heading "معايير الثقة والأمان" [level=2] [ref=f1e60]
+          - paragraph [ref=f1e61]: ضمان كامل لجاهزية وتواجد الفرق في الوقت المحدد وفق شروط تعاقدية واضحة ودفع إلكتروني آمن.
+          - list [ref=f1e62]:
+            - listitem [ref=f1e63]:
+              - generic [ref=f1e64]: دفع مؤمّن بالكامل
+            - listitem [ref=f1e66]:
+              - generic [ref=f1e67]: ضمان جودة الأداء
+            - listitem [ref=f1e69]:
+              - generic [ref=f1e70]: عقود حفظ الحقوق
+  - button "Open Tanstack query devtools" [ref=f1e122] [cursor=pointer]

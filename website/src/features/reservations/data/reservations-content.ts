@@ -1,0 +1,124 @@
+export type ReservationStatus =
+  | 'awaitingConfirmation'
+  | 'processing'
+  | 'confirmed'
+  | 'cancelled'
+
+export type ReservationFilter = 'all' | ReservationStatus
+
+export interface Reservation {
+  bandNameKey: string
+  dateKey: string
+  id: string
+  image: {
+    altKey: string
+    height: number
+    src: string
+    width: number
+  }
+  locationKey: string
+  /** Design price is already the final total, so the deposit is derived from it. */
+  price: number
+  reasonKey?: string
+  reference: string
+  status: ReservationStatus
+  timeKey: string
+}
+
+export const reservationFilters: readonly {
+  id: ReservationFilter
+  labelKey: string
+}[] = [
+  { id: 'all', labelKey: 'reservations.tabs.all' },
+  { id: 'processing', labelKey: 'reservations.tabs.processing' },
+  { id: 'awaitingConfirmation', labelKey: 'reservations.tabs.awaitingConfirmation' },
+  { id: 'confirmed', labelKey: 'reservations.tabs.confirmed' },
+  { id: 'cancelled', labelKey: 'reservations.tabs.cancelled' },
+]
+
+export const RESERVATION_DEPOSIT_PERCENT = 20
+
+export const reservations: readonly Reservation[] = [
+  {
+    id: 'leiali',
+    bandNameKey: 'reservations.bands.leiali',
+    status: 'awaitingConfirmation',
+    locationKey: 'reservations.locations.rifDimashq',
+    timeKey: 'reservations.times.730pm',
+    dateKey: 'reservations.dates.tueFeb17',
+    price: 320,
+    reference: 'DL-2041',
+    image: {
+      src: '/images/home/bands/leiali-al-sham.png',
+      altKey: 'reservations.images.leiali',
+      width: 1672,
+      height: 941,
+    },
+  },
+  {
+    id: 'latino',
+    bandNameKey: 'reservations.bands.latino',
+    status: 'processing',
+    locationKey: 'reservations.locations.damascusHotel',
+    timeKey: 'reservations.times.830pm',
+    dateKey: 'reservations.dates.thuMay7',
+    price: 390,
+    reference: 'DL-2038',
+    image: {
+      src: '/images/home/bands/istanbul.png',
+      altKey: 'reservations.images.latino',
+      width: 1672,
+      height: 941,
+    },
+  },
+  {
+    id: 'dan',
+    bandNameKey: 'reservations.bands.dan',
+    status: 'cancelled',
+    locationKey: 'reservations.locations.rifDimashq',
+    timeKey: 'reservations.times.730pm',
+    dateKey: 'reservations.dates.tueFeb17',
+    price: 320,
+    reference: 'DL-2033',
+    reasonKey: 'reservations.reasons.scheduleChange',
+    image: {
+      src: '/images/packages/band-daqqa-wa-farha.png',
+      altKey: 'reservations.images.dan',
+      width: 1536,
+      height: 1024,
+    },
+  },
+  {
+    id: 'nagham',
+    bandNameKey: 'reservations.bands.nagham',
+    status: 'confirmed',
+    locationKey: 'reservations.locations.rifDimashq',
+    timeKey: 'reservations.times.730pm',
+    dateKey: 'reservations.dates.tueFeb17',
+    price: 320,
+    reference: 'DL-2029',
+    image: {
+      src: '/images/packages/band-saharat-al-sham.png',
+      altKey: 'reservations.images.nagham',
+      width: 1536,
+      height: 1024,
+    },
+  },
+]
+
+export function getVisibleReservations(
+  filter: ReservationFilter,
+): readonly Reservation[] {
+  if (filter === 'all') return reservations
+
+  return reservations.filter((reservation) => reservation.status === filter)
+}
+
+export function getReservationDeposit(price: number): {
+  deposit: number
+  remaining: number
+} {
+  const deposit = Math.round((price * RESERVATION_DEPOSIT_PERCENT) / 100)
+
+  return { deposit, remaining: price - deposit }
+}

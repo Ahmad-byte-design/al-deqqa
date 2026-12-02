@@ -1,22 +1,36 @@
-import { Link } from 'react-router'
-import { useTranslation } from 'react-i18next'
-import { AUTH_ROUTES, PUBLIC_ROUTES } from '@/app/router/routes'
-import { buttonSecondary, buttonText, pageNote, pageSection } from '@/shared/styles/classes'
+import { AppImage } from '@/shared/components/app-image'
+import { AuthStage } from '../components/auth-stage'
+import { RegisterForm } from '../components/register-form'
+import { RegisterVisual } from '../components/register-visual'
+import { REGISTER_ASSETS } from '../data/register-content'
 
 export function RegisterPage() {
-  const { t } = useTranslation('auth')
-
   return (
-    <section className={pageSection}>
-      <h1 className="text-2xl">{t('register.title')}</h1>
-      <p className="max-w-[62ch] text-text-muted">{t('register.subtitle')}</p>
-      <p className={pageNote}>{t('register.integrationNotice')}</p>
-      <Link className={buttonSecondary} to={PUBLIC_ROUTES.home}>
-        {t('register.backHome')}
-      </Link>
-      <Link className={buttonText} to={AUTH_ROUTES.login}>
-        {t('login.title')}
-      </Link>
-    </section>
+    <AuthStage>
+      <div className="relative z-10 order-2 w-full xl:absolute xl:left-[579px] xl:top-[59px] xl:w-[707px]">
+        <RegisterForm />
+      </div>
+
+      <RegisterVisual className="order-first w-full xl:absolute xl:left-[-4px] xl:top-[-8px] xl:w-[665px]" />
+
+      <AppImage
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 top-0 z-20 hidden w-[131px] xl:block"
+        height={191}
+        loading="lazy"
+        src={REGISTER_ASSETS.topDecoration}
+        width={131}
+      />
+      <AppImage
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[42px] top-[880px] z-20 hidden w-[120px] rotate-[12.46deg] xl:block"
+        height={142}
+        loading="lazy"
+        src={REGISTER_ASSETS.plantDecoration}
+        width={120}
+      />
+    </AuthStage>
   )
 }
