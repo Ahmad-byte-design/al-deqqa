@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, useState } from 'react'
+import { StrictMode } from 'react'
 import ReactDOM from 'react-dom/client'
 import { AxiosError } from 'axios'
 import {
@@ -12,7 +12,6 @@ import { useAuthStore } from '@/stores/auth-store'
 import { setUnauthorizedHandler, getErrorMessage } from '@/lib/api'
 import { handleServerError } from '@/lib/handle-server-error'
 import { sanitizeRedirect } from '@/lib/sanitize-redirect'
-import { refresh, getMe } from '@/features/auth/api/auth.api'
 import { DirectionProvider } from './context/direction-provider'
 import { FontProvider } from './context/font-provider'
 import { ThemeProvider } from './context/theme-provider'
@@ -77,61 +76,6 @@ setUnauthorizedHandler(() => {
   })
 })
 
-// Bootstrap component: handles initial auth state
-function AppBootstrap({ children }: { children: React.ReactNode }) {
-  const [isBootstrapping, setIsBootstrapping] = useState(true)
-  const { refreshToken, setSession, setStatus, reset } = useAuthStore()
-
-  useEffect(() => {
-    async function bootstrap() {
-      if (!refreshToken) {
-        setStatus('unauthenticated')
-        setIsBootstrapping(false)
-        return
-      }
-
-      try {
-        setStatus('loading')
-
-        // Refresh tokens
-        const tokens = await refresh(refreshToken)
-
-        // Get user info
-        const user = await getMe()
-
-        // Admin-only check
-        if (user.role !== 'admin') {
-          reset()
-          toast.error('هذا الحساب لا يملك صلاحية الوصول إلى لوحة التحكم')
-          setIsBootstrapping(false)
-          return
-        }
-
-        setSession({ ...tokens, user })
-      } catch (error) {
-        const message = getErrorMessage(error)
-        // eslint-disable-next-line no-console
-        console.warn('Bootstrap failed:', message)
-        reset()
-      } finally {
-        setIsBootstrapping(false)
-      }
-    }
-
-    bootstrap()
-  }, []) // Run once on mount
-
-  if (isBootstrapping) {
-    return (
-      <div className='flex min-h-screen items-center justify-center'>
-        <div className='size-8 animate-spin rounded-full border-b-2 border-primary' />
-      </div>
-    )
-  }
-
-  return <>{children}</>
-}
-
 // Render the app
 const rootElement = document.getElementById('root')!
 if (!rootElement.innerHTML) {
@@ -142,9 +86,7 @@ if (!rootElement.innerHTML) {
         <ThemeProvider>
           <FontProvider>
             <DirectionProvider>
-              <AppBootstrap>
-                <RouterProvider router={router} />
-              </AppBootstrap>
+              <RouterProvider router={router} />
             </DirectionProvider>
           </FontProvider>
         </ThemeProvider>
