@@ -80,9 +80,3 @@ export const useAuthStore = create<AuthState>()((set) => ({
     })
   },
 }))
-
-// Expose store globally for the API client
-if (typeof window !== 'undefined') {
-  ;(window as unknown as { __authStore: typeof useAuthStore }).__authStore =
-    useAuthStore
-}
