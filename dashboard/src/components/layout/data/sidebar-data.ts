@@ -9,11 +9,6 @@ import {
 import { type SidebarData } from '../types'
 
 export const sidebarData: SidebarData = {
-  user: {
-    name: '',
-    email: '',
-    avatar: '/avatars/shadcn.jpg',
-  },
   teams: [],
 
   navGroups: [

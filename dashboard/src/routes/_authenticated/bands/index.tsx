@@ -1,6 +1,15 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Bands } from '@/features/bands'
+import { z } from 'zod'
+import { BandsListPage } from '@/features/bands/bands-list-page'
+
+const bandsSearchSchema = z.object({
+  page: z.number().int().positive().catch(1),
+  limit: z.number().int().positive().max(100).catch(20),
+  search: z.string().optional(),
+  genreId: z.string().uuid().optional(),
+})
 
 export const Route = createFileRoute('/_authenticated/bands/')({
-  component: Bands,
+  validateSearch: bandsSearchSchema,
+  component: BandsListPage,
 })

@@ -2,18 +2,12 @@ import { createFileRoute, redirect } from '@tanstack/react-router'
 import { AuthenticatedLayout } from '@/components/layout/authenticated-layout'
 
 export const Route = createFileRoute('/_authenticated')({
-  beforeLoad: async ({ context, location }) => {
+  beforeLoad: ({ context, location }) => {
     const { authStore } = context
-
     const state = authStore.getState()
 
-    // Wait for bootstrap if needed
-    if (state.status === 'idle' && state.refreshToken) {
-      // Bootstrap will happen in main.tsx
-      // For now, just check status after a brief moment
-      await new Promise((resolve) => setTimeout(resolve, 100))
-    }
-
+    // Bootstrap runs in root route beforeLoad, so by the time we get here
+    // the status is already set. Just check if authenticated and admin.
     if (
       state.status !== 'authenticated' ||
       !state.user ||

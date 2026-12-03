@@ -1,5 +1,6 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
 import { env } from '@/config/env'
+import { useAuthStore } from '@/stores/auth-store'
 import type { AuthResponse, TokenPair } from '@/types'
 
 export const apiClient = axios.create({
@@ -121,16 +122,10 @@ apiClient.interceptors.response.use(
   }
 )
 
-// Helper functions (avoid importing auth-store directly to prevent circular deps)
+// Helper functions
 function getAccessToken(): string | null {
   if (typeof window === 'undefined') return null
-  // Access zustand store directly
-  const store = (
-    window as unknown as {
-      __authStore?: { getState: () => { accessToken: string | null } }
-    }
-  ).__authStore
-  return store?.getState().accessToken ?? null
+  return useAuthStore.getState().accessToken
 }
 
 function getRefreshToken(): string | null {
@@ -144,24 +139,10 @@ function getRefreshToken(): string | null {
 
 function setTokens(tokens: TokenPair | AuthResponse) {
   if (typeof window === 'undefined') return
-
-  const store = (
-    window as unknown as {
-      __authStore?: {
-        getState: () => { setSession: (data: AuthResponse | TokenPair) => void }
-      }
-    }
-  ).__authStore
-  store?.getState().setSession(tokens)
+  useAuthStore.getState().setSession(tokens)
 }
 
 function clearSession() {
   if (typeof window === 'undefined') return
-
-  const store = (
-    window as unknown as {
-      __authStore?: { getState: () => { reset: () => void } }
-    }
-  ).__authStore
-  store?.getState().reset()
+  useAuthStore.getState().reset()
 }

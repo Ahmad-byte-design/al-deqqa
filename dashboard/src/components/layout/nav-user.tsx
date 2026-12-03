@@ -20,13 +20,7 @@ import {
 } from '@/components/ui/sidebar'
 import { SignOutDialog } from '@/components/sign-out-dialog'
 
-type NavUserProps = {
-  user: {
-    name: string
-    email: string
-    avatar: string
-  }
-}
+type NavUserProps = Record<string, never>
 
 function getInitials(fullName: string): string {
   if (!fullName) return 'AD'
@@ -35,7 +29,7 @@ function getInitials(fullName: string): string {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
 }
 
-export function NavUser({ user: _user }: NavUserProps) {
+export function NavUser(_props: NavUserProps) {
   const { isMobile } = useSidebar()
   const [open, setOpen] = useDialogState()
   const authUser = useAuthStore((state) => state.user)
@@ -55,7 +49,6 @@ export function NavUser({ user: _user }: NavUserProps) {
                 className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
               >
                 <Avatar className='size-8 rounded-lg'>
-                  <AvatarImage src={_user.avatar} alt={displayName} />
                   <AvatarFallback className='rounded-lg'>
                     {initials}
                   </AvatarFallback>
@@ -76,7 +69,6 @@ export function NavUser({ user: _user }: NavUserProps) {
               <DropdownMenuLabel className='p-0 font-normal'>
                 <div className='flex items-center gap-2 px-1 py-1.5 text-start text-sm'>
                   <Avatar className='size-8 rounded-lg'>
-                    <AvatarImage src={_user.avatar} alt={displayName} />
                     <AvatarFallback className='rounded-lg'>
                       {initials}
                     </AvatarFallback>

@@ -7,13 +7,26 @@ import { Toaster } from '@/components/ui/sonner'
 import { NavigationProgress } from '@/components/navigation-progress'
 import { GeneralError } from '@/features/errors/general-error'
 import { NotFoundError } from '@/features/errors/not-found-error'
+import { bootstrapAuth } from '@/features/auth/bootstrap'
 
 interface RouterContext {
   queryClient: QueryClient
   authStore: typeof useAuthStore
 }
 
+function RootSpinner() {
+  return (
+    <div className='flex min-h-screen items-center justify-center'>
+      <div className='size-8 animate-spin rounded-full border-b-2 border-primary' />
+    </div>
+  )
+}
+
 export const Route = createRootRouteWithContext<RouterContext>()({
+  beforeLoad: async () => {
+    // Bootstrap authentication state before any route loads
+    await bootstrapAuth()
+  },
   component: () => {
     return (
       <>
@@ -29,6 +42,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       </>
     )
   },
+  pendingComponent: RootSpinner,
   notFoundComponent: NotFoundError,
   errorComponent: GeneralError,
 })
