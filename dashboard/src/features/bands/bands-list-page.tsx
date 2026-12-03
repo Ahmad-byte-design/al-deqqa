@@ -1,3 +1,6 @@
+// BLOCKED-BY-BACKEND: the contract has no create-band endpoint nor update/delete for band core data;
+// only /admin/bands (list), /admin/bands/{id}/status and band content (packages, addons, media).
+
 import { useMemo, useState, useEffect, useCallback } from 'react'
 import { Link, getRouteApi } from '@tanstack/react-router'
 import {
