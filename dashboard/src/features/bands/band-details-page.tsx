@@ -2,7 +2,6 @@ import {
   Link,
   useParams,
   getRouteApi,
-  useNavigate,
 } from '@tanstack/react-router'
 import {
   ArrowRight,
@@ -49,8 +48,6 @@ export function BandDetailsPage() {
   ) => {
     navigate({
       search: (prev) => ({ ...prev, tab }),
-    })
-  }
     })
   }
 

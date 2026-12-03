@@ -48,7 +48,7 @@ export function BandsListPage() {
   const search = route.useSearch()
   const navigate = route.useNavigate()
 
-  const { page, limit, search: searchTerm, genreId } = search
+  const { page = 1, limit = 20, search: searchTerm, genreId } = search
 
   // Local state for search input (debounced)
   const [searchInput, setSearchInput] = useState(searchTerm || '')
