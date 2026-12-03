@@ -21,12 +21,7 @@ const profileFormSchema = z.object({
     .string()
     .min(1, 'الاسم الكامل مطلوب')
     .max(150, 'الاسم الكامل يجب ألا يتجاوز 150 حرفاً'),
-  phone: z
-    .string()
-    .max(30, 'رقم الهاتف يجب ألا يتجاوز 30 حرفاً')
-    .optional()
-    .or(z.literal('')),
-  email: z.string().email(),
+  phone: z.string().min(1, 'رقم الهاتف مطلوب'),
 })
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>
@@ -40,8 +35,7 @@ export function ProfileForm() {
     values: user
       ? {
           fullName: user.fullName,
-          phone: user.phone || '',
-          email: user.email,
+          phone: user.phone,
         }
       : undefined,
   })
@@ -50,7 +44,6 @@ export function ProfileForm() {
     updateProfile.mutate(
       {
         fullName: data.fullName,
-        phone: data.phone || undefined,
       },
       {
         onSuccess: () => {
@@ -101,22 +94,9 @@ export function ProfileForm() {
           name='phone'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>رقم الهاتف (اختياري)</FormLabel>
+              <FormLabel>رقم الهاتف</FormLabel>
               <FormControl>
-                <Input {...field} dir='ltr' />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name='email'
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>البريد الإلكتروني</FormLabel>
-              <FormControl>
-                <Input {...field} disabled dir='ltr' />
+                <Input {...field} dir='ltr' disabled />
               </FormControl>
               <FormMessage />
             </FormItem>

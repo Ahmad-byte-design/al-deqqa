@@ -5,8 +5,7 @@ export type Role = 'user' | 'admin'
 export interface User {
   id: string
   fullName: string
-  email: string
-  phone?: string | null
+  phone: string
   role: Role
 }
 
@@ -26,7 +25,7 @@ export interface AuthResponse {
 }
 
 export interface LoginRequest {
-  email: string
+  phone: string
   password: string
 }
 

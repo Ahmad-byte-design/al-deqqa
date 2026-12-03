@@ -45,7 +45,7 @@ export function ProfileDropdown() {
                 {user?.fullName || 'Admin'}
               </p>
               <p className='text-xs leading-none text-muted-foreground'>
-                {user?.email || ''}
+                {user?.phone || ''}
               </p>
             </div>
           </DropdownMenuLabel>

@@ -4,21 +4,18 @@ import { type Locator, userEvent } from 'vitest/browser'
 import { UserAuthForm } from './user-auth-form'
 
 const FORM_MESSAGES = {
-  emailEmpty: 'Please enter your email.',
-  passwordEmpty: 'Please enter your password.',
-  passwordShort: 'Password must be at least 7 characters long.',
+  phoneEmpty: 'الرجاء إدخال رقم الهاتف',
+  phoneInvalid: 'الرجاء إدخال رقم هاتف صحيح',
+  passwordEmpty: 'الرجاء إدخال كلمة المرور',
 } as const
 
 const navigate = vi.fn()
-const setUserMock = vi.fn()
-const setAccessTokenMock = vi.fn()
+const mutateAsync = vi.fn()
 
-vi.mock('@/stores/auth-store', () => ({
-  useAuthStore: () => ({
-    auth: {
-      setUser: setUserMock,
-      setAccessToken: setAccessTokenMock,
-    },
+vi.mock('@/features/auth/hooks', () => ({
+  useLoginMutation: () => ({
+    mutateAsync,
+    isPending: false,
   }),
 }))
 
@@ -27,6 +24,7 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   return {
     ...actual,
     useNavigate: () => navigate,
+    useSearch: () => ({ redirect: undefined }),
     Link: ({
       children,
       to,
@@ -44,89 +42,93 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
   }
 })
 
-vi.mock('@/lib/utils', async (orig) => ({
-  ...(await orig()),
-  sleep: vi.fn(() => Promise.resolve()),
-}))
-
 describe('UserAuthForm', () => {
   describe('Rendering without redirectTo', () => {
     let screen: RenderResult
-    let emailInput: Locator
+    let phoneInput: Locator
     let passwordInput: Locator
     let signInButton: Locator
-    let forgotPasswordLink: Locator
 
     beforeEach(async () => {
       vi.clearAllMocks()
       screen = await render(<UserAuthForm />)
-      emailInput = screen.getByRole('textbox', { name: /^Email$/i })
-      passwordInput = screen.getByLabelText(/^Password$/i)
-      signInButton = screen.getByRole('button', { name: /^Sign in$/i })
-      forgotPasswordLink = screen.getByText(/^Forgot password\?$/i)
+      phoneInput = screen.getByLabelText(/رقم الهاتف/i)
+      passwordInput = screen.getByLabelText(/كلمة المرور/i)
+      signInButton = screen.getByRole('button', { name: /تسجيل الدخول/i })
     })
 
-    it('renders fields, submit button, and forgot password link', async () => {
-      await expect.element(emailInput).toBeInTheDocument()
+    it('renders fields and submit button', async () => {
+      await expect.element(phoneInput).toBeInTheDocument()
       await expect.element(passwordInput).toBeInTheDocument()
       await expect.element(signInButton).toBeInTheDocument()
-      await expect.element(forgotPasswordLink).toBeInTheDocument()
     })
 
     it('shows validation messages when submitting empty form', async () => {
       await userEvent.click(signInButton)
 
       await expect
-        .element(screen.getByText(FORM_MESSAGES.emailEmpty))
+        .element(screen.getByText(FORM_MESSAGES.phoneEmpty))
         .toBeInTheDocument()
       await expect
         .element(screen.getByText(FORM_MESSAGES.passwordEmpty))
         .toBeInTheDocument()
     })
 
-    it('authenticates and navigates to default route on success', async () => {
-      await userEvent.fill(emailInput, 'a@b.com')
-      await userEvent.fill(passwordInput, '1234567')
+    it('authenticates and navigates on success', async () => {
+      mutateAsync.mockResolvedValue({
+        user: {
+          id: 'user-123',
+          phone: '+966500000000',
+          fullName: 'Admin User',
+          role: 'admin',
+        },
+        accessToken: 'mock-access-token',
+        refreshToken: 'mock-refresh-token',
+      })
+
+      await userEvent.fill(phoneInput, '+966500000000')
+      await userEvent.fill(passwordInput, 'password123')
 
       await userEvent.click(signInButton)
 
-      await vi.waitFor(() => expect(setUserMock).toHaveBeenCalledOnce())
-      expect(setUserMock).toHaveBeenCalledWith(
-        expect.objectContaining({
-          email: 'a@b.com',
-          accountNo: expect.any(String),
-          role: expect.any(Array),
-          exp: expect.any(Number),
-        })
-      )
-      expect(setAccessTokenMock).toHaveBeenCalledOnce()
-      expect(setAccessTokenMock).toHaveBeenCalledWith('mock-access-token')
+      await vi.waitFor(() => expect(mutateAsync).toHaveBeenCalledOnce())
+      expect(mutateAsync).toHaveBeenCalledWith({
+        phone: '+966500000000',
+        password: 'password123',
+      })
 
-      await vi.waitFor(() =>
-        expect(navigate).toHaveBeenCalledWith({ to: '/', replace: true })
-      )
+      await vi.waitFor(() => expect(navigate).toHaveBeenCalled())
     })
   })
 
   it('navigates to redirectTo when provided', async () => {
     vi.clearAllMocks()
+    
+    mutateAsync.mockResolvedValue({
+      user: {
+        id: 'user-123',
+        phone: '+966500000000',
+        fullName: 'Admin User',
+        role: 'admin',
+      },
+      accessToken: 'mock-access-token',
+      refreshToken: 'mock-refresh-token',
+    })
 
-    const { getByRole, getByLabelText } = await render(
+    const { getByLabelText, getByRole } = await render(
       <UserAuthForm redirectTo='/settings' />
     )
 
-    await userEvent.fill(getByRole('textbox', { name: /Email/i }), 'a@b.com')
-    await userEvent.fill(getByLabelText('Password'), '1234567')
+    await userEvent.fill(getByLabelText(/رقم الهاتف/i), '+966500000000')
+    await userEvent.fill(getByLabelText(/كلمة المرور/i), 'password123')
 
-    await userEvent.click(getByRole('button', { name: /Sign in/i }))
+    await userEvent.click(getByRole('button', { name: /تسجيل الدخول/i }))
 
-    await vi.waitFor(() => expect(setUserMock).toHaveBeenCalledOnce())
-    expect(setAccessTokenMock).toHaveBeenCalledOnce()
+    await vi.waitFor(() => expect(mutateAsync).toHaveBeenCalledOnce())
 
     await vi.waitFor(() =>
       expect(navigate).toHaveBeenCalledWith({
         to: '/settings',
-        replace: true,
       })
     )
   })

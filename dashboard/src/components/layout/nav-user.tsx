@@ -35,7 +35,7 @@ export function NavUser(_props: NavUserProps) {
   const authUser = useAuthStore((state) => state.user)
 
   const displayName = authUser?.fullName || 'المسؤول'
-  const displayEmail = authUser?.email || 'admin@example.com'
+  const displayPhone = authUser?.phone || '+966xxxxxxxxx'
   const initials = getInitials(displayName)
 
   return (
@@ -55,7 +55,7 @@ export function NavUser(_props: NavUserProps) {
                 </Avatar>
                 <div className='grid flex-1 text-start text-sm leading-tight'>
                   <span className='truncate font-semibold'>{displayName}</span>
-                  <span className='truncate text-xs'>{displayEmail}</span>
+                  <span className='truncate text-xs'>{displayPhone}</span>
                 </div>
                 <ChevronsUpDown className='ms-auto size-4' />
               </SidebarMenuButton>
@@ -77,7 +77,7 @@ export function NavUser(_props: NavUserProps) {
                     <span className='truncate font-semibold'>
                       {displayName}
                     </span>
-                    <span className='truncate text-xs'>{displayEmail}</span>
+                    <span className='truncate text-xs'>{displayPhone}</span>
                   </div>
                 </div>
               </DropdownMenuLabel>

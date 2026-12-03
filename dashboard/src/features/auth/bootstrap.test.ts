@@ -47,10 +47,9 @@ describe('bootstrapAuth', () => {
 
     const mockUser = {
       id: 'user-123',
-      email: 'admin@test.com',
+      phone: '+966500000000',
       fullName: 'Admin User',
       role: 'admin' as const,
-      phone: null,
     }
 
     vi.mocked(authApi.refresh).mockResolvedValue(mockTokens)
@@ -83,10 +82,9 @@ describe('bootstrapAuth', () => {
 
     const mockUser = {
       id: 'user-123',
-      email: 'customer@test.com',
+      phone: '+966500000001',
       fullName: 'Customer User',
       role: 'user' as const,
-      phone: null,
     }
 
     vi.mocked(authApi.refresh).mockResolvedValue(mockTokens)
@@ -167,10 +165,9 @@ describe('bootstrapAuth', () => {
 
     const mockUser = {
       id: 'user-123',
-      email: 'admin@test.com',
+      phone: '+966500000000',
       fullName: 'Admin User',
       role: 'admin' as const,
-      phone: null,
     }
 
     vi.mocked(authApi.refresh).mockResolvedValue(mockTokens)

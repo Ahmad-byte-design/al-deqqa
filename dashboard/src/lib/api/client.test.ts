@@ -71,7 +71,7 @@ describe('API Client', () => {
       refreshToken: 'test-refresh-token',
     })
 
-    apiClient.post('/auth/login', { email: 'test@test.com', password: 'pass' })
+    apiClient.post('/auth/login', { phone: '+966500000000', password: 'pass' })
 
     expect(requests).toHaveLength(1)
     expect(requests[0].config.headers.Authorization).toBeUndefined()
@@ -232,10 +232,9 @@ describe('API Client', () => {
       refreshToken: 'test-refresh-token',
       user: {
         id: 'test-user-id',
-        email: 'test@test.com',
+        phone: '+966500000000',
         fullName: 'Test User',
         role: 'admin',
-        phone: null,
       },
     })
 

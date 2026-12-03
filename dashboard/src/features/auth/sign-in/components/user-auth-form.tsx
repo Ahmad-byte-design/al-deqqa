@@ -21,7 +21,10 @@ import { PasswordInput } from '@/components/password-input'
 import { useLoginMutation } from '@/features/auth/hooks'
 
 const formSchema = z.object({
-  email: z.string().email({ message: 'الرجاء إدخال بريد إلكتروني صحيح' }),
+  phone: z
+    .string()
+    .min(1, 'الرجاء إدخال رقم الهاتف')
+    .regex(/^[+]?[0-9]{8,}$/, 'الرجاء إدخال رقم هاتف صحيح'),
   password: z.string().min(1, 'الرجاء إدخال كلمة المرور'),
 })
 
@@ -37,7 +40,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      email: '',
+      phone: '',
       password: '',
     },
   })
@@ -64,12 +67,17 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
       >
         <FormField
           control={form.control}
-          name='email'
+          name='phone'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>البريد الإلكتروني</FormLabel>
+              <FormLabel>رقم الهاتف</FormLabel>
               <FormControl>
-                <Input placeholder='admin@example.com' {...field} />
+                <Input
+                  type='tel'
+                  dir='ltr'
+                  placeholder='+966xxxxxxxxx'
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>

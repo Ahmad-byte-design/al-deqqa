@@ -18,7 +18,7 @@ export function SignIn() {
         <CardHeader>
           <CardTitle className='text-lg tracking-tight'>تسجيل الدخول</CardTitle>
           <CardDescription>
-            أدخل بريدك الإلكتروني وكلمة المرور للوصول إلى لوحة التحكم
+            أدخل رقم هاتفك وكلمة المرور للوصول إلى لوحة التحكم
           </CardDescription>
         </CardHeader>
         <CardContent>
