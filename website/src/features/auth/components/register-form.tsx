@@ -148,7 +148,7 @@ export function RegisterForm() {
                   : 'register.fields.showConfirmPassword',
             )}
             aria-pressed={visible}
-            className="absolute end-5 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-register-placeholder transition-colors hover:bg-card-mint/40 hover:text-register-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-heading"
+            className="absolute end-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full text-register-placeholder transition-colors hover:bg-card-mint/40 hover:text-register-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-heading"
             onClick={onToggle}
             type="button"
           >
@@ -243,7 +243,7 @@ export function RegisterForm() {
 
           <div className="flex items-center justify-start gap-4 px-1">
             <label
-              className="flex cursor-pointer items-center gap-4 text-[14px] leading-[150%] text-[#2A5764]"
+              className="flex min-h-11 cursor-pointer items-center gap-4 text-[14px] leading-[150%] text-[#2A5764]"
               htmlFor="register-terms"
             >
               <span>{t('register.terms')}</span>
@@ -351,7 +351,7 @@ export function RegisterForm() {
             {t('register.loginQuestion')}
           </span>
           <Link
-            className="rounded-sm font-bold text-register-link underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-link"
+            className="inline-flex min-h-11 items-center rounded-sm font-bold text-register-link underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-link"
             to={AUTH_ROUTES.login}
           >
             {t('register.loginLink')}

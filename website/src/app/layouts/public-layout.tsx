@@ -12,14 +12,14 @@ export function PublicLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-cream">
       <a
-        className="fixed start-4 top-[-4rem] z-50 rounded-md bg-brand px-4 py-2 text-button-on-dark focus:top-4"
+        className="fixed start-4 top-[-4rem] z-50 inline-flex min-h-11 items-center rounded-md bg-brand px-4 text-button-on-dark focus:top-4"
         href="#main-content"
       >
         تخطَّ إلى المحتوى الرئيسي
       </a>
       <PublicHeader />
       <main
-        className={`flex-1${isHome ? '' : ' pt-[86px] sm:pt-[82px]'}`}
+        className={`flex-1${isHome ? '' : ' pt-[86px] lg:pt-[82px]'}`}
         id="main-content"
       >
         <PageTransition>{outlet}</PageTransition>

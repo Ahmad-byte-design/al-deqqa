@@ -24,13 +24,13 @@ export function EventDesignStepper({
       aria-label={t('events.design.stepper.label')}
       className="mx-auto w-full max-w-[930px]"
     >
-      <ol className="flex min-w-[720px] items-center gap-2 overflow-x-auto pb-1 sm:min-w-0 sm:overflow-visible">
+      <ol className="flex w-full items-center gap-2 overflow-x-auto pb-1 md:min-w-0 md:overflow-visible">
         {EVENT_DESIGN_STEPS.map((step, index) => {
           const isCurrent = index === currentIndex
 
           return (
             <li
-              className="flex min-w-0 flex-1 items-center gap-2 last:flex-none"
+              className="flex shrink-0 items-center gap-2 md:min-w-0 md:flex-1 last:flex-none"
               key={step.id}
             >
               {index > 0 ? (
@@ -48,7 +48,9 @@ export function EventDesignStepper({
                     : 'bg-[#ECECEC] text-[#6E777C]',
                 ].join(' ')}
               >
-                <span>{t(step.labelKey)}</span>
+                <span className={isCurrent ? undefined : 'hidden md:inline'}>
+                  {t(step.labelKey)}
+                </span>
                 <span
                   className={[
                     'flex size-5 items-center justify-center rounded-full text-xs leading-4',

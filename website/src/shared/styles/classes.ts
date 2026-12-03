@@ -36,9 +36,9 @@ export const buttonVariantPanelOutline = `${figmaButtonBase} h-[46px] min-w-[184
 
 export const buttonVariantBannerOutline = `${figmaButtonBase} h-[46px] min-w-[184px] rounded-[12px] border-brand bg-transparent px-4 text-[18px] font-normal tracking-[0.03em] text-brand hover:bg-brand/5 focus-visible:outline-brand`
 
-export const buttonVariantPrimaryCompact = `${figmaButtonBase} h-[42px] min-w-[167px] rounded-[15px] bg-mint px-3 text-[18px] font-normal tracking-[0.03em] text-white hover:bg-mint-light focus-visible:outline-mint`
+export const buttonVariantPrimaryCompact = `${figmaButtonBase} h-11 min-w-[167px] rounded-[15px] bg-mint px-3 text-[18px] font-normal tracking-[0.03em] text-white hover:bg-mint-light focus-visible:outline-mint`
 
-export const buttonVariantSecondaryCompact = `${figmaButtonBase} h-[42px] min-w-[106px] rounded-[15px] bg-transparent px-3 text-[18px] font-normal tracking-[0.03em] text-brand hover:bg-brand/5 focus-visible:outline-brand`
+export const buttonVariantSecondaryCompact = `${figmaButtonBase} h-11 min-w-[106px] rounded-[15px] bg-transparent px-3 text-[18px] font-normal tracking-[0.03em] text-brand hover:bg-brand/5 focus-visible:outline-brand`
 
 export const buttonVariantContinue = `${figmaButtonBase} h-14 min-w-[256px] bg-event-heading px-6 text-[18px] font-bold text-white hover:bg-brand-deep focus-visible:outline-event-heading`
 
@@ -106,15 +106,15 @@ export const publicHeaderInnerClass =
   'mx-auto w-full max-w-[1230px] px-3 py-2 sm:px-6'
 
 export const publicNavClass =
-  'flex flex-col gap-3 rounded-[10px] border border-[#40bab2] bg-[#f9f3ed]/70 px-4 py-3 shadow-[0_10px_30px_-18px_rgba(42,87,100,0.35)] backdrop-blur-md sm:h-[66px] sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-0'
+  'flex flex-col gap-3 rounded-[10px] border border-[#40bab2] bg-[#f9f3ed]/70 px-4 py-3 shadow-[0_10px_30px_-18px_rgba(42,87,100,0.35)] backdrop-blur-md lg:h-[66px] lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:py-0'
 
-export const publicHeaderActionsClass = 'hidden items-center gap-[18px] sm:flex'
+export const publicHeaderActionsClass = 'hidden items-center gap-[18px] lg:flex'
 
 export const publicMenuButtonClass =
-  'inline-flex size-11 items-center justify-center rounded-md border border-teal text-brand sm:hidden'
+  'inline-flex size-11 items-center justify-center rounded-md border border-teal text-brand lg:hidden'
 
 export const publicMobileNavClass =
-  'mt-2 flex flex-col gap-3 rounded-[10px] border border-[#40bab2] bg-[#f9f3ed]/70 px-4 py-3 shadow-[0_10px_30px_-18px_rgba(42,87,100,0.35)] sm:hidden'
+  'mt-2 flex flex-col gap-3 rounded-[10px] border border-[#40bab2] bg-[#f9f3ed]/70 px-4 py-3 shadow-[0_10px_30px_-18px_rgba(42,87,100,0.35)] lg:hidden'
 
 export const publicMobileNavActionsClass = 'mt-2 flex flex-col gap-2 border-t border-border pt-3'
 
@@ -145,14 +145,14 @@ export const footerBodyClass = 'max-w-[282px] text-sm leading-[22px] text-footer
 
 export const footerBadgesClass = 'flex flex-wrap gap-1.5 pt-1.5'
 
-export const footerBadgeClass = `${footerFocusClass} inline-flex h-7 items-center gap-1.5 rounded-lg bg-footer-chip px-3 text-[11px] font-medium leading-4 text-footer-ink`
+export const footerBadgeClass = `${footerFocusClass} inline-flex h-7 items-center gap-1.5 rounded-lg bg-footer-chip px-3 text-xs font-medium leading-4 text-footer-ink lg:text-[11px]`
 
 export const footerContactRowClass =
   'flex w-full min-h-[22px] items-center justify-between gap-2 text-sm leading-[22px] text-footer-body'
 
-export const footerContactLinkClass = `${footerFocusClass} min-w-0 hover:text-footer-ink hover:underline hover:underline-offset-4`
+export const footerContactLinkClass = `${footerFocusClass} inline-flex min-h-11 min-w-0 items-center hover:text-footer-ink hover:underline hover:underline-offset-4 lg:min-h-[22px]`
 
-export const footerLinkClass = `${footerFocusClass} inline-flex min-h-[22px] w-full items-center text-start text-sm leading-[22px] text-footer-body-muted transition-colors hover:text-footer-ink hover:underline hover:underline-offset-4`
+export const footerLinkClass = `${footerFocusClass} inline-flex min-h-11 w-full items-center text-start text-sm leading-[22px] text-footer-body-muted transition-colors hover:text-footer-ink hover:underline hover:underline-offset-4 lg:min-h-[22px]`
 
 export const footerBrandTitleClass = `${footerFocusClass} inline-flex w-full text-start text-[24px] font-bold leading-[34px] tracking-[-0.6px] text-footer-ink`
 
@@ -162,12 +162,12 @@ export const footerDescriptionClass =
   'max-w-[267px] text-sm leading-[22.75px] text-footer-body'
 
 export const footerLicensedClass =
-  'inline-flex h-6 items-center gap-1 self-start rounded-full px-3 py-1 text-[11px] font-medium leading-4 text-footer-mint'
+  'inline-flex h-7 items-center gap-1 self-start rounded-full px-3 py-1 text-xs font-medium leading-4 text-footer-mint lg:h-6 lg:text-[11px]'
 
 export const footerCreditsClass =
-  'w-full max-w-[384px] pt-1 text-[11px] leading-4 text-footer-body-muted'
+  'w-full max-w-[384px] pt-1 text-xs leading-4 text-footer-body-muted lg:text-[11px]'
 
-export const footerCreditsSummaryClass = `${footerFocusClass} cursor-pointer list-none hover:text-footer-ink hover:underline hover:underline-offset-4`
+export const footerCreditsSummaryClass = `${footerFocusClass} flex min-h-11 cursor-pointer list-none items-center hover:text-footer-ink hover:underline hover:underline-offset-4 lg:min-h-4`
 
 export const footerCreditsListClass = 'mt-2 grid gap-1 text-start'
 

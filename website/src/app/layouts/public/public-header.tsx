@@ -17,7 +17,7 @@ import { ReservationsAction } from "./components/reservations-action";
 
 const MOBILE_NAV_ID = "public-mobile-nav";
 const navLinkBase =
-  "relative flex h-[42px] items-center px-1 text-base text-brand transition-colors hover:text-event-heading";
+  "relative flex min-h-11 items-center px-1 text-base text-brand transition-colors hover:text-event-heading";
 
 export function PublicHeader() {
   const { t } = useTranslation("common");
@@ -29,16 +29,16 @@ export function PublicHeader() {
     <header className={publicHeaderClass}>
       <div className={publicHeaderInnerClass}>
         <nav aria-label={t("navigation.primary")} className={publicNavClass}>
-          <div className="flex w-full flex-1 flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-            <div className="flex w-full items-center justify-between gap-3 sm:contents">
+          <div className="flex w-full flex-1 flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+            <div className="flex w-full items-center justify-between gap-3 lg:contents">
               <Link
                 aria-label={t("app.name")}
-                className="inline-flex shrink-0 items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
                 to={PUBLIC_ROUTES.home}
               >
                 <AppImage
                   alt={t("app.name")}
-                  className="h-10 w-auto sm:h-12"
+                  className="h-10 w-auto lg:h-12"
                   loading="eager"
                   src="/images/logo.svg"
                 />
@@ -62,7 +62,7 @@ export function PublicHeader() {
                 )}
               </button>
             </div>
-            <div className="hidden flex-col items-start gap-4 sm:flex sm:flex-row sm:gap-9">
+            <div className="hidden flex-col items-start gap-4 lg:flex lg:flex-row lg:gap-9">
               {PUBLIC_NAV_ITEMS.map((item) => (
                 <NavLink
                   end={item.end}

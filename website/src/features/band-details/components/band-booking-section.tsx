@@ -49,7 +49,7 @@ export function BandBookingSection({ detail }: BandBookingSectionProps) {
               ].map(({ dir, path }) => (
                 <button
                   aria-label={dir}
-                  className="flex size-[31px] items-center justify-center rounded-lg border border-[#E2E8EA] text-[#718087]"
+                  className="flex size-11 items-center justify-center rounded-lg border border-[#E2E8EA] text-[#718087] lg:size-[31px]"
                   key={dir}
                   type="button"
                 >
@@ -150,7 +150,7 @@ export function BandBookingSection({ detail }: BandBookingSectionProps) {
                 <button
                   aria-pressed={selected}
                   className={[
-                    'min-h-[37px] min-w-[99px] rounded-[10px] border px-4 text-[9px] font-medium transition-colors',
+                    'min-h-11 min-w-[99px] rounded-[10px] border px-4 text-[9px] font-medium transition-colors lg:min-h-[37px]',
                     selected
                       ? 'border-[#1AA7A1] bg-[#EAF8F7] text-[#0C726F]'
                       : 'border-[#DFE5E7] bg-white text-[#64767D] hover:border-[#1AA7A1]/40',

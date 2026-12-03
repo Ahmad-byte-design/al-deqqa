@@ -105,7 +105,7 @@ export function BandSongSelectionSection({
                   aria-label={t('bandDetails.customize.selectSong')}
                   aria-pressed={selected}
                   className={[
-                    'flex size-[21px] items-center justify-center rounded-[7px] border transition',
+                    'flex size-11 items-center justify-center rounded-[7px] border transition lg:size-[21px]',
                     selected
                       ? 'border-[#1AA7A1] bg-[#1AA7A1] text-white shadow-[0_4px_10px_rgba(26,167,161,0.2)]'
                       : 'border-[#C5D2D5] bg-white text-transparent',
@@ -141,7 +141,7 @@ export function BandSongSelectionSection({
                 aria-label={playing ? t('bandDetails.customize.pause') : t('bandDetails.customize.play')}
                 aria-pressed={playing}
                 className={[
-                  'flex size-[42px] shrink-0 items-center justify-center rounded-full border transition sm:order-6',
+                  'flex size-11 shrink-0 items-center justify-center rounded-full border transition sm:order-6 lg:size-[42px]',
                   playing || selected
                     ? 'border-[#1AA7A1] bg-[#1AA7A1] text-white shadow-[0_6px_16px_rgba(26,167,161,0.22)]'
                     : 'border-[#D3DFE1] bg-white text-[#4E7C92]',
@@ -171,7 +171,7 @@ export function BandSongSelectionSection({
               <button
                 aria-label={playingSongId === 'custom' ? t('bandDetails.customize.pause') : t('bandDetails.customize.play')}
                 className={[
-                  'flex size-[34px] items-center justify-center rounded-[10px] transition',
+                  'flex size-11 items-center justify-center rounded-[10px] transition lg:size-[34px]',
                   customAudioUrl ? 'bg-white text-[#1AA7A1]' : 'bg-white/70 text-[#9AAEB5]',
                 ].join(' ')}
                 disabled={!customAudioUrl}

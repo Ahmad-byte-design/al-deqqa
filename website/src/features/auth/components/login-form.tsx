@@ -176,7 +176,7 @@ export function LoginForm({ hasSafeReturnTo = false }: LoginFormProps) {
                     : t('login.showPassword')
                 }
                 aria-pressed={showPassword}
-                className="absolute end-5 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-register-placeholder transition-colors hover:bg-card-mint/40 hover:text-register-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-heading"
+                className="absolute end-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full text-register-placeholder transition-colors hover:bg-card-mint/40 hover:text-register-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-heading"
                 onClick={() => setShowPassword((value) => !value)}
                 type="button"
               >
@@ -193,7 +193,7 @@ export function LoginForm({ hasSafeReturnTo = false }: LoginFormProps) {
             />
           </div>
 
-          <div className="flex h-[22px] items-center justify-between gap-3 px-1">
+          <div className="flex min-h-11 items-center justify-between gap-3 px-1">
             <label
               className="flex cursor-pointer items-center gap-3 text-[14px] leading-[150%] text-[#2A5764]"
               htmlFor="login-remember"
@@ -214,7 +214,7 @@ export function LoginForm({ hasSafeReturnTo = false }: LoginFormProps) {
               </span>
             </label>
             <button
-              className={`${focusClass} text-[14px] font-bold leading-[150%] text-register-link hover:underline hover:underline-offset-4`}
+              className={`${focusClass} inline-flex min-h-11 items-center text-[14px] font-bold leading-[150%] text-register-link hover:underline hover:underline-offset-4`}
               onClick={() => setForgotRequested(true)}
               type="button"
             >
@@ -313,7 +313,7 @@ export function LoginForm({ hasSafeReturnTo = false }: LoginFormProps) {
             {t('login.signupQuestion')}
           </span>
           <Link
-            className={`${focusClass} font-bold text-register-link underline hover:underline-offset-4`}
+            className={`${focusClass} inline-flex min-h-11 items-center font-bold text-register-link underline hover:underline-offset-4`}
             to={AUTH_ROUTES.register}
           >
             {t('login.signupLink')}
