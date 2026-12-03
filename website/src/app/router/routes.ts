@@ -21,6 +21,10 @@ export function getBandOccasionRoute(bandId: string): string {
   return `${PUBLIC_ROUTES.packages}/${bandId}/occasion`
 }
 
+export function getBandSuccessRoute(bandId: string): string {
+  return `${PUBLIC_ROUTES.packages}/${bandId}/success`
+}
+
 export const PROFILE_ROUTES = {
   customer: '/profile',
 } as const

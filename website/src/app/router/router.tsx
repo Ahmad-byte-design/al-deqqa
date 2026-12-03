@@ -54,6 +54,11 @@ const BandOccasionPage = lazy(() =>
     default: module.BandOccasionPage,
   })),
 )
+const BandSuccessPage = lazy(() =>
+  import('@/features/band-details/pages/band-success-page').then((module) => ({
+    default: module.BandSuccessPage,
+  })),
+)
 const ProfilePage = lazy(() =>
   import('@/features/profile/pages/profile-page').then((module) => ({
     default: module.ProfilePage,
@@ -86,6 +91,7 @@ export const router = createBrowserRouter([
       { path: 'packages/:bandId', element: <BandDetailsPage /> },
       { path: 'packages/:bandId/customize', element: <BandCustomizePage /> },
       { path: 'packages/:bandId/occasion', element: <BandOccasionPage /> },
+      { path: 'packages/:bandId/success', element: <BandSuccessPage /> },
       { path: 'contact', element: <ContactPage /> },
       { path: 'events/new', element: <EventDesignPage /> },
       { path: 'join', element: <JoinPage /> },

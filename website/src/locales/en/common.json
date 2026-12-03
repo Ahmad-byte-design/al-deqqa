@@ -814,9 +814,35 @@
       "notesLabel": "Additional notes",
       "optional": "(Optional)",
       "notesPlaceholder": "Any details you would like to share...",
-      "notice": "This is a booking details preview. No request has been sent and no payment has been made.",
+      "notice": "By confirming, your request is sent for review. The booking is not confirmed and no deposit is paid yet.",
       "submit": "Confirm booking",
       "close": "Close"
+    },
+    "success": {
+      "imageAlt": "Illustration of a successfully submitted booking request",
+      "eyebrow": "Your celebration has begun!",
+      "title": "Your request was sent successfully!",
+      "description": "Your request is now under review. The Al-Daqqa team will review its details and notify you when its status changes. The booking is not confirmed and no deposit has been paid yet.",
+      "stepsTitle": "What happens next?",
+      "stepsLabel": "Next steps",
+      "steps": {
+        "submit": {
+          "title": "Request sent",
+          "note": "Completed successfully"
+        },
+        "review": {
+          "title": "Request review",
+          "note": "Under review · current stage"
+        },
+        "confirm": {
+          "title": "Booking confirmation",
+          "note": "After approval and contact"
+        }
+      },
+      "actions": {
+        "reservations": "Go to my reservations",
+        "home": "Back to home"
+      }
     }
   }
 }

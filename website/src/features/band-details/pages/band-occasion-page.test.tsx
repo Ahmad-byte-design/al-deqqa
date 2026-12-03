@@ -5,12 +5,14 @@ import { MemoryRouter, Route, Routes } from 'react-router'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { i18n } from '@/shared/lib/i18n'
 import { BandOccasionPage } from './band-occasion-page'
+import { BandSuccessPage } from './band-success-page'
 
 function renderPage(path = '/packages/leiali-al-sham/occasion') {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
         <Route path="/packages/:bandId/occasion" element={<BandOccasionPage />} />
+        <Route path="/packages/:bandId/success" element={<BandSuccessPage />} />
       </Routes>
     </MemoryRouter>,
   )
@@ -67,6 +69,21 @@ describe('BandOccasionPage', () => {
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'معلوماتك' })).toBeInTheDocument()
+  })
+
+  it('navigates to the success page after confirming the booking', async () => {
+    const user = userEvent.setup()
+    renderPage()
+
+    await user.click(screen.getByRole('button', { name: /متابعة التأكيد/ }))
+    await user.click(screen.getByRole('button', { name: 'تأكيد الحجز' }))
+
+    expect(
+      await screen.findByRole('heading', {
+        name: 'تم إرسال طلبك بنجاح!',
+      }),
+    ).toBeInTheDocument()
+    expect(screen.getByText('شو الخطوة الجاية؟')).toBeInTheDocument()
   })
 
   it('supports the English translation', async () => {

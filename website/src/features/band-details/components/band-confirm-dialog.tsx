@@ -3,10 +3,15 @@ import { useTranslation } from 'react-i18next'
 
 interface BandConfirmDialogProps {
   onClose: () => void
+  onConfirm: () => void
   open: boolean
 }
 
-export function BandConfirmDialog({ onClose, open }: BandConfirmDialogProps) {
+export function BandConfirmDialog({
+  onClose,
+  onConfirm,
+  open,
+}: BandConfirmDialogProps) {
   const { t } = useTranslation('common')
   const titleId = useId()
   const [name, setName] = useState('')
@@ -73,7 +78,7 @@ export function BandConfirmDialog({ onClose, open }: BandConfirmDialogProps) {
             className="mt-5 space-y-4"
             onSubmit={(event) => {
               event.preventDefault()
-              onClose()
+              onConfirm()
             }}
           >
             <label className="block text-start">

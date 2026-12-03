@@ -8,6 +8,7 @@ import {
   getBandDetailsRoute,
   getBandCustomizeRoute,
   getBandOccasionRoute,
+  getBandSuccessRoute,
   getProfileRoute,
   isSafeReturnTo,
 } from './routes'
@@ -48,6 +49,9 @@ describe('route helpers', () => {
     )
     expect(getBandOccasionRoute('leiali-al-sham')).toBe(
       '/packages/leiali-al-sham/occasion',
+    )
+    expect(getBandSuccessRoute('leiali-al-sham')).toBe(
+      '/packages/leiali-al-sham/success',
     )
   })
 })

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
-import { useParams } from 'react-router'
+import { useNavigate, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import { getBandSuccessRoute } from '@/app/router/routes'
 import { Reveal } from '@/shared/components/motion'
 import { NotFoundPage } from '@/shared/components/feedback/not-found-page'
 import { getBandDetail } from '../data/band-details-content'
@@ -24,6 +25,7 @@ import { BandStepper } from '../components/band-stepper'
 
 export function BandOccasionPage() {
   const { bandId } = useParams<{ bandId: string }>()
+  const navigate = useNavigate()
   const { i18n, t } = useTranslation('common')
   const detail = getBandDetail(bandId)
   const locale = i18n.language === 'ar' ? 'ar-EG' : 'en-US'
@@ -268,7 +270,14 @@ export function BandOccasionPage() {
         </div>
       </div>
 
-      <BandConfirmDialog onClose={() => setConfirmOpen(false)} open={confirmOpen} />
+      <BandConfirmDialog
+        onClose={() => setConfirmOpen(false)}
+        onConfirm={() => {
+          setConfirmOpen(false)
+          navigate(getBandSuccessRoute(detail.id))
+        }}
+        open={confirmOpen}
+      />
     </div>
   )
 }
