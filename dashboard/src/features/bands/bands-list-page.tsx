@@ -190,6 +190,7 @@ export function BandsListPage() {
     []
   )
 
+  // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table's useReactTable returns functions that change identity
   const table = useReactTable({
     data: bandsQuery.data?.items || [],
     columns,
