@@ -6,7 +6,7 @@ import {
   getCoreRowModel,
   useReactTable,
 } from '@tanstack/react-table'
-import { MoreHorizontal } from 'lucide-react'
+import { MoreHorizontal, AlertCircle, SearchX } from 'lucide-react'
 import { useBandsQuery, useGenresQuery } from './api/hooks'
 import { getErrorMessage } from '@/lib/api'
 import { formatPrice } from '@/lib/format'
@@ -223,7 +223,7 @@ export function BandsListPage() {
           </p>
         </div>
         <EmptyState
-          icon='error'
+          icon={AlertCircle}
           title='حدث خطأ'
           description={errorMessage}
           action={
@@ -277,7 +277,7 @@ export function BandsListPage() {
         </div>
 
         <EmptyState
-          icon='empty'
+          icon={SearchX}
           title={hasFilters ? 'لا توجد نتائج' : 'لا توجد فرق'}
           description={
             hasFilters

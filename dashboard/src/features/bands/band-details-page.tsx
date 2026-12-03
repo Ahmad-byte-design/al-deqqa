@@ -1,5 +1,11 @@
 import { Link, useParams, useSearch, useNavigate } from '@tanstack/react-router'
-import { ArrowRight, ExternalLink, Play } from 'lucide-react'
+import {
+  ArrowRight,
+  ExternalLink,
+  Play,
+  AlertCircle,
+  PackageOpen,
+} from 'lucide-react'
 import { useBandQuery } from './api/hooks'
 import { getErrorMessage } from '@/lib/api'
 import { formatPrice } from '@/lib/format'
@@ -59,7 +65,7 @@ export function BandDetailsPage() {
             </Button>
           </Link>
           <EmptyState
-            icon='empty'
+            icon={PackageOpen}
             title='الفرقة غير موجودة'
             description='لم يتم العثور على الفرقة المطلوبة'
             action={
@@ -83,7 +89,7 @@ export function BandDetailsPage() {
           </Button>
         </Link>
         <EmptyState
-          icon='error'
+          icon={AlertCircle}
           title='حدث خطأ'
           description={errorMessage}
           action={
@@ -257,28 +263,28 @@ export function BandDetailsPage() {
         {/* Placeholder tabs */}
         <TabsContent value='packages'>
           <EmptyState
-            icon='empty'
+            icon={PackageOpen}
             title='الباقات'
             description='سيتم عرض باقات الفرقة هنا'
           />
         </TabsContent>
         <TabsContent value='addons'>
           <EmptyState
-            icon='empty'
+            icon={PackageOpen}
             title='الإضافات'
             description='سيتم عرض الخدمات الإضافية هنا'
           />
         </TabsContent>
         <TabsContent value='media'>
           <EmptyState
-            icon='empty'
+            icon={PackageOpen}
             title='الوسائط'
             description='سيتم عرض جميع الصور والفيديوهات هنا'
           />
         </TabsContent>
         <TabsContent value='songs'>
           <EmptyState
-            icon='empty'
+            icon={PackageOpen}
             title='الأغاني'
             description='سيتم عرض مكتبة أغاني الفرقة هنا'
           />
@@ -286,7 +292,7 @@ export function BandDetailsPage() {
         </TabsContent>
         <TabsContent value='reviews'>
           <EmptyState
-            icon='empty'
+            icon={PackageOpen}
             title='التقييمات'
             description='سيتم عرض تقييمات العملاء هنا'
           />
