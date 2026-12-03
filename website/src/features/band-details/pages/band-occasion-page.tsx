@@ -216,7 +216,7 @@ export function BandOccasionPage() {
                       <h4 className="text-sm font-medium text-[#153844]">{t('bandDetails.occasion.outdoorDetails.title')}</h4>
                       <div className="mt-3 grid gap-2 sm:grid-cols-2">
                         {occasionOutdoorPlaces.map((place) => (
-                          <label className="flex items-center justify-start gap-2 text-sm text-[#4E6A75]" key={place.id}>
+                          <label className="flex min-h-11 cursor-pointer items-center justify-start gap-2 text-sm text-[#4E6A75] lg:min-h-5" key={place.id}>
                             <span>{t(place.labelKey)}</span>
                             <input
                               checked={outdoorPlace === place.id}
@@ -233,11 +233,11 @@ export function BandOccasionPage() {
                       <h4 className="text-sm font-medium text-[#153844]">{t('bandDetails.occasion.permits.title')}</h4>
                       <p className="mt-1 text-xs text-[#6D858E]">{t('bandDetails.occasion.permits.description')}</p>
                       <div className="mt-3 space-y-2 text-sm text-[#4E6A75]">
-                        <label className="flex items-center justify-start gap-2">
+                        <label className="flex min-h-11 cursor-pointer items-center justify-start gap-2 lg:min-h-5">
                           <span>{t('bandDetails.occasion.permits.hasPermit')}</span>
                           <input name="permit" type="radio" />
                         </label>
-                        <label className="flex items-center justify-start gap-2">
+                        <label className="flex min-h-11 cursor-pointer items-center justify-start gap-2 lg:min-h-5">
                           <span>{t('bandDetails.occasion.permits.needHelp')}</span>
                           <input name="permit" type="radio" />
                         </label>

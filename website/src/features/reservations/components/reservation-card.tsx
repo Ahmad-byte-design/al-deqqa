@@ -127,7 +127,7 @@ export function ReservationCard({
             {canCancel ? (
               <div className="flex flex-wrap items-center justify-end gap-6">
                 <button
-                  className="inline-flex min-h-[37px] items-center justify-center rounded-[12px] border border-[rgba(142,52,72,0.25)] px-4 py-2 text-[12px] font-bold leading-[18px] text-[#8E3448] transition-colors hover:bg-[#FFF1F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8E3448]"
+                  className="inline-flex min-h-11 items-center justify-center rounded-[12px] border border-[rgba(142,52,72,0.25)] px-4 py-2 text-[12px] font-bold leading-[18px] text-[#8E3448] transition-colors hover:bg-[#FFF1F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8E3448] lg:min-h-[37px]"
                   onClick={() => onAction('cancel')}
                   type="button"
                 >
@@ -135,7 +135,7 @@ export function ReservationCard({
                 </button>
                 {canConfirm ? (
                   <button
-                    className="inline-flex min-h-[37px] items-center justify-center rounded-[12px] bg-[#1FB3AE] px-4 py-2 text-[12px] font-bold leading-[18px] text-white shadow-[0_9px_20px_rgba(31,179,174,0.18)] transition-colors hover:bg-[#1aa39f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1FB3AE] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-[#1FB3AE]"
+                    className="inline-flex min-h-11 items-center justify-center rounded-[12px] bg-[#1FB3AE] px-4 py-2 text-[12px] font-bold leading-[18px] text-white shadow-[0_9px_20px_rgba(31,179,174,0.18)] transition-colors hover:bg-[#1aa39f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1FB3AE] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-[#1FB3AE] lg:min-h-[37px]"
                     disabled={confirmDisabled}
                     onClick={() => onAction('confirm')}
                     type="button"
@@ -161,7 +161,7 @@ export function ReservationCard({
                 aria-label={t(
                   detailsOpen ? 'reservations.details.close' : 'reservations.details.open',
                 )}
-                className="inline-flex size-[38px] shrink-0 items-center justify-center rounded-full border border-[#DCE7E5] bg-white text-[#255A66] transition-colors hover:bg-[#F4FBFA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1FB3AE]"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-[#DCE7E5] bg-white text-[#255A66] transition-colors hover:bg-[#F4FBFA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1FB3AE] lg:size-[38px]"
                 onClick={() => setDetailsOpen((value) => !value)}
                 type="button"
               >
