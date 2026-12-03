@@ -45,3 +45,58 @@ export interface BandDetails extends Band {
 }
 
 export type PaginatedBands = Paginated<BandListItem>
+
+// Package
+export interface Package {
+  id: string
+  bandId: string
+  name: string
+  description?: string | null
+  price: number
+  durationMinutes: number
+  includedSongsCount: number
+  isActive: boolean
+}
+
+export interface PackageInput {
+  name: string
+  description?: string
+  price: number
+  durationMinutes: number
+  includedSongsCount: number
+  isActive?: boolean
+}
+
+// Addon
+export interface BandAddon {
+  id: string
+  addonId: string // Catalog addon ID
+  name: string
+  description?: string | null
+  price: number
+}
+
+export interface BandAddonInput {
+  addonId: string
+  price: number
+}
+
+// Song
+export interface Song {
+  id: string
+  title: string
+  performanceTypeId: string
+  performanceTypeName: string
+}
+
+// Review
+export interface Review {
+  id: string
+  userId: string
+  bandId: string
+  bookingId: string
+  rating: number
+  comment?: string | null
+  createdAt: string
+}
+
