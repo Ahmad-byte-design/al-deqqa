@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect, useCallback } from 'react'
-import { Link, useNavigate, useSearch } from '@tanstack/react-router'
+import { Link, getRouteApi } from '@tanstack/react-router'
 import {
   type ColumnDef,
   flexRender,
@@ -39,9 +39,11 @@ import {
 import { EmptyState } from '@/components/empty-state'
 import type { BandListItem } from './types'
 
+const route = getRouteApi('/_authenticated/bands/')
+
 export function BandsListPage() {
-  const search = useSearch({ from: '/_authenticated/bands/' })
-  const navigate = useNavigate({ from: '/_authenticated/bands/' })
+  const search = route.useSearch()
+  const navigate = route.useNavigate()
 
   const { page, limit, search: searchTerm, genreId } = search
 
@@ -54,10 +56,14 @@ export function BandsListPage() {
     if (debouncedSearch !== searchTerm) {
       navigate({
         to: '.',
-        search: { search: debouncedSearch || undefined, page: 1, limit },
+        search: (prev) => ({
+          ...prev,
+          search: debouncedSearch || undefined,
+          page: 1,
+        }),
       })
     }
-  }, [debouncedSearch, searchTerm, navigate, limit])
+  }, [debouncedSearch, searchTerm, navigate])
 
   // Fetch data
   const bandsQuery = useBandsQuery({ page, limit, search: searchTerm, genreId })
@@ -67,34 +73,33 @@ export function BandsListPage() {
     (key: 'genreId', value: string | undefined) => {
       navigate({
         to: '.',
-        search: { [key]: value, page: 1, limit },
+        search: (prev) => ({ ...prev, [key]: value, page: 1 }),
       })
     },
-    [navigate, limit]
+    [navigate]
   )
 
   const updatePagination = useCallback(
     (newPage: number, newLimit?: number) => {
       navigate({
         to: '.',
-        search: {
+        search: (prev) => ({
+          ...prev,
           page: newPage,
-          limit: newLimit !== undefined ? newLimit : limit,
-          search: searchTerm,
-          genreId,
-        },
+          limit: newLimit !== undefined ? newLimit : prev.limit,
+        }),
       })
     },
-    [navigate, limit, searchTerm, genreId]
+    [navigate]
   )
 
   const clearFilters = useCallback(() => {
     setSearchInput('')
     navigate({
       to: '.',
-      search: { page: 1, limit },
+      search: (prev) => ({ page: 1, limit: prev.limit }),
     })
-  }, [navigate, limit])
+  }, [navigate])
 
   const columns = useMemo<ColumnDef<BandListItem>[]>(
     () => [
@@ -105,7 +110,6 @@ export function BandsListPage() {
           <Link
             to='/bands/$bandId'
             params={{ bandId: row.original.id }}
-            search={{}}
             className='font-medium hover:underline'
           >
             {row.original.name}
@@ -171,7 +175,6 @@ export function BandsListPage() {
                 <Link
                   to='/bands/$bandId'
                   params={{ bandId: row.original.id }}
-                  search={{}}
                 >
                   عرض التفاصيل
                 </Link>
@@ -364,7 +367,6 @@ export function BandsListPage() {
                   navigate({
                     to: '/bands/$bandId',
                     params: { bandId: row.original.id },
-                    search: {},
                   })
                 }}
               >

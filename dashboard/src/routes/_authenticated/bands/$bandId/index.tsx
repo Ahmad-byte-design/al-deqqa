@@ -5,7 +5,8 @@ import { BandDetailsPage } from '@/features/bands/band-details-page'
 const bandDetailsSearchSchema = z.object({
   tab: z
     .enum(['overview', 'packages', 'addons', 'media', 'songs', 'reviews'])
-    .catch('overview'),
+    .optional()
+    .catch(undefined),
 })
 
 export const Route = createFileRoute('/_authenticated/bands/$bandId/')({

@@ -1,4 +1,9 @@
-import { Link, useParams, useSearch, useNavigate } from '@tanstack/react-router'
+import {
+  Link,
+  useParams,
+  getRouteApi,
+  useNavigate,
+} from '@tanstack/react-router'
 import {
   ArrowRight,
   ExternalLink,
@@ -28,16 +33,24 @@ import {
 } from '@/components/ui/tooltip'
 import { EmptyState } from '@/components/empty-state'
 
+const route = getRouteApi('/_authenticated/bands/$bandId/')
+
 export function BandDetailsPage() {
   const { bandId } = useParams({ from: '/_authenticated/bands/$bandId/' })
-  const search = useSearch({ from: '/_authenticated/bands/$bandId/' })
-  const navigate = useNavigate()
+  const search = route.useSearch()
+  const navigate = route.useNavigate()
 
   const bandQuery = useBandQuery(bandId)
 
-  const changeTab = (tab: typeof search.tab) => {
+  const currentTab = search.tab ?? 'overview'
+
+  const changeTab = (
+    tab: 'overview' | 'packages' | 'addons' | 'media' | 'songs' | 'reviews'
+  ) => {
     navigate({
       search: (prev) => ({ ...prev, tab }),
+    })
+  }
     })
   }
 
@@ -101,6 +114,9 @@ export function BandDetailsPage() {
   }
 
   const band = bandQuery.data
+  if (!band) {
+    return null // Should not happen, but TypeScript needs this
+  }
 
   return (
     <div className='space-y-6'>
@@ -121,7 +137,7 @@ export function BandDetailsPage() {
       </div>
 
       {/* Tabs */}
-      <Tabs value={search.tab} onValueChange={changeTab}>
+      <Tabs value={currentTab} onValueChange={changeTab}>
         <TabsList>
           <TabsTrigger value='overview'>نظرة عامة</TabsTrigger>
           <TabsTrigger value='packages'>الباقات</TabsTrigger>
