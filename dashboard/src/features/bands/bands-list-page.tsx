@@ -41,7 +41,7 @@ import type { BandListItem } from './types'
 
 export function BandsListPage() {
   const search = useSearch({ from: '/_authenticated/bands/' })
-  const navigate = useNavigate({ from: '/bands' })
+  const navigate = useNavigate({ from: '/_authenticated/bands/' })
 
   const { page, limit, search: searchTerm, genreId } = search
 
@@ -53,40 +53,45 @@ export function BandsListPage() {
   useEffect(() => {
     if (debouncedSearch !== searchTerm) {
       navigate({
-        search: (prev) => ({ ...prev, search: debouncedSearch || undefined, page: 1 }),
+        to: '.',
+        search: { search: debouncedSearch || undefined, page: 1, limit },
       })
     }
-  }, [debouncedSearch, searchTerm, navigate])
+  }, [debouncedSearch, searchTerm, navigate, limit])
 
   // Fetch data
   const bandsQuery = useBandsQuery({ page, limit, search: searchTerm, genreId })
   const genresQuery = useGenresQuery()
 
   const updateFilter = useCallback(
-    (key: string, value: unknown) => {
+    (key: 'genreId', value: string | undefined) => {
       navigate({
-        search: (prev) => ({ ...prev, [key]: value, page: 1 }),
+        to: '.',
+        search: { [key]: value, page: 1, limit },
       })
     },
-    [navigate]
+    [navigate, limit]
   )
 
   const updatePagination = useCallback(
     (newPage: number, newLimit?: number) => {
       navigate({
-        search: (prev) => ({
-          ...prev,
+        to: '.',
+        search: {
           page: newPage,
-          ...(newLimit !== undefined ? { limit: newLimit } : {}),
-        }),
+          limit: newLimit !== undefined ? newLimit : limit,
+          search: searchTerm,
+          genreId,
+        },
       })
     },
-    [navigate]
+    [navigate, limit, searchTerm, genreId]
   )
 
   const clearFilters = useCallback(() => {
     setSearchInput('')
     navigate({
+      to: '.',
       search: { page: 1, limit },
     })
   }, [navigate, limit])
@@ -100,6 +105,7 @@ export function BandsListPage() {
           <Link
             to='/bands/$bandId'
             params={{ bandId: row.original.id }}
+            search={{}}
             className='font-medium hover:underline'
           >
             {row.original.name}
@@ -162,7 +168,11 @@ export function BandsListPage() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align='end'>
               <DropdownMenuItem asChild>
-                <Link to='/bands/$bandId' params={{ bandId: row.original.id }}>
+                <Link
+                  to='/bands/$bandId'
+                  params={{ bandId: row.original.id }}
+                  search={{}}
+                >
                   عرض التفاصيل
                 </Link>
               </DropdownMenuItem>
@@ -224,7 +234,7 @@ export function BandsListPage() {
     )
   }
 
-  const { items, total } = bandsQuery.data
+  const { items = [], total = 0 } = bandsQuery.data || {}
 
   // Empty state
   const hasFilters = !!(searchTerm || genreId)
@@ -354,6 +364,7 @@ export function BandsListPage() {
                   navigate({
                     to: '/bands/$bandId',
                     params: { bandId: row.original.id },
+                    search: {},
                   })
                 }}
               >

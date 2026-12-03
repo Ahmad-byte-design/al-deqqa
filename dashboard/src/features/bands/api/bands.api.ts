@@ -1,5 +1,5 @@
 import { apiClient } from '@/lib/api'
-import type { BandDetails, BandListItem, Lookup, PaginatedBands } from '../types'
+import type { BandDetails, Lookup, PaginatedBands } from '../types'
 
 /**
  * Data source is the public /bands endpoint because /admin/bands has no pagination/search/status.

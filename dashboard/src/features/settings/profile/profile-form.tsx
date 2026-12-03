@@ -18,7 +18,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 const profileFormSchema = z.object({
   fullName: z
-    .string({ required_error: 'الاسم الكامل مطلوب' })
+    .string()
     .min(1, 'الاسم الكامل مطلوب')
     .max(150, 'الاسم الكامل يجب ألا يتجاوز 150 حرفاً'),
   phone: z

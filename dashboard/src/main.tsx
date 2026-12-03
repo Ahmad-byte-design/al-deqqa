@@ -9,7 +9,7 @@ import {
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { toast } from 'sonner'
 import { useAuthStore } from '@/stores/auth-store'
-import { setUnauthorizedHandler, getErrorMessage } from '@/lib/api'
+import { setUnauthorizedHandler } from '@/lib/api'
 import { handleServerError } from '@/lib/handle-server-error'
 import { sanitizeRedirect } from '@/lib/sanitize-redirect'
 import { DirectionProvider } from './context/direction-provider'

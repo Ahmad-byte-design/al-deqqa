@@ -13,7 +13,11 @@ function createMockAdapter() {
 
   const adapter: AxiosAdapter = (config) => {
     return new Promise((resolve, reject) => {
-      requests.push({ config, resolve, reject })
+      requests.push({
+        config,
+        resolve: resolve as (response: unknown) => void,
+        reject,
+      })
     })
   }
 
