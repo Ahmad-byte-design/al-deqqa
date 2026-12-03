@@ -53,9 +53,9 @@ export function BandOccasionPage() {
           <BandStepper currentStep="occasion" />
         </Reveal>
 
-        <div className="mt-10 grid gap-6 xl:mt-12 xl:grid-cols-[340px_minmax(0,1fr)] xl:items-start">
-          <Reveal className="xl:order-1" distance={20}>
-            <aside className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-end shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-7">
+        <div className="mt-10 grid gap-6 xl:mt-12 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
+          <Reveal className="xl:order-2" distance={20}>
+            <aside className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-start shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-7">
               <p className="text-[10px] font-bold tracking-[0.3px] text-[#1AA7A1]">
                 {t('bandDetails.occasion.summary.eyebrow')}
               </p>
@@ -91,9 +91,9 @@ export function BandOccasionPage() {
             </aside>
           </Reveal>
 
-          <div className="space-y-6 xl:order-2">
+          <div className="space-y-6 xl:order-1">
             <Reveal distance={24}>
-              <section className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-end shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-8">
+              <section className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-start shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-8">
                 <p className="text-[10px] font-bold tracking-[0.3px] text-[#1AA7A1]">
                   {t('bandDetails.occasion.eyebrow')}
                 </p>
@@ -107,7 +107,7 @@ export function BandOccasionPage() {
             </Reveal>
 
             <Reveal distance={24}>
-              <section className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-end shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-8">
+              <section className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-start shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-8">
                 <h3 className="text-lg font-medium text-[#153844]">{t('bandDetails.occasion.schedule.title')}</h3>
                 <p className="mt-1 text-sm text-[#6D858E]">{t('bandDetails.occasion.schedule.description')}</p>
                 <div className="mt-5 grid gap-4 sm:grid-cols-3">
@@ -155,7 +155,7 @@ export function BandOccasionPage() {
             </Reveal>
 
             <Reveal distance={24}>
-              <section className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-end shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-8">
+              <section className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-start shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-8">
                 <h3 className="text-lg font-medium text-[#153844]">{t('bandDetails.occasion.place.title')}</h3>
                 <p className="mt-1 text-sm text-[#6D858E]">{t('bandDetails.occasion.place.description')}</p>
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -182,14 +182,14 @@ export function BandOccasionPage() {
             </Reveal>
 
             <Reveal distance={24}>
-              <section className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-end shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-8">
+              <section className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-start shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-8">
                 <h3 className="text-lg font-medium text-[#153844]">{t('bandDetails.occasion.type.title')}</h3>
                 <p className="mt-1 text-sm text-[#6D858E]">{t('bandDetails.occasion.type.description')}</p>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                   {occasionPlaceTypes.map((type) => (
                     <label
                       className={[
-                        'flex cursor-pointer items-start justify-end gap-3 rounded-[14px] border p-4 text-end',
+                        'flex cursor-pointer items-start justify-start gap-3 rounded-[14px] border p-4 text-start',
                         placeType === type.id ? 'border-[#1AA7A1] bg-[#F2FBFA]' : 'border-[#DFE7E9] bg-white',
                       ].join(' ')}
                       key={type.id}
@@ -216,7 +216,7 @@ export function BandOccasionPage() {
                       <h4 className="text-sm font-medium text-[#153844]">{t('bandDetails.occasion.outdoorDetails.title')}</h4>
                       <div className="mt-3 grid gap-2 sm:grid-cols-2">
                         {occasionOutdoorPlaces.map((place) => (
-                          <label className="flex items-center justify-end gap-2 text-sm text-[#4E6A75]" key={place.id}>
+                          <label className="flex items-center justify-start gap-2 text-sm text-[#4E6A75]" key={place.id}>
                             <span>{t(place.labelKey)}</span>
                             <input
                               checked={outdoorPlace === place.id}
@@ -233,11 +233,11 @@ export function BandOccasionPage() {
                       <h4 className="text-sm font-medium text-[#153844]">{t('bandDetails.occasion.permits.title')}</h4>
                       <p className="mt-1 text-xs text-[#6D858E]">{t('bandDetails.occasion.permits.description')}</p>
                       <div className="mt-3 space-y-2 text-sm text-[#4E6A75]">
-                        <label className="flex items-center justify-end gap-2">
+                        <label className="flex items-center justify-start gap-2">
                           <span>{t('bandDetails.occasion.permits.hasPermit')}</span>
                           <input name="permit" type="radio" />
                         </label>
-                        <label className="flex items-center justify-end gap-2">
+                        <label className="flex items-center justify-start gap-2">
                           <span>{t('bandDetails.occasion.permits.needHelp')}</span>
                           <input name="permit" type="radio" />
                         </label>

@@ -1,7 +1,7 @@
 import clx from 'clsx'
 import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
-import { AnimatedIcon } from '@/shared/components/animated-icon'
+import { AppImage } from '@/shared/components/app-image'
 
 interface LottieLoaderProps {
   /** Overrides the translated "Loading..." label. */
@@ -14,8 +14,8 @@ interface LottieLoaderProps {
 }
 
 /**
- * Accessible loading state built from the brand's dotLottie logo.
- * The animation is decorative; `role="status"` announces the text label.
+ * Accessible loading state built from the brand logo.
+ * The mark is decorative; `role="status"` announces the text label.
  */
 export function LottieLoader({
   label,
@@ -24,7 +24,6 @@ export function LottieLoader({
   compact = false,
 }: LottieLoaderProps) {
   const { t } = useTranslation('common')
-  const markSize = compact ? 58 : 104
 
   return (
     <div
@@ -43,13 +42,14 @@ export function LottieLoader({
       >
         <span className="absolute size-[7rem] rounded-full bg-mint/20 blur-2xl max-[30rem]:size-[5rem]" />
         <span className="absolute size-[6rem] rounded-full border border-mint/25 max-[30rem]:size-[4.5rem]" />
-        <AnimatedIcon
-          autoplay
-          className="relative drop-shadow-[0_10px_25px_rgba(21,91,101,0.25)]"
-          height={markSize}
-          loop
-          name="logo"
-          width={markSize}
+        <AppImage
+          alt=""
+          className={clx(
+            'relative w-auto drop-shadow-[0_10px_25px_rgba(21,91,101,0.25)]',
+            compact ? 'h-[58px]' : 'h-[96px]',
+          )}
+          loading="eager"
+          src="/images/logo.svg"
         />
       </motion.div>
 

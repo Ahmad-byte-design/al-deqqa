@@ -64,7 +64,7 @@ export function BandExperiencesSection({ detail }: BandExperiencesSectionProps) 
 
   return (
     <section aria-labelledby="band-experiences-title" className="mx-auto max-w-[1231px]">
-      <div className="flex flex-col items-end gap-3 text-end">
+      <div className="flex flex-col items-start gap-3 text-start">
         <p className="text-[15px] font-medium text-[#1AA7A1]">
           {t('bandDetails.experiencesEyebrow')}
         </p>
@@ -92,7 +92,7 @@ export function BandExperiencesSection({ detail }: BandExperiencesSectionProps) 
               <ExperienceIcon icon={experience.icon} />
             </span>
 
-            <div className="min-w-0 text-end">
+            <div className="min-w-0 text-start">
               <h3 className="text-[22px] font-medium leading-6 text-[#18343E]">
                 {t(experience.titleKey)}
               </h3>
@@ -111,7 +111,7 @@ export function BandExperiencesSection({ detail }: BandExperiencesSectionProps) 
             >
               <svg fill="none" height="20" viewBox="0 0 20 20" width="20">
                 <path
-                  d="M7.5 4.167 13.333 10 7.5 15.833"
+                  d="M12.5 4.167 6.667 10l5.833 5.833"
                   stroke="currentColor"
                   strokeLinecap="round"
                   strokeLinejoin="round"

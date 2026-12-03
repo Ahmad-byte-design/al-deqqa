@@ -8,24 +8,24 @@ import { AboutStory } from '../components/about-story'
 /** About Us page matching Figma frame 134:1850. */
 export function AboutPage() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-cream pb-[53px]">
+    <div className="min-h-screen overflow-x-hidden bg-event-canvas pb-20">
       <Reveal distance={18}>
         <AboutHero />
       </Reveal>
       <Reveal distance={22}>
-        <AboutDivider className="mt-[26px] lg:relative lg:end-[11px]" />
+        <AboutDivider className="mt-[30px]" />
       </Reveal>
       <Reveal distance={28}>
-        <AboutStory className="mt-[70px] lg:relative lg:end-[17px]" />
+        <AboutStory className="mt-[60px]" />
       </Reveal>
       <Reveal distance={28}>
-        <AboutCards className="mt-[70px]" />
+        <AboutCards className="mt-12" />
       </Reveal>
       <Reveal distance={22}>
-        <AboutDivider className="mt-[18px] lg:relative lg:end-[26px]" />
+        <AboutDivider className="mt-[71px]" />
       </Reveal>
       <Reveal distance={24}>
-        <AboutBanner className="mt-[70px]" />
+        <AboutBanner className="mt-[71px]" />
       </Reveal>
     </div>
   )

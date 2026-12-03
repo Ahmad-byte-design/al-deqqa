@@ -76,7 +76,7 @@ export function BandConfirmDialog({ onClose, open }: BandConfirmDialogProps) {
               onClose()
             }}
           >
-            <label className="block text-end">
+            <label className="block text-start">
               <span className="mb-2 block text-sm font-medium leading-4 text-[#52717F]">
                 {t('bandDetails.confirm.nameLabel')}
               </span>
@@ -89,7 +89,7 @@ export function BandConfirmDialog({ onClose, open }: BandConfirmDialogProps) {
               />
             </label>
 
-            <label className="block text-end">
+            <label className="block text-start">
               <span className="mb-2 block text-sm font-medium leading-4 text-[#52717F]">
                 {t('bandDetails.confirm.phoneLabel')}
               </span>
@@ -104,8 +104,8 @@ export function BandConfirmDialog({ onClose, open }: BandConfirmDialogProps) {
               />
             </label>
 
-            <label className="block text-end">
-              <span className="mb-2 flex items-center justify-end gap-1 text-sm font-medium leading-4 text-[#52717F]">
+            <label className="block text-start">
+              <span className="mb-2 flex items-center justify-start gap-1 text-sm font-medium leading-4 text-[#52717F]">
                 <span className="text-[#98ABB3]">{t('bandDetails.confirm.optional')}</span>
                 <span>{t('bandDetails.confirm.notesLabel')}</span>
               </span>
@@ -117,7 +117,7 @@ export function BandConfirmDialog({ onClose, open }: BandConfirmDialogProps) {
               />
             </label>
 
-            <div className="flex items-start justify-end gap-2 rounded-[9px] bg-[#F0F8F6] px-[11px] py-[11px] text-end text-[9px] leading-[1.9] text-[#73968F]">
+            <div className="flex items-start justify-start gap-2 rounded-[9px] bg-[#F0F8F6] px-[11px] py-[11px] text-start text-[9px] leading-[1.9] text-[#73968F]">
               <p>{t('bandDetails.confirm.notice')}</p>
               <svg aria-hidden="true" className="mt-0.5 shrink-0" fill="none" height="17" viewBox="0 0 24 24" width="17">
                 <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.7" />

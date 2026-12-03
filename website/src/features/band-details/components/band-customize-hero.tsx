@@ -15,7 +15,7 @@ export function BandCustomizeHero() {
       />
 
       <div className="relative flex flex-col items-center gap-8 lg:flex-row lg:justify-between lg:gap-10">
-        <div className="relative order-2 flex shrink-0 items-center justify-center lg:order-1">
+        <div className="relative order-2 flex shrink-0 items-center justify-center lg:order-2">
           <div className="relative size-[180px] rounded-full bg-[radial-gradient(70.71%_70.71%_at_50%_50%,#112F3B_0%,#173947_55%,#112F3B_100%)] shadow-[0_24px_35px_rgba(5,29,37,0.3)] sm:size-[218px]">
             <div className="absolute inset-[-20px] rounded-full border border-dashed border-white/15" />
             <div className="absolute inset-[31%] rounded-full border-[15px] border-[#F5A623]/90" />
@@ -39,7 +39,7 @@ export function BandCustomizeHero() {
           </div>
         </div>
 
-        <div className="order-1 flex max-w-[528px] flex-col items-end text-end lg:order-2">
+        <div className="order-1 flex max-w-[528px] flex-col items-start text-start lg:order-1">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/6 px-3 py-2 text-[12px] font-bold tracking-[0.3px] text-[#A5E7E2]">
             {t('bandDetails.customize.heroEyebrow')}
             <svg aria-hidden="true" fill="none" height="16" viewBox="0 0 24 24" width="16">

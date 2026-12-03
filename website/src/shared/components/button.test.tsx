@@ -2,12 +2,16 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import {
+  buttonVariantBannerOutline,
   buttonVariantContact,
   buttonVariantContinue,
+  buttonVariantHeroOutline,
+  buttonVariantHeroPrimary,
   buttonVariantLogin,
   buttonVariantLoginSocial,
   buttonVariantOutline,
   buttonVariantOutlineTinted,
+  buttonVariantPanelOutline,
   buttonVariantPrimary,
   buttonVariantPrimaryCompact,
   buttonVariantRegister,
@@ -35,6 +39,10 @@ describe('Button', () => {
     ['outlineTinted', buttonVariantOutlineTinted],
     ['primaryCompact', buttonVariantPrimaryCompact],
     ['secondaryCompact', buttonVariantSecondaryCompact],
+    ['heroOutline', buttonVariantHeroOutline],
+    ['heroPrimary', buttonVariantHeroPrimary],
+    ['panelOutline', buttonVariantPanelOutline],
+    ['bannerOutline', buttonVariantBannerOutline],
     ['continue', buttonVariantContinue],
     ['register', buttonVariantRegister],
     ['registerSocial', buttonVariantRegisterSocial],
@@ -64,6 +72,6 @@ describe('Button', () => {
   })
 
   it('exposes every recovered Figma style', () => {
-    expect(buttonVariants).toHaveLength(13)
+    expect(buttonVariants).toHaveLength(17)
   })
 })

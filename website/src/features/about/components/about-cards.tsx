@@ -21,12 +21,12 @@ export function AboutCards({ className = '' }: { className?: string }) {
   return (
     <section
       aria-label={t('about.figma.labels.cards')}
-      className={`mx-auto w-full max-w-[1118px] px-4 pt-[16px] sm:px-0 ${className}`}
+      className={`mx-auto w-full max-w-[1200px] px-4 pt-4 sm:px-0 ${className}`}
     >
       <div className="grid gap-5 lg:grid-cols-3">
-        <article className="flex min-h-[168px] flex-col items-center rounded-[24px] bg-card-mint p-7 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
+        <article className="flex min-h-[168px] flex-col items-center rounded-[24px] bg-card-mint p-7 shadow-[0_4px_2px_rgba(0,0,0,0.05)]">
           <div className="flex items-center gap-3 pb-4">
-            <span className="flex size-10 items-center justify-center rounded-full border-2 border-brand p-[2px]">
+            <span className="flex size-10 items-center justify-center rounded-full border-2 border-brand">
               <img
                 alt=""
                 aria-hidden="true"
@@ -35,11 +35,11 @@ export function AboutCards({ className = '' }: { className?: string }) {
                 width={24}
               />
             </span>
-            <h2 className="text-[clamp(1.5rem,2.4vw,1.875rem)] font-extrabold leading-[36px] text-brand">
+            <h2 className="text-[30px] font-extrabold leading-[36px] text-brand">
               {t('about.figma.vision.title')}
             </h2>
           </div>
-          <div className="px-[2.3px] text-center text-[18px] font-bold leading-[28px] text-brand">
+          <div className="px-[2.3px] text-center text-[18px] font-normal leading-[28px] text-brand">
             <p>{t('about.figma.vision.line1')}</p>
             <p>{t('about.figma.vision.line2')}</p>
           </div>
@@ -47,7 +47,7 @@ export function AboutCards({ className = '' }: { className?: string }) {
 
         <article className="relative flex min-h-[168px] flex-col items-center rounded-[24px] bg-brand p-7 text-white shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)]">
           <div className="flex items-center gap-3 pb-4">
-            <span className="flex size-10 items-center justify-center rounded-full border-2 border-white p-[2px]">
+            <span className="flex size-10 items-center justify-center rounded-full border-2 border-white">
               <img
                 alt=""
                 aria-hidden="true"
@@ -56,17 +56,17 @@ export function AboutCards({ className = '' }: { className?: string }) {
                 width={24}
               />
             </span>
-            <h2 className="text-[clamp(1.5rem,2.4vw,1.875rem)] font-extrabold leading-[36px] text-white">
+            <h2 className="text-[30px] font-extrabold leading-[36px] text-white">
               {t('about.figma.mission.title')}
             </h2>
           </div>
-          <div className="px-[5.5px] text-center text-[18px] font-medium leading-[28px] text-banner-rose">
+          <div className="px-[5.5px] text-center text-[18px] font-normal leading-[28px] text-mission-copy">
             <p>{t('about.figma.mission.line1')}</p>
             <p>{t('about.figma.mission.line2')}</p>
           </div>
         </article>
 
-        <article className="flex min-h-[168px] flex-col items-center rounded-[24px] bg-card-mint px-7 pb-8 pt-7 shadow-[0_1px_1px_rgba(0,0,0,0.05)]">
+        <article className="flex min-h-[168px] flex-col items-center rounded-[24px] bg-card-mint px-7 pb-8 pt-7 shadow-[0_4px_2px_rgba(0,0,0,0.05)]">
           <div className="flex items-center gap-3 pb-4">
             <img
               alt=""
@@ -75,7 +75,7 @@ export function AboutCards({ className = '' }: { className?: string }) {
               src={aboutAssets.gemIcon}
               width={28}
             />
-            <h2 className="text-[clamp(1.5rem,2.4vw,1.875rem)] font-extrabold leading-[36px] text-brand">
+            <h2 className="text-[30px] font-extrabold leading-[36px] text-brand">
               {t('about.figma.values.title')}
             </h2>
           </div>
@@ -88,7 +88,7 @@ export function AboutCards({ className = '' }: { className?: string }) {
                 key={value.id}
               >
                 <ValueIcon parts={value.iconParts} />
-                <span className="text-[16px] font-bold leading-[24px] text-brand">
+                <span className="text-[16px] font-normal leading-[24px] text-brand">
                   {t(value.labelKey)}
                 </span>
               </div>

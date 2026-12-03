@@ -26,7 +26,7 @@ export function BandCustomizeSummary({
       />
 
       <div className="relative flex items-center justify-between gap-3">
-        <div className="min-w-0 text-end">
+        <div className="min-w-0 text-start">
           <p className="text-[8px] font-bold tracking-[0.3px] text-[#8CC8C7]">
             {t('bandDetails.customize.summaryEyebrow')}
           </p>
@@ -52,7 +52,7 @@ export function BandCustomizeSummary({
       </div>
 
       <div className="relative mt-5 space-y-3">
-        <p className="text-end text-[8px] text-[#91AAB2]">
+        <p className="text-start text-[8px] text-[#91AAB2]">
           {t('bandDetails.customize.summaryAddons')}
         </p>
         {selectedAddons.length > 0 ? (
@@ -68,7 +68,7 @@ export function BandCustomizeSummary({
             </div>
           ))
         ) : (
-          <p className="text-end text-[10px] text-[#94B2B9]">—</p>
+          <p className="text-start text-[10px] text-[#94B2B9]">—</p>
         )}
       </div>
 
@@ -76,7 +76,7 @@ export function BandCustomizeSummary({
         <p className="text-[27px] font-bold tracking-[-0.02em] text-[#F5A623]">
           ${new Intl.NumberFormat(locale).format(addonsTotal)}
         </p>
-        <div className="text-end">
+        <div className="text-start">
           <p className="text-[10px] text-white">{t('bandDetails.customize.summaryAddonsTotal')}</p>
           <p className="mt-1 text-[7px] font-light text-[#8DA8B1]">
             {t('bandDetails.customize.summaryBaseExcluded')}
@@ -84,7 +84,7 @@ export function BandCustomizeSummary({
         </div>
       </div>
 
-      <div className="relative mt-5 rounded-[10px] bg-black/9 px-3 py-3 text-end text-[7px] text-[#94B2B9]">
+      <div className="relative mt-5 rounded-[10px] bg-black/9 px-3 py-3 text-start text-[7px] text-[#94B2B9]">
         {t('bandDetails.customize.summaryEditHint')}
       </div>
     </aside>

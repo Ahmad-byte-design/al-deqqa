@@ -13,8 +13,8 @@ export function BandBookingSection({ detail }: BandBookingSectionProps) {
       aria-labelledby="band-booking-title"
       className="overflow-hidden rounded-[32px] bg-[#173B46] px-5 py-8 sm:px-8 sm:py-10 lg:rounded-[38px] lg:px-12 lg:py-14"
     >
-      <div className="grid items-center gap-10 xl:grid-cols-[minmax(0,722px)_minmax(0,1fr)] xl:gap-16">
-        <div className="order-2 rounded-[26px] bg-white p-5 shadow-[0_30px_55px_rgba(3,22,28,0.26)] sm:p-7 xl:order-1">
+      <div className="grid items-center gap-10 xl:grid-cols-[minmax(0,1fr)_minmax(0,722px)] xl:gap-16">
+        <div className="order-2 rounded-[26px] bg-white p-5 shadow-[0_30px_55px_rgba(3,22,28,0.26)] sm:p-7">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="flex size-[39px] items-center justify-center rounded-[10px] bg-[#E4F5F3] text-[#1AA7A1]">
@@ -35,7 +35,7 @@ export function BandBookingSection({ detail }: BandBookingSectionProps) {
                   />
                 </svg>
               </div>
-              <div className="text-end">
+              <div className="text-start">
                 <p className="text-[8px] text-[#87959A]">{t('bandDetails.months.may')} 2024</p>
                 <p className="text-[11px] font-bold text-[#18343E]">
                   {t(detail.bookingSelectedSummaryKey)}
@@ -177,7 +177,7 @@ export function BandBookingSection({ detail }: BandBookingSectionProps) {
             })}
           </div>
 
-          <div className="mt-6 flex items-center justify-end gap-3 rounded-[11px] bg-[#F2F6F7] px-4 py-4 text-end">
+          <div className="mt-6 flex items-center justify-start gap-3 rounded-[11px] bg-[#F2F6F7] px-4 py-4 text-start">
             <p className="text-[9px] text-[#75868D]">{t(detail.bookingSelectedSummaryKey)}</p>
             <span className="flex size-[27px] items-center justify-center rounded-full bg-[#1AA7A1] text-white">
               <svg aria-hidden="true" fill="none" height="17" viewBox="0 0 24 24" width="17">
@@ -193,7 +193,7 @@ export function BandBookingSection({ detail }: BandBookingSectionProps) {
           </div>
         </div>
 
-        <div className="order-1 text-end xl:order-2">
+        <div className="order-1 text-start xl:order-1">
           <p className="text-[11px] font-semibold tracking-[0.03em] text-[#1AA7A1]">
             {t(detail.bookingEyebrowKey)}
           </p>
@@ -204,11 +204,11 @@ export function BandBookingSection({ detail }: BandBookingSectionProps) {
             {t(detail.bookingTitleKey)}
             <span className="text-[#1AA7A1]">{t(detail.bookingTitleEmphasisKey)}</span>
           </h2>
-          <p className="ms-auto mt-6 max-w-[310px] text-[18px] leading-[1.7] text-[#A9BDC4]">
+          <p className="me-auto mt-6 max-w-[310px] text-[18px] leading-[1.7] text-[#A9BDC4]">
             {t(detail.bookingDescriptionKey)}
           </p>
 
-          <div className="mt-10 flex flex-wrap justify-end gap-x-6 gap-y-3 text-[18px] text-[#A9BDC4]">
+          <div className="mt-10 flex flex-wrap justify-start gap-x-6 gap-y-3 text-[18px] text-[#A9BDC4]">
             <span className="inline-flex items-center gap-2">
               {t('bandDetails.booking.unavailable')}
               <span aria-hidden="true" className="size-[9px] rounded-full bg-[#657982]" />

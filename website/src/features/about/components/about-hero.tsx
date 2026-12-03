@@ -8,20 +8,20 @@ export function AboutHero() {
   return (
     <section
       aria-labelledby="about-intro-heading"
-      className="mx-auto mt-[27px] w-full max-w-[1200px] px-4 pt-[8px] sm:px-6 lg:px-0"
+      className="mx-auto mt-[22px] w-full max-w-[1201.75px] px-4 pt-[8px] sm:px-6 lg:px-0"
     >
-      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,464.25px)_minmax(0,662.75px)] lg:gap-8">
-        <div className="flex flex-col items-start gap-4">
-          <div className="flex w-full flex-col items-end">
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,495px)_minmax(0,662.75px)] lg:gap-[44px]">
+        <div className="flex flex-col items-start gap-9">
+          <div className="flex w-full flex-col items-end gap-3">
             <h1
-              className="text-[clamp(2.5rem,5vw,3.75rem)] font-black leading-[60px] tracking-[-1.5px] text-brand"
+              className="text-[40px] font-bold leading-[60px] tracking-[-1.5px] text-brand max-sm:text-[32px] max-sm:leading-[44px]"
               id="about-intro-heading"
             >
               {t('about.figma.hero.title')}
             </h1>
             <div
               aria-hidden="true"
-              className="mt-2 flex h-4 w-full max-w-[448px] items-center justify-center gap-[5.1px]"
+              className="flex h-4 w-full items-center justify-end gap-[5.1px]"
             >
               <span className="h-[2.5px] w-16 rounded-full bg-mint-light" />
               <img
@@ -49,17 +49,17 @@ export function AboutHero() {
             </div>
           </div>
 
-          <p className="w-full text-justify text-[18px] font-medium leading-[28px] text-ink sm:text-[20px]">
+          <p className="w-full text-justify text-[20px] font-normal leading-[28px] text-about-body max-sm:text-[18px]">
             <span className="block">{t('about.figma.hero.intro1')}</span>
             <span className="block">{t('about.figma.hero.intro2')}</span>
             <span className="block">{t('about.figma.hero.intro3')}</span>
           </p>
         </div>
 
-        <div className="flex flex-wrap items-end justify-center gap-3 sm:gap-[14px]">
+        <div className="flex w-full flex-wrap items-end justify-center gap-[14px] sm:justify-start">
           {heroPerformers.map((performer) => (
             <div
-              className="relative flex w-[42%] shrink-0 items-end justify-center max-sm:w-[42%] sm:w-[149.2px]"
+              className="relative flex w-[42%] shrink-0 items-end justify-center sm:w-[calc((100%-42px)/4)]"
               key={performer.id}
               style={{
                 height: performer.wrapperHeight,

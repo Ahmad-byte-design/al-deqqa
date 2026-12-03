@@ -12,11 +12,13 @@ export function StartHereSection() {
   return (
     <section
       aria-labelledby="home-start-title"
-      className="mx-auto w-full max-w-[1220px] px-4 pt-20 sm:px-6"
+      className="mx-auto w-full max-w-[1289px] px-4 pt-20 sm:px-6"
     >
-      <SectionHeading id="home-start-title">{t('home.start.title')}</SectionHeading>
+      <SectionHeading id="home-start-title">
+        {t('home.start.title')}
+      </SectionHeading>
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-[31px] lg:grid-cols-2">
         {startPanels.map((panel) => (
           <article
             className="group relative flex min-h-[300px] items-center overflow-hidden rounded-[15px] bg-brand sm:min-h-[319px]"
@@ -31,17 +33,22 @@ export function StartHereSection() {
             />
             <span
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-l from-brand/85 via-brand/45 to-transparent"
+              className="absolute inset-0 bg-gradient-to-l from-[#032c34]/90 via-[#032c34]/45 to-[#032c34]/5"
             />
-            <div className="relative z-10 flex max-w-[250px] flex-col gap-5 px-6 text-right text-white sm:px-8">
-              <h3 className="text-xl font-medium tracking-wide sm:text-2xl">
-                {t(panel.titleKey)}
-              </h3>
-              <p className="text-base leading-8">{t(panel.descriptionKey)}</p>
+
+            <div className="relative z-10 flex w-[276px] max-w-[calc(100%-3rem)] flex-col items-end gap-[30px] ps-6 text-end text-white sm:ps-12">
+              <div className="flex flex-col gap-3">
+                <h3 className="text-[22px] leading-[30px] font-medium tracking-[0.03em] sm:text-[25px]">
+                  {t(panel.titleKey)}
+                </h3>
+                <p className="text-[18px] leading-8 sm:text-[20px]">
+                  {t(panel.descriptionKey)}
+                </p>
+              </div>
+
               <Button
-                className="w-[184px]"
                 onClick={() => navigate(panel.to)}
-                variant={panel.variant === 'design' ? 'primary' : 'outline'}
+                variant="panelOutline"
               >
                 {t(panel.ctaKey)}
               </Button>

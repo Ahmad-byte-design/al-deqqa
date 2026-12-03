@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
-import { Reveal, RevealGroup, RevealItem } from '@/shared/components/motion'
+import { Reveal } from '@/shared/components/motion'
 import { PackageBandCard } from '../components/package-band-card'
 import { PackageFilterBar } from '../components/package-filter-bar'
 import {
@@ -10,8 +11,11 @@ import {
 } from '../data/packages-content'
 import type { PackageFilterGroup, PackageFilterId } from '../types/packages.types'
 
+const smoothEase: [number, number, number, number] = [0.16, 1, 0.3, 1]
+
 export function PackagesPage() {
   const { t } = useTranslation('common')
+  const reduceMotion = useReducedMotion()
   const [activeFilters, setActiveFilters] = useState<PackageFilterId[]>([])
 
   const visibleBands = useMemo(
@@ -69,16 +73,24 @@ export function PackagesPage() {
         </Reveal>
 
         {visibleBands.length > 0 ? (
-          <RevealGroup
-            className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-[26px]"
-            stagger={0.08}
-          >
-            {visibleBands.map((band) => (
-              <RevealItem className="h-full" key={band.id}>
+          <ul className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-[26px]">
+            {visibleBands.map((band, index) => (
+              <motion.li
+                className="h-full"
+                initial={{ opacity: 0, y: reduceMotion ? 0 : 64 }}
+                key={band.id}
+                transition={{
+                  delay: index * 0.1,
+                  duration: 1.1,
+                  ease: smoothEase,
+                }}
+                viewport={{ amount: 0.2, once: true }}
+                whileInView={{ opacity: 1, y: 0 }}
+              >
                 <PackageBandCard band={band} />
-              </RevealItem>
+              </motion.li>
             ))}
-          </RevealGroup>
+          </ul>
         ) : (
           <Reveal className="mt-12" distance={20}>
             <p

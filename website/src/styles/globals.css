@@ -16,6 +16,8 @@
   --color-price: #69374a;
   --color-card-cream: #fffdfa;
   --color-footer-ink: #fef8f2;
+  --color-footer-deep: #022f34;
+  --color-footer-divider: rgba(184, 191, 190, 0.55);
 
   /* Figma shared footer palette (node 131:1289) */
   --color-footer-body: rgba(231, 226, 220, 0.8);
@@ -25,11 +27,14 @@
 
   /* Figma About Us palette (node 134:1850) */
   --color-ink: #334155;
+  --color-about-body: #576170;
   --color-card-mint: #e6f7f5;
+  --color-mission-copy: #e7f7f5;
   --color-badge-cream: #f2e8dc;
   --color-badge-border: #e1d1c1;
   --color-line-mint: #8fd9d2;
   --color-banner-rose: #ffe4e6;
+  --color-banner-plum: #5a1634;
 
   /* Figma event designer palette */
   --color-event-canvas: #f4f6f6;
@@ -154,6 +159,33 @@
   :focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: var(--top, 50%);
+    left: var(--left, 50%);
+    width: 300px;
+    height: 300px;
+    background-color: black;
+    transform: translate(-50%, -50%) scale(0);
+    border-radius: 100%;
+    z-index: -1;
+    opacity: 0.6;
+    transition: transform 0.4s ease;
+  }
+
+  .btn:is(:hover, :focus-visible)::before {
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 

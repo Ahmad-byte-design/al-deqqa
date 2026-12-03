@@ -19,7 +19,8 @@ import {
   footerBadgeClass,
   footerBadgesClass,
   footerBodyClass,
-  footerBrandTitleClass,
+  footerBrandColumnClass,
+  footerBrandLinkClass,
   footerClass,
   footerColumnClass,
   footerContactLinkClass,
@@ -28,11 +29,12 @@ import {
   footerCreditsListClass,
   footerCreditsSummaryClass,
   footerDescriptionClass,
-  footerGridClass,
+  footerDividerClass,
   footerHeadingClass,
   footerInnerClass,
   footerLicensedClass,
   footerLinkClass,
+  footerRowClass,
 } from "@/shared/styles/classes";
 
 export function PublicFooter() {
@@ -50,78 +52,39 @@ export function PublicFooter() {
   return (
     <footer className={footerClass}>
       <div className={footerInnerClass}>
-        <div className={footerGridClass}>
-          <div className={footerColumnClass}>
-            <Link className={footerBrandTitleClass} to={PUBLIC_ROUTES.home}>
-              {t("home.footerHome.brand")}
-            </Link>
-            <p className={footerDescriptionClass}>
-              {t("home.footerHome.description")}
-            </p>
-            <span className={footerLicensedClass}>
-              {t("home.footerHome.licensed")}
-              <AppImage
-                alt=""
-                aria-hidden="true"
-                className="shrink-0"
-                height={13.125}
-                src={footerVerifiedIcon}
-                width={13.75}
-              />
-            </span>
-            <details className={footerCreditsClass}>
-              <summary className={footerCreditsSummaryClass}>
-                {t("footer.imageCredits")} · {copyright}
-              </summary>
-              <ul className={footerCreditsListClass}>
-                {imageCredits.map((credit) => (
-                  <li key={credit.id}>
-                    <a
-                      className="underline underline-offset-2"
-                      href={credit.sourceUrl}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      {credit.id}
-                    </a>
-                    <span> — {credit.author}, </span>
-                    <a
-                      className="underline underline-offset-2"
-                      href={credit.licenseUrl}
-                      rel="noopener noreferrer"
-                      target="_blank"
-                    >
-                      {credit.license}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
-          </div>
-
-          <nav
-            className={footerColumnClass}
-            aria-label={t("home.footerHome.linksTitle")}
+        <div className={footerRowClass}>
+          <section
+            aria-labelledby="footer-trust-title"
+            className={`${footerColumnClass} xl:w-[283px]`}
           >
-            <h2 className={footerHeadingClass}>
-              {t("home.footerHome.linksTitle")}
+            <h2 className={footerHeadingClass} id="footer-trust-title">
+              {t("home.footerHome.trustTitle")}
             </h2>
-            <div className="flex w-full flex-col gap-1.5">
-              {footerQuickLinks.map((link) => (
-                <Link
-                  className={footerLinkClass}
-                  key={link.id}
-                  to={link.requiresAuth ? reservationsDestination : link.to}
-                >
-                  {t(link.labelKey)}
-                </Link>
+            <p className={footerBodyClass}>
+              {t("home.footerHome.trustDescription")}
+            </p>
+            <ul className={footerBadgesClass}>
+              {footerTrustBadges.map((badge) => (
+                <li className={footerBadgeClass} key={badge.id}>
+                  <span>{t(badge.labelKey)}</span>
+                  <AppImage
+                    alt=""
+                    aria-hidden="true"
+                    className="shrink-0"
+                    height={badge.iconHeight}
+                    src={badge.iconSrc}
+                    width={badge.iconWidth}
+                  />
+                </li>
               ))}
-            </div>
-          </nav>
+            </ul>
+          </section>
+
+          <span aria-hidden="true" className={footerDividerClass} />
 
           <section
-            className={footerColumnClass}
             aria-labelledby="footer-contact-title"
+            className={`${footerColumnClass} xl:w-[283px]`}
           >
             <h2 className={footerHeadingClass} id="footer-contact-title">
               {t("home.footerHome.contactTitle")}
@@ -166,32 +129,91 @@ export function PublicFooter() {
             </div>
           </section>
 
-          <section
-            className={footerColumnClass}
-            aria-labelledby="footer-trust-title"
+          <span aria-hidden="true" className={footerDividerClass} />
+
+          <nav
+            className={`${footerColumnClass} xl:w-[173px]`}
+            aria-label={t("home.footerHome.linksTitle")}
           >
-            <h2 className={footerHeadingClass} id="footer-trust-title">
-              {t("home.footerHome.trustTitle")}
+            <h2 className={footerHeadingClass}>
+              {t("home.footerHome.linksTitle")}
             </h2>
-            <p className={footerBodyClass}>
-              {t("home.footerHome.trustDescription")}
-            </p>
-            <ul className={footerBadgesClass}>
-              {footerTrustBadges.map((badge) => (
-                <li className={footerBadgeClass} key={badge.id}>
-                  <span>{t(badge.labelKey)}</span>
-                  <AppImage
-                    alt=""
-                    aria-hidden="true"
-                    className="shrink-0"
-                    height={badge.iconHeight}
-                    src={badge.iconSrc}
-                    width={badge.iconWidth}
-                  />
-                </li>
+            <div className="flex w-full flex-col gap-1.5">
+              {footerQuickLinks.map((link) => (
+                <Link
+                  className={footerLinkClass}
+                  key={link.id}
+                  to={link.requiresAuth ? reservationsDestination : link.to}
+                >
+                  {t(link.labelKey)}
+                </Link>
               ))}
-            </ul>
-          </section>
+            </div>
+          </nav>
+
+          <span aria-hidden="true" className={footerDividerClass} />
+
+          <div className={`${footerBrandColumnClass} xl:w-[282px]`}>
+            <Link
+              aria-label={t("home.footerHome.brand")}
+              className={footerBrandLinkClass}
+              to={PUBLIC_ROUTES.home}
+            >
+              <AppImage
+                alt=""
+                aria-hidden="true"
+                className="h-[62px] w-auto"
+                height={404}
+                src="/images/logo.svg"
+                width={383}
+              />
+            </Link>
+
+            <p className={footerDescriptionClass}>
+              {t("home.footerHome.description")}
+            </p>
+
+            <span className={footerLicensedClass}>
+              {t("home.footerHome.licensed")}
+              <AppImage
+                alt=""
+                aria-hidden="true"
+                className="shrink-0"
+                height={13.125}
+                src={footerVerifiedIcon}
+                width={13.75}
+              />
+            </span>
+
+            <details className={footerCreditsClass}>
+              <summary className={footerCreditsSummaryClass}>
+                {t("footer.imageCredits")} · {copyright}
+              </summary>
+              <ul className={footerCreditsListClass}>
+                {imageCredits.map((credit) => (
+                  <li key={credit.id}>
+                    <a
+                      className="underline underline-offset-2"
+                      href={credit.sourceUrl}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      {credit.id}
+                    </a>
+                    <span> — {credit.author}, </span>
+                    <a
+                      className="underline underline-offset-2"
+                      href={credit.licenseUrl}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      {credit.license}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </div>
         </div>
       </div>
     </footer>

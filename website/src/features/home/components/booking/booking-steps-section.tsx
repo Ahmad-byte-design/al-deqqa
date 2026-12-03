@@ -9,51 +9,50 @@ export function BookingStepsSection() {
   return (
     <section
       aria-labelledby="home-booking-title"
-      className="relative mx-auto w-full max-w-[1220px] px-4 py-16 sm:px-6 sm:py-20"
+      className="relative mx-auto w-full max-w-[1268px] px-4 py-16 sm:px-6 sm:py-20"
     >
       <SectionHeading id="home-booking-title">
         {t('home.booking.title')}
       </SectionHeading>
 
-      <ol className="mx-auto mt-8 grid w-full max-w-[760px] grid-cols-1 justify-items-center gap-y-14 md:grid-cols-3 md:gap-x-30 md:gap-y-0">
+      <ol className="mx-auto grid w-full max-w-[1200px] grid-cols-1 justify-items-center gap-y-14 md:grid-cols-3 md:gap-x-10 md:gap-y-0 lg:gap-x-[100px] xl:gap-x-[142px]">
         {bookingSteps.map((step, index) => (
           <li
-            className="relative flex min-h-[205px] w-full max-w-[190px] flex-col items-center rounded-t-full border  border-[#94a9af] bg-card-cream pt-1"
+            className="relative flex min-h-[388px] w-full max-w-[305px] flex-col items-center rounded-t-[200px] border border-[#94a9af] bg-card-cream pt-[13px]"
             key={step.id}
           >
-            {/* Circular image */}
-            <div className="relative z-10 aspect-square w-[calc(100%-10px)] overflow-visible rounded-full border p-[5px]">
-              <div className="relative size-full overflow-hidden  ">
+            <div className="relative w-[282px] max-w-[calc(100%-16px)]">
+              <div className="relative h-[236px] overflow-hidden rounded-t-[140px] sm:h-[279px]">
                 <AppImage
                   alt={t(step.altKey)}
-                  className="size-full rounded-t-full  object-cover"
+                  className="size-full object-cover"
                   height={step.height}
                   src={step.src}
                   width={step.width}
                 />
 
-                {/* Image wave */}
+                {/* White ellipse that blends the photo into the card. */}
                 <AppImage
                   alt=""
                   aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-6 start-0 w-full"
+                  className="pointer-events-none absolute inset-x-0 -bottom-[42px] w-full"
                   src={step.wave}
                 />
               </div>
 
               {/* Number badge */}
-              <span className="absolute -bottom-3 left-1/2 inset-s-1/2 z-20 flex size-7  items-center justify-center rounded-full bg-brand font-latin text-sm text-white">
+              <span className="absolute bottom-1 left-1/2 z-20 flex size-9 -translate-x-1/2 items-center justify-center rounded-full bg-brand font-latin text-xl leading-6 text-white">
                 {step.number}
               </span>
             </div>
 
             {/* Step content */}
-            <div className="flex w-full flex-1 flex-col items-center gap-1 bg-card-cream px-3 pb-3 pt-4 text-center">
-              <h3 className="text-sm font-medium text-brand sm:text-base">
+            <div className="relative z-10 flex w-[245px] max-w-[calc(100%-32px)] flex-col items-center gap-3 bg-card-cream text-center">
+              <h3 className="text-[22px] leading-[29px] font-medium text-brand sm:text-[24px]">
                 {t(step.titleKey)}
               </h3>
 
-              <p className="text-xs leading-relaxed text-[#7f9aa2] sm:text-sm">
+              <p className="text-[16px] leading-7 text-[#7f9aa2] sm:text-[18px]">
                 {t(step.descriptionKey)}
               </p>
             </div>
@@ -63,9 +62,8 @@ export function BookingStepsSection() {
               <AppImage
                 alt=""
                 aria-hidden="true"
-                className=" pointer-events-none absolute top-[30%] -left-[50%]  -inset-e-14 z-30 -rotate-120 hidden h-30 w-14 object-contain md:block "
+                className="pointer-events-none absolute top-[35%] -left-[96px] z-30 hidden h-[120px] w-[51px] -rotate-[120deg] object-contain xl:block"
                 src="/images/home/decorations/booking-swoosh.svg"
-           
               />
             )}
           </li>

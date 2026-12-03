@@ -31,7 +31,8 @@
     "confirm": "Confirm",
     "delete": "Delete",
     "edit": "Edit",
-    "search": "Search"
+    "search": "Search",
+    "showDetails": "Show details"
   },
   "footer": {
     "description": "Browse live music bands and arrange bookings for events in Syria.",
@@ -478,7 +479,8 @@
       "banner": {
         "title": "Design your event",
         "line1": "Choose from a variety of bands and artistic shows",
-        "line2": "and make your celebration an unforgettable experience."
+        "line2": "and make your celebration an unforgettable experience.",
+        "cta": "Choose a band and continue"
       }
     }
   },

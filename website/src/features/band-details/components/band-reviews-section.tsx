@@ -35,7 +35,7 @@ export function BandReviewsSection({ detail }: BandReviewsSectionProps) {
 
   return (
     <section aria-labelledby="band-reviews-title" className="mx-auto max-w-[1211px]">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-6 sm:flex-row-reverse sm:items-end sm:justify-between">
         <div className="flex items-center gap-4">
           <div className="flex flex-col items-start gap-1">
             <Stars size="md" />
@@ -57,7 +57,7 @@ export function BandReviewsSection({ detail }: BandReviewsSectionProps) {
           </p>
         </div>
 
-        <div className="text-end">
+        <div className="text-start">
           <p className="text-[15px] font-medium text-[#1AA7A1]">
             {t('bandDetails.reviewsEyebrow')}
           </p>
@@ -80,8 +80,8 @@ export function BandReviewsSection({ detail }: BandReviewsSectionProps) {
             <p className="mt-6 flex-1 text-[11px] leading-[23px] text-[#586D75]">
               “{t(review.quoteKey)}”
             </p>
-            <div className="mt-6 flex items-center justify-end gap-2.5 border-t border-[#E6EBED] pt-5">
-              <div className="text-end">
+            <div className="mt-6 flex items-center justify-start gap-2.5 border-t border-[#E6EBED] pt-5">
+              <div className="text-start">
                 <p className="text-[10px] font-bold text-[#18343E]">{t(review.authorNameKey)}</p>
                 <p className="mt-1 text-[7px] text-[#96A1A5]">{t(review.dateKey)}</p>
               </div>

@@ -27,6 +27,15 @@ export const buttonVariantOutline = `${figmaButtonBase} h-14 min-w-[172px] borde
 
 export const buttonVariantOutlineTinted = `${figmaButtonBase} h-14 min-w-[172px] border-event-option-border bg-event-canvas text-[18px] font-medium text-event-heading hover:bg-white focus-visible:outline-event-heading`
 
+/* Figma home hero and panel buttons (nodes 3:3 hero / 389:14 / 234:...). */
+export const buttonVariantHeroOutline = `${figmaButtonBase} h-[47px] min-w-[172px] rounded-[15px] border-white/80 bg-transparent px-5 text-[18px] font-normal tracking-[0.03em] text-white hover:bg-white/10 focus-visible:outline-white`
+
+export const buttonVariantHeroPrimary = `${figmaButtonBase} h-[47px] min-w-[204px] rounded-[15px] border-mint bg-mint px-5 text-[18px] font-normal tracking-[0.03em] text-white hover:bg-mint-light focus-visible:outline-mint`
+
+export const buttonVariantPanelOutline = `${figmaButtonBase} h-[46px] min-w-[184px] rounded-[12px] border-white bg-transparent px-4 text-[18px] font-normal tracking-[0.03em] text-white hover:bg-white/10 focus-visible:outline-white`
+
+export const buttonVariantBannerOutline = `${figmaButtonBase} h-[46px] min-w-[184px] rounded-[12px] border-brand bg-transparent px-4 text-[18px] font-normal tracking-[0.03em] text-brand hover:bg-brand/5 focus-visible:outline-brand`
+
 export const buttonVariantPrimaryCompact = `${figmaButtonBase} h-[42px] min-w-[167px] rounded-[15px] bg-mint px-3 text-[18px] font-normal tracking-[0.03em] text-white hover:bg-mint-light focus-visible:outline-mint`
 
 export const buttonVariantSecondaryCompact = `${figmaButtonBase} h-[42px] min-w-[106px] rounded-[15px] bg-transparent px-3 text-[18px] font-normal tracking-[0.03em] text-brand hover:bg-brand/5 focus-visible:outline-brand`
@@ -91,13 +100,13 @@ export const dashboardContentClass = 'flex min-w-0 flex-1 flex-col'
 
 export const dashboardHeaderClass = 'border-b border-border bg-surface px-6 py-4'
 
-export const publicHeaderClass = 'relative z-30 w-full bg-cream'
+export const publicHeaderClass = 'fixed inset-x-0 top-0 z-50 w-full'
 
 export const publicHeaderInnerClass =
-  'mx-auto w-full max-w-[1230px] px-3 pb-4 pt-4 sm:px-6'
+  'mx-auto w-full max-w-[1230px] px-3 py-2 sm:px-6'
 
 export const publicNavClass =
-  'flex flex-col gap-3 rounded-[10px] border border-[#40bab2] bg-[#f9f3ed]/70 px-4 py-3 shadow-[0_10px_30px_-18px_rgba(42,87,100,0.35)] sm:h-[66px] sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-0'
+  'flex flex-col gap-3 rounded-[10px] border border-[#40bab2] bg-[#f9f3ed]/70 px-4 py-3 shadow-[0_10px_30px_-18px_rgba(42,87,100,0.35)] backdrop-blur-md sm:h-[66px] sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-0'
 
 export const publicHeaderActionsClass = 'hidden items-center gap-[18px] sm:flex'
 
@@ -112,14 +121,23 @@ export const publicMobileNavActionsClass = 'mt-2 flex flex-col gap-2 border-t bo
 const footerFocusClass =
   'rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-footer-mint'
 
-export const footerClass = 'bg-brand text-footer-ink '
+export const footerClass = 'bg-footer-deep text-footer-ink '
 
-export const footerInnerClass = 'mx-auto w-full max-w-[1440px] px-5 py-12 sm:px-8'
+export const footerInnerClass =
+  'mx-auto w-full max-w-[1440px] px-5 pt-12 pb-6 sm:px-8 sm:pt-12 sm:pb-[23px]'
+
+export const footerRowClass =
+  'flex flex-col gap-10 xl:flex-row xl:items-center xl:justify-end xl:gap-[52px]'
+
+export const footerDividerClass =
+  'hidden h-[128px] w-px shrink-0 bg-footer-divider xl:block'
 
 export const footerGridClass =
   'grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 xl:grid-cols-[minmax(0,1fr)_283px_259px_minmax(0,1fr)] xl:gap-6'
 
 export const footerColumnClass = 'flex min-w-0 flex-col gap-3 text-start'
+
+export const footerBrandColumnClass = 'flex min-w-0 flex-col gap-2 text-start'
 
 export const footerHeadingClass = 'text-[20px] font-bold leading-[30px] text-footer-ink'
 
@@ -137,6 +155,8 @@ export const footerContactLinkClass = `${footerFocusClass} min-w-0 hover:text-fo
 export const footerLinkClass = `${footerFocusClass} inline-flex min-h-[22px] w-full items-center text-start text-sm leading-[22px] text-footer-body-muted transition-colors hover:text-footer-ink hover:underline hover:underline-offset-4`
 
 export const footerBrandTitleClass = `${footerFocusClass} inline-flex w-full text-start text-[24px] font-bold leading-[34px] tracking-[-0.6px] text-footer-ink`
+
+export const footerBrandLinkClass = `${footerFocusClass} inline-flex w-full justify-center`
 
 export const footerDescriptionClass =
   'max-w-[267px] text-sm leading-[22.75px] text-footer-body'

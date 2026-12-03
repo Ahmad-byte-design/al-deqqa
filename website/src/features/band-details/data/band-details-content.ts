@@ -124,7 +124,21 @@ export const leialiAlShamDetail: BandDetail = {
   reviews: defaultReviews,
 }
 
-function createFallbackDetail(band: (typeof packageBands)[number]): BandDetail {
+interface FallbackBand {
+  id: string
+  nameKey: string
+  descriptionKey: string
+  rating: number
+  startingPrice: number
+  image: {
+    src: string
+    altKey: string
+    width: number
+    height: number
+  }
+}
+
+function createFallbackDetail(band: FallbackBand): BandDetail {
   return {
     id: band.id,
     nameKey: band.nameKey,
@@ -181,9 +195,42 @@ const explicitDetails: Record<string, BandDetail> = {
   'leiali-al-sham': leialiAlShamDetail,
 }
 
-export const bandDetailsById: Record<string, BandDetail> = Object.fromEntries(
-  packageBands.map((band) => [band.id, explicitDetails[band.id] ?? createFallbackDetail(band)]),
-)
+/** Homepage bands that are not part of the ready-package catalogue. */
+const homeBandDetails: Record<string, BandDetail> = {
+  istanbul: createFallbackDetail({
+    id: 'istanbul',
+    nameKey: 'home.bands.names.istanbul',
+    descriptionKey: 'home.bands.descriptions.istanbul',
+    rating: 4.7,
+    startingPrice: 325,
+    image: {
+      src: '/images/home/bands/istanbul.png',
+      altKey: 'home.bands.alts.istanbul',
+      width: 375,
+      height: 167,
+    },
+  }),
+  bollywood: createFallbackDetail({
+    id: 'bollywood',
+    nameKey: 'home.bands.names.bollywood',
+    descriptionKey: 'home.bands.descriptions.bollywood',
+    rating: 4.7,
+    startingPrice: 330,
+    image: {
+      src: '/images/home/bands/bollywood.png',
+      altKey: 'home.bands.alts.bollywood',
+      width: 375,
+      height: 167,
+    },
+  }),
+}
+
+export const bandDetailsById: Record<string, BandDetail> = {
+  ...Object.fromEntries(
+    packageBands.map((band) => [band.id, explicitDetails[band.id] ?? createFallbackDetail(band)]),
+  ),
+  ...homeBandDetails,
+}
 
 export function getBandDetail(bandId: string | undefined): BandDetail | undefined {
   if (!bandId) return undefined

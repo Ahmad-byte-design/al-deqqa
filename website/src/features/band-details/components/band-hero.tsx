@@ -26,8 +26,8 @@ export function BandHero({ detail }: BandHeroProps) {
       aria-labelledby="band-details-title"
       className="overflow-hidden rounded-[32px] bg-white shadow-[0_24px_70px_rgba(31,65,76,0.11)] lg:rounded-[40px]"
     >
-      <div className="grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-10 lg:p-8 xl:p-[25px]">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-stretch">
+      <div className="grid gap-8 p-5 sm:p-7 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-center lg:gap-10 lg:p-8 xl:p-[25px]">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-stretch lg:order-2">
           <div className="relative min-h-[280px] overflow-hidden rounded-[26px] bg-[#18343E] sm:min-h-[420px] sm:flex-1 lg:min-h-[515px]">
             <AppImage
               alt={t(detail.gallery.main.altKey)}
@@ -94,7 +94,7 @@ export function BandHero({ detail }: BandHeroProps) {
           </div>
         </div>
 
-        <div className="flex flex-col items-end text-end">
+        <div className="flex flex-col items-start text-start lg:order-1">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#E9F8F6] px-3 py-2 text-[10px] font-semibold text-[#0C726F]">
             {t(detail.availabilityKey)}
             <span aria-hidden="true" className="size-[7px] rounded-full bg-[#1AA7A1] shadow-[0_0_0_4px_rgba(26,167,161,0.12)]" />
@@ -107,7 +107,7 @@ export function BandHero({ detail }: BandHeroProps) {
             {t(detail.nameKey)}
           </h1>
 
-          <div className="mt-6 flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
+          <div className="mt-6 flex flex-wrap items-center justify-start gap-x-4 gap-y-2">
             <span className="text-xs text-[#89969B]">
               {t('bandDetails.ratingFrom', {
                 count: new Intl.NumberFormat(locale).format(detail.reviewCount),
@@ -129,14 +129,14 @@ export function BandHero({ detail }: BandHeroProps) {
             {t(detail.descriptionKey)}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-end gap-2 text-[#18343E]">
+          <div className="mt-8 flex flex-wrap items-center justify-start gap-2 text-[#18343E]">
             <span className="text-[25px] font-medium leading-none">
               {new Intl.NumberFormat(locale).format(detail.price)} {t('bandDetails.currency')}
             </span>
             <span className="text-xs font-medium text-[#859399]">{t(detail.startingPriceLabelKey)}</span>
           </div>
 
-          <div className="mt-7 flex max-w-[247px] items-start gap-2 rounded-lg bg-white px-2 py-2 text-end shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
+          <div className="mt-7 flex max-w-[247px] items-start gap-2 rounded-lg bg-white px-2 py-2 text-start shadow-[0_4px_4px_rgba(0,0,0,0.25)]">
             <p className="text-xs leading-[17px] text-[#889499]">{t(detail.priceNoteKey)}</p>
             <svg aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-[#F5A623]" fill="none" viewBox="0 0 16 16">
               <path d="M8 1.333 1.333 13.333h13.334L8 1.333Z" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.2" />

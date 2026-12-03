@@ -87,8 +87,8 @@ export function BandCustomizePage() {
           <BandCustomizeHero />
         </Reveal>
 
-        <div className="mt-10 grid gap-6 xl:mt-14 xl:grid-cols-[324px_minmax(0,1fr)] xl:items-start xl:gap-8">
-          <Reveal className="xl:sticky xl:top-6 xl:order-1" distance={20}>
+        <div className="mt-10 grid gap-6 xl:mt-14 xl:grid-cols-[minmax(0,1fr)_324px] xl:items-start xl:gap-8">
+          <Reveal className="xl:sticky xl:top-6 xl:order-2" distance={20}>
             <BandCustomizeSummary
               addons={DEFAULT_CUSTOMIZE_ADDONS}
               addonsTotal={addonsTotal}
@@ -97,7 +97,7 @@ export function BandCustomizePage() {
             />
           </Reveal>
 
-          <div className="space-y-6 xl:order-2 xl:space-y-8">
+          <div className="space-y-6 xl:order-1 xl:space-y-8">
             <Reveal distance={24}>
               <BandSongSelectionSection
                 customAudioName={customAudioName}

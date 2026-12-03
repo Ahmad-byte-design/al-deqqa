@@ -63,15 +63,15 @@ export function BandSongSelectionSection({
 
   return (
     <section className="rounded-[24px] border border-white/90 bg-white/72 p-6 shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-8 lg:p-[34px]">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row-reverse sm:items-end sm:justify-between">
         <div className="inline-flex items-center gap-3 self-start rounded-[14px] bg-[#DFF4F1] px-3 py-2 text-[#0D7774]">
-          <div className="text-end">
+          <div className="text-start">
             <p className="text-[8px] leading-[1.4]">{t('bandDetails.customize.selectedSongs')}</p>
           </div>
           <strong className="text-[22px] font-bold leading-none">{selectedCount}</strong>
         </div>
 
-        <div className="text-end">
+        <div className="text-start">
           <p className="text-[10px] font-bold tracking-[0.3px] text-[#1AA7A1]">
             {t('bandDetails.customize.songsEyebrow')}
           </p>
@@ -97,7 +97,7 @@ export function BandSongSelectionSection({
               key={song.id}
             >
               {selected ? (
-                <span aria-hidden="true" className="absolute inset-y-4 end-0 w-[3px] rounded-full bg-[#1AA7A1]" />
+                <span aria-hidden="true" className="absolute inset-y-4 start-0 w-[3px] rounded-full bg-[#1AA7A1]" />
               ) : null}
 
               <div className="flex items-center justify-between gap-3 sm:order-5 sm:w-auto sm:justify-end">
@@ -127,7 +127,7 @@ export function BandSongSelectionSection({
                 <Waveform active={selected || playing} />
               </div>
 
-              <div className="min-w-0 flex-1 text-end sm:order-3">
+              <div className="min-w-0 flex-1 text-start sm:order-3">
                 <p className="text-sm font-normal leading-6 text-[#153844]">{t(song.titleKey)}</p>
                 <p className="mt-2 text-[8px] leading-3 text-[#95A4A9]">{t(song.sourceLabelKey)}</p>
                 <p className="mt-2 text-[10px] tracking-[0.05em] text-[#4E7C92] sm:hidden">{song.durationLabel}</p>
@@ -191,7 +191,7 @@ export function BandSongSelectionSection({
               </button>
             </div>
 
-            <div className="min-w-0 flex-1 text-end sm:order-2">
+            <div className="min-w-0 flex-1 text-start sm:order-2">
               <p className="text-xs font-bold text-[#153844]">{t('bandDetails.customize.otherTitle')}</p>
               <p className="mt-1 text-[9px] leading-[1.6] text-[#6D858E]">
                 {customAudioName ?? t('bandDetails.customize.otherDescription')}

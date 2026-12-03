@@ -1,59 +1,53 @@
+import { ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { PUBLIC_ROUTES } from '@/app/router/routes'
 import { aboutAssets } from '../data/about-content'
 
-/** Section 4 of Figma node 134:1850: the plum design-your-event banner. */
+/** Section 4 of the Figma About Us frame: the plum design-your-event banner. */
 export function AboutBanner({ className = '' }: { className?: string }) {
   const { t } = useTranslation('common')
 
   return (
     <section
       aria-labelledby="about-banner-heading"
-      className={`mx-auto w-full max-w-[1118px] px-4 pt-[8px] sm:px-0 ${className}`}
+      className={`mx-auto w-full max-w-[1200px] px-4 pt-2 sm:px-0 ${className}`}
     >
       <Link
-        className="relative flex min-h-[172px] w-full items-center overflow-hidden rounded-[26px] bg-price shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] focus-visible:outline-mint-light"
+        className="flex w-full flex-col overflow-hidden rounded-[25px] bg-banner-plum focus-visible:outline-mint-light lg:min-h-[251px] lg:flex-row lg:items-center lg:gap-[266px] lg:pe-[166px]"
         to={PUBLIC_ROUTES.eventDesign}
       >
-        <span aria-hidden="true" className="absolute inset-y-0 end-0 w-[128px] opacity-25">
-          <img
-            alt=""
-            className="absolute top-[6px] h-[160px] max-w-none w-[128px]"
-            height={160}
-            src={aboutAssets.arabesque}
-            width={128}
-          />
-        </span>
-
-        <span className="relative h-[172px] w-[357.75px] shrink-0 overflow-hidden max-sm:hidden">
+        <span className="relative block h-[220px] w-full shrink-0 overflow-hidden lg:h-[251px] lg:w-[415px] lg:rounded-[15px]">
           <img
             alt={t('about.figma.alts.lanterns')}
-            className="absolute inset-0 h-full max-w-none w-full"
+            className="size-full object-cover"
             height={279}
             src={aboutAssets.lanterns}
             width={512}
           />
           <span
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-l from-[rgba(105,55,74,0)] to-price opacity-60"
+            className="absolute inset-0 bg-gradient-to-l from-[rgba(90,22,52,0)] to-banner-plum opacity-60"
           />
         </span>
 
-        <span className="relative flex min-h-[172px] flex-1 items-center justify-end gap-5 py-4 ps-6 pe-6 text-right sm:ps-[24px] sm:pe-[89.5px]">
-          <h2
-            className="text-[clamp(1.5rem,2.6vw,1.875rem)] font-black leading-[36px] text-white"
-            id="about-banner-heading"
-          >
-            {t('about.figma.banner.title')}
-          </h2>
-          <span
-            aria-hidden="true"
-            className="h-10 w-[1.5px] shrink-0 bg-[rgba(254,205,211,0.4)]"
-          />
-          <span className="max-w-[448px] text-[16px] font-normal leading-[24px] text-banner-rose">
-            <span className="block">{t('about.figma.banner.line1')}</span>
-            <span className="block">{t('about.figma.banner.line2')}</span>
+        <span className="flex w-full flex-col items-end gap-8 px-6 py-8 text-right lg:w-[353.27px] lg:shrink-0 lg:px-0 lg:py-0">
+          <span className="flex w-full flex-col items-end gap-[21px]">
+            <h2
+              className="text-[30px] font-bold leading-[36px] text-white"
+              id="about-banner-heading"
+            >
+              {t('about.figma.banner.title')}
+            </h2>
+            <span className="text-[16px] font-normal leading-[24px] text-banner-rose">
+              <span className="block">{t('about.figma.banner.line1')}</span>
+              <span className="block">{t('about.figma.banner.line2')}</span>
+            </span>
+          </span>
+
+          <span className="inline-flex h-[45px] w-[184px] items-center justify-center gap-2.5 rounded-[20px] border border-white px-2.5 text-[18px] font-normal leading-[26px] text-white">
+            {t('about.figma.banner.cta')}
+            <ArrowLeft aria-hidden="true" className="size-[18px] ltr:rotate-180" />
           </span>
         </span>
       </Link>

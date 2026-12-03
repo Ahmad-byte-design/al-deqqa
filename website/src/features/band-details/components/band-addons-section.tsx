@@ -17,11 +17,11 @@ export function BandAddonsSection({
 
   return (
     <section>
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="flex flex-col gap-4 sm:flex-row-reverse sm:items-end sm:justify-between">
         <span className="inline-flex w-fit items-center rounded-full border border-[#4E7C92]/20 px-4 py-2 text-sm text-[#4E7C92]">
           {t('bandDetails.customize.addonsEyebrow')}
         </span>
-        <div className="text-end">
+        <div className="text-start">
           <h2 className="text-[25px] font-normal leading-[1.5] tracking-[-0.02em] text-[#153844]">
             {t('bandDetails.customize.addonsTitle')}
           </h2>
@@ -48,12 +48,12 @@ export function BandAddonsSection({
               onClick={() => onToggleAddon(addon.id)}
               type="button"
             >
-              <div className="flex min-w-0 flex-1 flex-col justify-center px-6 py-6 text-end sm:px-7">
+              <div className="flex min-w-0 flex-1 flex-col justify-center px-6 py-6 text-start sm:px-7">
                 <p className="text-[8px] text-[#1AA7A1]">{t(addon.categoryKey)}</p>
                 <p className="mt-2 text-base font-medium leading-6 text-[#153844]">
                   {t(addon.titleKey)}
                 </p>
-                <div className="mt-5 flex items-center justify-end gap-3 border-t border-[#E4E9E9] pt-4">
+                <div className="mt-5 flex items-center justify-start gap-3 border-t border-[#E4E9E9] pt-4">
                   <span className="text-[8px] text-[#8B9BA0]">
                     {t('bandDetails.customize.addToService')}
                   </span>

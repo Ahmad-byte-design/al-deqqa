@@ -14,6 +14,10 @@
 - **Customize interactions**: Song selection, play/visual state, add-on toggles, dedication textarea counter, and summary totals are client-side state. Preset songs use visual-only play state (no bundled audio assets). “غير ذلك / Other” supports user audio upload (`audio/*`) with object URL playback and removal.
 - **Add-ons recommendation**: The CSS dump repeated two add-on cards; I implemented four distinct add-ons to match the design intent and summary behavior: Photography ($100), Videography ($150), Sound system ($75), Stage lighting ($50). Images reuse existing gallery assets as placeholders.
 - **Design fidelity vs. system fit**: Kept the supplied visual language (teal, deep slate, warm gold accent, rounded cards, soft shadows) while using Tailwind utilities, responsive layout, and existing app primitives.
+- **Band card interaction**: The home popular-bands cards and the packages cards share an image-first hover treatment. Hovering fades the text details, fades in a full-bleed copy of the image that zooms in, and reveals an Arabic “عرض التفاصيل” pill. Hidden content stays in the document flow, so the card dimensions never change and only the image scales.
+- **Band card entrance**: Popular-bands and packages cards rise from below with `whileInView` (1.1s, staggered, `once: true`) and respect `prefers-reduced-motion`.
+- **Home band destinations**: Home popular-band cards link to their detail routes. Istanbul and Bollywood receive shared fallback detail records so the call-to-action never lands on a 404.
+- **Fixed public header**: The shared header is always fixed at the top of the viewport with a transparent shell, so the home hero starts at `top: 0` behind it. Non-home routes receive layout padding that matches the measured header height (86px mobile, 82px desktop) so page content is not hidden. The mobile header keeps the logo and menu trigger visible, while desktop navigation links and actions appear from the `sm` breakpoint up.
 
 ## Dimension Evaluation
 | Element | Figma/CSS Spec | Implemented | Reason |
@@ -63,5 +67,5 @@
 - Occasion page now satisfies existing form/pricing tests and opens the confirm popup; backend submission/persistence is not connected. Confirm submit is preview-only (closes dialog).
 - Booking/calendar selections on the band details page remain static/visual; no backend booking flow or persisted state exists.
 - `leiali-al-sham` has the most specific authored band-detail content. Other package bands use the shared fallback detail template until band-specific content is authored.
-- Validation passed: `npm run lint`, `npm run typecheck`, `npm run test` (8 files, 51 tests), `npm run build`. Browser viewport smoke checks were not rerun in this turn.
+- Validation passed: `npm run lint`, `npm run typecheck`, `npm run test` (9 files, 61 tests), `npm run build`. Browser checks confirmed the home and package card hover states keep the card size fixed, hide the details, zoom the image, and show “عرض التفاصيل”; home card detail routes were also smoke-checked.
 - Updated `src/features/band-details/pages/band-occasion-page.test.tsx` third case to reflect the new requested behavior (confirm button opens dialog) instead of the old "not connected" status message.

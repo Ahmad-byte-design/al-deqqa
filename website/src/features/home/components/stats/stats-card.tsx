@@ -169,12 +169,12 @@ export function StatsCard() {
   return (
     <section
       aria-labelledby="home-stats-title"
-      className="relative z-10 mx-auto -mt-2 w-full max-w-[1230px] px-3 sm:px-6 lg:-mt-8"
+      className="relative z-10 mx-auto mt-10 w-full max-w-[1274px] px-3 sm:mt-12 sm:px-6"
     >
       <SectionTitle className="sr-only" id="home-stats-title">
         {t('home.stats.title')}
       </SectionTitle>
-      <div className="relative isolate overflow-hidden rounded-[28px] border border-[#41bfb6]/25 bg-white/95 px-5 py-8 shadow-[0_15px_40px_-10px_rgba(42,87,100,0.12),0_4px_16px_-4px_rgba(65,191,183,0.1)] sm:rounded-[44px] sm:px-12 sm:py-10">
+      <div className="relative isolate overflow-hidden rounded-[28px] border border-[#41bfb6]/25 bg-white/95 px-5 py-8 shadow-[0_15px_40px_-10px_rgba(42,87,100,0.12),0_4px_16px_-4px_rgba(65,191,183,0.1)] sm:rounded-[44px] sm:px-12 sm:py-6">
         <AppImage
           alt=""
           aria-hidden="true"
@@ -198,11 +198,11 @@ export function StatsCard() {
               <dd className="flex flex-col items-center gap-2">
                 <StatIcon delay={index * 0.08} icon={stat.icon} />
                 <CountUp
-                  className="font-latin text-2xl font-medium tracking-tight text-brand-deep sm:text-[30px]"
+                  className="font-latin text-2xl font-medium tracking-[-1.05px] text-brand-deep sm:text-[30px] sm:leading-10"
                   delay={index * 100}
                   value={stat.value}
                 />
-                <span className="text-sm leading-6 text-brand-muted sm:text-base sm:leading-7">
+                <span className="text-sm leading-6 text-brand-muted sm:text-[18px] sm:leading-7">
                   {t(stat.labelKey)}
                 </span>
               </dd>

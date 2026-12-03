@@ -34,7 +34,7 @@ export function BandSpecialRequestSection({
           </label>
         </div>
 
-        <div className="order-1 flex items-start gap-4 lg:order-2 lg:w-[242px] lg:flex-col lg:items-end lg:gap-0">
+        <div className="order-1 flex items-start gap-4 lg:order-2 lg:w-[242px] lg:flex-col lg:items-start lg:gap-0">
           <div className="relative shrink-0">
             <span className="flex size-[74px] items-center justify-center rounded-full bg-[#173F52] text-white shadow-[0_12px_24px_rgba(23,63,82,0.18)]">
               <svg aria-hidden="true" fill="none" height="28" viewBox="0 0 24 24" width="28">
@@ -49,7 +49,7 @@ export function BandSpecialRequestSection({
             />
           </div>
 
-          <div className="text-end lg:mt-0">
+          <div className="text-start lg:mt-0">
             <p className="text-[10px] font-bold tracking-[0.3px] text-[#1AA7A1]">
               {t('bandDetails.customize.dedicationEyebrow')}
             </p>

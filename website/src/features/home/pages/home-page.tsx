@@ -10,7 +10,7 @@ import { StatsCard } from '../components/stats/stats-card'
 /** Landing content only; header and footer come from the shared public layout. */
 export function HomePage() {
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="min-h-screen bg-[#f4f6f6]">
       <Reveal distance={18} duration={0.7}>
         <HomeHero />
       </Reveal>
