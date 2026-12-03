@@ -1,5 +1,15 @@
-import { Link, useParams, useSearch, useNavigate } from '@tanstack/react-router'
-import { ArrowRight, ExternalLink, Play } from 'lucide-react'
+import {
+  Link,
+  useParams,
+  getRouteApi,
+} from '@tanstack/react-router'
+import {
+  ArrowRight,
+  ExternalLink,
+  Play,
+  AlertCircle,
+  PackageOpen,
+} from 'lucide-react'
 import { useBandQuery } from './api/hooks'
 import { getErrorMessage } from '@/lib/api'
 import { formatPrice } from '@/lib/format'
@@ -22,14 +32,20 @@ import {
 } from '@/components/ui/tooltip'
 import { EmptyState } from '@/components/empty-state'
 
+const route = getRouteApi('/_authenticated/bands/$bandId/')
+
 export function BandDetailsPage() {
   const { bandId } = useParams({ from: '/_authenticated/bands/$bandId/' })
-  const search = useSearch({ from: '/_authenticated/bands/$bandId/' })
-  const navigate = useNavigate()
+  const search = route.useSearch()
+  const navigate = route.useNavigate()
 
   const bandQuery = useBandQuery(bandId)
 
-  const changeTab = (tab: typeof search.tab) => {
+  const currentTab = search.tab ?? 'overview'
+
+  const changeTab = (
+    tab: 'overview' | 'packages' | 'addons' | 'media' | 'songs' | 'reviews'
+  ) => {
     navigate({
       search: (prev) => ({ ...prev, tab }),
     })
@@ -59,7 +75,7 @@ export function BandDetailsPage() {
             </Button>
           </Link>
           <EmptyState
-            icon='empty'
+            icon={PackageOpen}
             title='الفرقة غير موجودة'
             description='لم يتم العثور على الفرقة المطلوبة'
             action={
@@ -83,7 +99,7 @@ export function BandDetailsPage() {
           </Button>
         </Link>
         <EmptyState
-          icon='error'
+          icon={AlertCircle}
           title='حدث خطأ'
           description={errorMessage}
           action={
@@ -95,6 +111,9 @@ export function BandDetailsPage() {
   }
 
   const band = bandQuery.data
+  if (!band) {
+    return null // Should not happen, but TypeScript needs this
+  }
 
   return (
     <div className='space-y-6'>
@@ -115,7 +134,7 @@ export function BandDetailsPage() {
       </div>
 
       {/* Tabs */}
-      <Tabs value={search.tab} onValueChange={changeTab}>
+      <Tabs value={currentTab} onValueChange={changeTab}>
         <TabsList>
           <TabsTrigger value='overview'>نظرة عامة</TabsTrigger>
           <TabsTrigger value='packages'>الباقات</TabsTrigger>
@@ -257,28 +276,28 @@ export function BandDetailsPage() {
         {/* Placeholder tabs */}
         <TabsContent value='packages'>
           <EmptyState
-            icon='empty'
+            icon={PackageOpen}
             title='الباقات'
             description='سيتم عرض باقات الفرقة هنا'
           />
         </TabsContent>
         <TabsContent value='addons'>
           <EmptyState
-            icon='empty'
+            icon={PackageOpen}
             title='الإضافات'
             description='سيتم عرض الخدمات الإضافية هنا'
           />
         </TabsContent>
         <TabsContent value='media'>
           <EmptyState
-            icon='empty'
+            icon={PackageOpen}
             title='الوسائط'
             description='سيتم عرض جميع الصور والفيديوهات هنا'
           />
         </TabsContent>
         <TabsContent value='songs'>
           <EmptyState
-            icon='empty'
+            icon={PackageOpen}
             title='الأغاني'
             description='سيتم عرض مكتبة أغاني الفرقة هنا'
           />
@@ -286,7 +305,7 @@ export function BandDetailsPage() {
         </TabsContent>
         <TabsContent value='reviews'>
           <EmptyState
-            icon='empty'
+            icon={PackageOpen}
             title='التقييمات'
             description='سيتم عرض تقييمات العملاء هنا'
           />
