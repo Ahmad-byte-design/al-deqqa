@@ -1,6 +1,3 @@
-// BLOCKED-BY-BACKEND: the contract has no create-band endpoint nor update/delete for band core data;
-// only /admin/bands (list), /admin/bands/{id}/status and band content (packages, addons, media).
-
 import { useMemo, useState, useEffect, useCallback } from 'react'
 import { Link, getRouteApi } from '@tanstack/react-router'
 import {
@@ -9,7 +6,7 @@ import {
   getCoreRowModel,
   useReactTable,
 } from '@tanstack/react-table'
-import { MoreHorizontal, AlertCircle, SearchX } from 'lucide-react'
+import { MoreHorizontal, AlertCircle, SearchX, Plus, Pencil, Trash2 } from 'lucide-react'
 import { useBandsQuery, useGenresQuery } from './api/hooks'
 import { getErrorMessage } from '@/lib/api'
 import { formatPrice } from '@/lib/format'
@@ -40,6 +37,9 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { EmptyState } from '@/components/empty-state'
+import { CreateBandDialog } from './components/create-band-dialog'
+import { EditBandDialog } from './components/edit-band-dialog'
+import { DeleteBandDialog } from './components/delete-band-dialog'
 import type { BandListItem } from './types'
 
 const route = getRouteApi('/_authenticated/bands/')
@@ -53,6 +53,11 @@ export function BandsListPage() {
   // Local state for search input (debounced)
   const [searchInput, setSearchInput] = useState(searchTerm || '')
   const debouncedSearch = useDebounce(searchInput, 400)
+
+  // Dialog states
+  const [createDialogOpen, setCreateDialogOpen] = useState(false)
+  const [editingBand, setEditingBand] = useState<BandListItem | null>(null)
+  const [deletingBand, setDeletingBand] = useState<BandListItem | null>(null)
 
   // Update URL when debounced search changes
   useEffect(() => {
@@ -182,6 +187,25 @@ export function BandsListPage() {
                   عرض التفاصيل
                 </Link>
               </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setEditingBand(row.original)
+                }}
+              >
+                <Pencil className='ml-2 size-4' />
+                تعديل
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={(e) => {
+                  e.stopPropagation()
+                  setDeletingBand(row.original)
+                }}
+                className='text-destructive focus:text-destructive'
+              >
+                <Trash2 className='ml-2 size-4' />
+                حذف
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         ),
@@ -248,11 +272,17 @@ export function BandsListPage() {
   if (items.length === 0) {
     return (
       <div className='space-y-4'>
-        <div>
-          <h1 className='text-2xl font-bold'>الفرق</h1>
-          <p className='text-muted-foreground'>
-            إدارة الفرق الموسيقية المتاحة للحجز
-          </p>
+        <div className='flex items-center justify-between'>
+          <div>
+            <h1 className='text-2xl font-bold'>الفرق</h1>
+            <p className='text-muted-foreground'>
+              إدارة الفرق الموسيقية المتاحة للحجز
+            </p>
+          </div>
+          <Button onClick={() => setCreateDialogOpen(true)}>
+            <Plus className='ml-2 size-4' />
+            إضافة فرقة
+          </Button>
         </div>
         
         {/* Toolbar */}
@@ -299,6 +329,12 @@ export function BandsListPage() {
             ) : undefined
           }
         />
+
+        {/* Dialogs */}
+        <CreateBandDialog
+          open={createDialogOpen}
+          onOpenChange={setCreateDialogOpen}
+        />
       </div>
     )
   }
@@ -308,13 +344,17 @@ export function BandsListPage() {
   // Data state
   return (
     <div className='space-y-4'>
-      <div>
-        <h1 className='text-2xl font-bold'>الفرق</h1>
-        <p className='text-muted-foreground'>
-          إدارة الفرق الموسيقية المتاحة للحجز
-        </p>
-        {/* BLOCKED-BY-BACKEND: status (active/suspended) is not in the Band schema;
-            PATCH /admin/bands/{id}/status exists but cannot be displayed */}
+      <div className='flex items-center justify-between'>
+        <div>
+          <h1 className='text-2xl font-bold'>الفرق</h1>
+          <p className='text-muted-foreground'>
+            إدارة الفرق الموسيقية المتاحة للحجز
+          </p>
+        </div>
+        <Button onClick={() => setCreateDialogOpen(true)}>
+          <Plus className='ml-2 size-4' />
+          إضافة فرقة
+        </Button>
       </div>
 
       {/* Toolbar */}
@@ -412,6 +452,29 @@ export function BandsListPage() {
           </Button>
         </div>
       </div>
+
+      {/* Dialogs */}
+      <CreateBandDialog
+        open={createDialogOpen}
+        onOpenChange={setCreateDialogOpen}
+      />
+
+      {editingBand && (
+        <EditBandDialog
+          band={editingBand as any}
+          open={!!editingBand}
+          onOpenChange={(open) => !open && setEditingBand(null)}
+        />
+      )}
+
+      {deletingBand && (
+        <DeleteBandDialog
+          bandId={deletingBand.id}
+          bandName={deletingBand.name}
+          open={!!deletingBand}
+          onOpenChange={(open) => !open && setDeletingBand(null)}
+        />
+      )}
     </div>
   )
 }

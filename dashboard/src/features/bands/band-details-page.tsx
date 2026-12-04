@@ -9,7 +9,10 @@ import {
   Play,
   AlertCircle,
   PackageOpen,
+  Pencil,
+  Trash2,
 } from 'lucide-react'
+import { useState } from 'react'
 import { useBandQuery } from './api/hooks'
 import { getErrorMessage } from '@/lib/api'
 import { formatPrice } from '@/lib/format'
@@ -31,6 +34,8 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { EmptyState } from '@/components/empty-state'
+import { EditBandDialog } from './components/edit-band-dialog'
+import { DeleteBandDialog } from './components/delete-band-dialog'
 
 const route = getRouteApi('/_authenticated/bands/$bandId/')
 
@@ -38,6 +43,12 @@ export function BandDetailsPage() {
   const { bandId } = useParams({ from: '/_authenticated/bands/$bandId/' })
   const search = route.useSearch()
   const navigate = route.useNavigate()
+
+  const bandQuery = useBandQuery(bandId)
+
+  // Dialog states
+  const [editDialogOpen, setEditDialogOpen] = useState(false)
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
 
   const bandQuery = useBandQuery(bandId)
 
@@ -126,11 +137,32 @@ export function BandDetailsPage() {
       </Link>
 
       {/* Band header */}
-      <div>
-        <h1 className='text-3xl font-bold'>{band.name}</h1>
-        {band.description && (
-          <p className='mt-2 text-muted-foreground'>{band.description}</p>
-        )}
+      <div className='flex items-start justify-between'>
+        <div>
+          <h1 className='text-3xl font-bold'>{band.name}</h1>
+          {band.description && (
+            <p className='mt-2 text-muted-foreground'>{band.description}</p>
+          )}
+        </div>
+        <div className='flex gap-2'>
+          <Button
+            variant='outline'
+            size='sm'
+            onClick={() => setEditDialogOpen(true)}
+          >
+            <Pencil className='ml-2 size-4' />
+            تعديل
+          </Button>
+          <Button
+            variant='outline'
+            size='sm'
+            onClick={() => setDeleteDialogOpen(true)}
+            className='text-destructive hover:text-destructive'
+          >
+            <Trash2 className='ml-2 size-4' />
+            حذف
+          </Button>
+        </div>
       </div>
 
       {/* Tabs */}
@@ -311,6 +343,21 @@ export function BandDetailsPage() {
           />
         </TabsContent>
       </Tabs>
+
+      {/* Dialogs */}
+      <EditBandDialog
+        band={band}
+        open={editDialogOpen}
+        onOpenChange={setEditDialogOpen}
+      />
+
+      <DeleteBandDialog
+        bandId={band.id}
+        bandName={band.name}
+        open={deleteDialogOpen}
+        onOpenChange={setDeleteDialogOpen}
+        redirectAfterDelete={true}
+      />
     </div>
   )
 }

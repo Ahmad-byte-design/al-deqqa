@@ -42,9 +42,54 @@ export interface BandDetails extends Band {
   media: BandMedia[]
   contacts: BandContact[]
   performanceTypes: PerformanceType[]
+  bandComposition?: string | null
+  memberCount?: number | null
+  properties?: Record<string, unknown> | null
+  genreId?: string | null
+  categoryId?: string | null
+  createdAt?: string
+  updatedAt?: string
+  songs?: Song[]
+  packages?: Package[]
+  addons?: BandAddon[]
 }
 
 export type PaginatedBands = Paginated<BandListItem>
+
+// Band Creation/Update Input
+export interface BandInput {
+  name: string
+  description?: string
+  bandType: string
+  basePrice?: number
+  genreId?: string
+  categoryId?: string
+  bandComposition?: string
+  memberCount?: number
+  properties?: Record<string, unknown>
+  media?: Array<{
+    mediaUrl: string
+    mediaType: 'image' | 'video'
+  }>
+  songs?: Array<{
+    title: string
+  }>
+  packages?: PackageInput[]
+  addons?: Array<{
+    name: string
+    description?: string
+    price: number
+  }>
+  contacts?: Array<{
+    contactType: string
+    contactValue: string
+  }>
+}
+
+// Media Upload Response
+export interface MediaUploadResponse {
+  mediaUrl: string
+}
 
 // Package
 export interface Package {

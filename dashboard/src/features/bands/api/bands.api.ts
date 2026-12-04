@@ -1,9 +1,9 @@
 import { apiClient } from '@/lib/api'
-import type { BandDetails, Lookup, PaginatedBands } from '../types'
+import type { BandDetails, BandInput, Lookup, MediaUploadResponse, PaginatedBands } from '../types'
 
 /**
- * Data source is the public /bands endpoint because /admin/bands has no pagination/search/status.
- * To switch, change only this function.
+ * Data source is the public /bands endpoint for browsing.
+ * Admin operations use /bands CRUD endpoints with appropriate permissions.
  */
 
 interface ListBandsParams {
@@ -39,6 +39,40 @@ export async function listBands(params: ListBandsParams): Promise<PaginatedBands
 
 export async function getBand(bandId: string): Promise<BandDetails> {
   const { data } = await apiClient.get<BandDetails>(`/bands/${bandId}`)
+  return data
+}
+
+export async function createBand(input: BandInput): Promise<BandDetails> {
+  const { data } = await apiClient.post<BandDetails>('/bands', input)
+  return data
+}
+
+export async function updateBand(
+  bandId: string,
+  input: BandInput
+): Promise<BandDetails> {
+  const { data } = await apiClient.patch<BandDetails>(`/bands/${bandId}`, input)
+  return data
+}
+
+export async function deleteBand(bandId: string): Promise<void> {
+  await apiClient.delete(`/bands/${bandId}`)
+}
+
+export async function uploadBandMedia(file: File): Promise<MediaUploadResponse> {
+  const formData = new FormData()
+  formData.append('file', file)
+
+  const { data } = await apiClient.post<MediaUploadResponse>(
+    '/bands/upload-media',
+    formData,
+    {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    }
+  )
+
   return data
 }
 
