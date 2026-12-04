@@ -6,28 +6,27 @@ import {
   getCoreRowModel,
   useReactTable,
 } from '@tanstack/react-table'
-import { MoreHorizontal, AlertCircle, SearchX, Plus, Pencil, Trash2 } from 'lucide-react'
-import { useBandsQuery, useGenresQuery } from './api/hooks'
+import {
+  MoreHorizontal,
+  AlertCircle,
+  SearchX,
+  Plus,
+  Pencil,
+  Trash2,
+} from 'lucide-react'
 import { getErrorMessage } from '@/lib/api'
 import { formatPrice } from '@/lib/format'
 import { useDebounce } from '@/hooks/use-debounce'
-import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Skeleton } from '@/components/ui/skeleton'
-import { Input } from '@/components/ui/input'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+import { Button } from '@/components/ui/button'
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { Input } from '@/components/ui/input'
+import { Skeleton } from '@/components/ui/skeleton'
 import {
   Table,
   TableBody,
@@ -37,9 +36,10 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { EmptyState } from '@/components/empty-state'
+import { useBandsQuery } from './api/hooks'
 import { CreateBandDialog } from './components/create-band-dialog'
-import { EditBandDialog } from './components/edit-band-dialog'
 import { DeleteBandDialog } from './components/delete-band-dialog'
+import { EditBandDialog } from './components/edit-band-dialog'
 import type { BandListItem } from './types'
 
 const route = getRouteApi('/_authenticated/bands/')
@@ -48,7 +48,7 @@ export function BandsListPage() {
   const search = route.useSearch()
   const navigate = route.useNavigate()
 
-  const { page = 1, limit = 20, search: searchTerm, genreId } = search
+  const { search: searchTerm } = search
 
   // Local state for search input (debounced)
   const [searchInput, setSearchInput] = useState(searchTerm || '')
@@ -56,7 +56,7 @@ export function BandsListPage() {
 
   // Dialog states
   const [createDialogOpen, setCreateDialogOpen] = useState(false)
-  const [editingBand, setEditingBand] = useState<BandListItem | null>(null)
+  const [editingBandId, setEditingBandId] = useState<string | null>(null)
   const [deletingBand, setDeletingBand] = useState<BandListItem | null>(null)
 
   // Update URL when debounced search changes
@@ -67,45 +67,26 @@ export function BandsListPage() {
         search: (prev) => ({
           ...prev,
           search: debouncedSearch || undefined,
-          page: 1,
         }),
       })
     }
   }, [debouncedSearch, searchTerm, navigate])
 
   // Fetch data
-  const bandsQuery = useBandsQuery({ page, limit, search: searchTerm, genreId })
-  const genresQuery = useGenresQuery()
+  const bandsQuery = useBandsQuery()
+  const filteredBands = useMemo(() => {
+    const bands = bandsQuery.data ?? []
+    const query = searchTerm?.trim().toLocaleLowerCase()
+    return query
+      ? bands.filter((band) => band.name.toLocaleLowerCase().includes(query))
+      : bands
+  }, [bandsQuery.data, searchTerm])
 
-  const updateFilter = useCallback(
-    (key: 'genreId', value: string | undefined) => {
-      navigate({
-        to: '.',
-        search: (prev) => ({ ...prev, [key]: value, page: 1 }),
-      })
-    },
-    [navigate]
-  )
-
-  const updatePagination = useCallback(
-    (newPage: number, newLimit?: number) => {
-      navigate({
-        to: '.',
-        search: (prev) => ({
-          ...prev,
-          page: newPage,
-          limit: newLimit !== undefined ? newLimit : prev.limit,
-        }),
-      })
-    },
-    [navigate]
-  )
-
-  const clearFilters = useCallback(() => {
+  const clearSearch = useCallback(() => {
     setSearchInput('')
     navigate({
       to: '.',
-      search: (prev) => ({ page: 1, limit: prev.limit }),
+      search: () => ({}),
     })
   }, [navigate])
 
@@ -180,17 +161,14 @@ export function BandsListPage() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align='end'>
               <DropdownMenuItem asChild>
-                <Link
-                  to='/bands/$bandId'
-                  params={{ bandId: row.original.id }}
-                >
+                <Link to='/bands/$bandId' params={{ bandId: row.original.id }}>
                   عرض التفاصيل
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={(e) => {
                   e.stopPropagation()
-                  setEditingBand(row.original)
+                  setEditingBandId(row.original.id)
                 }}
               >
                 <Pencil className='ml-2 size-4' />
@@ -216,13 +194,10 @@ export function BandsListPage() {
 
   // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table's useReactTable returns functions that change identity
   const table = useReactTable({
-    data: bandsQuery.data?.items || [],
+    data: filteredBands,
     columns,
     getCoreRowModel: getCoreRowModel(),
-    manualPagination: true,
-    rowCount: bandsQuery.data?.total || 0,
   })
-
 
   // Loading state
   if (bandsQuery.isLoading) {
@@ -265,11 +240,9 @@ export function BandsListPage() {
     )
   }
 
-  const { items = [], total = 0 } = bandsQuery.data || {}
-
   // Empty state
-  const hasFilters = !!(searchTerm || genreId)
-  if (items.length === 0) {
+  const hasFilters = !!searchTerm
+  if (filteredBands.length === 0) {
     return (
       <div className='space-y-4'>
         <div className='flex items-center justify-between'>
@@ -284,7 +257,7 @@ export function BandsListPage() {
             إضافة فرقة
           </Button>
         </div>
-        
+
         {/* Toolbar */}
         <div className='flex items-center gap-2'>
           <Input
@@ -293,24 +266,6 @@ export function BandsListPage() {
             onChange={(e) => setSearchInput(e.target.value)}
             className='max-w-xs'
           />
-          <Select
-            value={genreId || ''}
-            onValueChange={(value) =>
-              updateFilter('genreId', value || undefined)
-            }
-          >
-            <SelectTrigger className='w-40'>
-              <SelectValue placeholder='التصنيف' />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value=''>الكل</SelectItem>
-              {genresQuery.data?.map((genre) => (
-                <SelectItem key={genre.id} value={genre.id}>
-                  {genre.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
         </div>
 
         <EmptyState
@@ -318,13 +273,13 @@ export function BandsListPage() {
           title={hasFilters ? 'لا توجد نتائج' : 'لا توجد فرق'}
           description={
             hasFilters
-              ? 'لم يتم العثور على فرق تطابق البحث أو الفلاتر المحددة'
+              ? 'لم يتم العثور على فرق تطابق البحث المحدد'
               : 'لم يتم إضافة أي فرق بعد'
           }
           action={
             hasFilters ? (
-              <Button variant='outline' onClick={clearFilters}>
-                مسح الفلاتر
+              <Button variant='outline' onClick={clearSearch}>
+                مسح البحث
               </Button>
             ) : undefined
           }
@@ -338,8 +293,6 @@ export function BandsListPage() {
       </div>
     )
   }
-
-  const pageCount = Math.ceil(total / limit)
 
   // Data state
   return (
@@ -365,22 +318,6 @@ export function BandsListPage() {
           onChange={(e) => setSearchInput(e.target.value)}
           className='max-w-xs'
         />
-        <Select
-          value={genreId || ''}
-          onValueChange={(value) => updateFilter('genreId', value || undefined)}
-        >
-          <SelectTrigger className='w-40'>
-            <SelectValue placeholder='التصنيف' />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value=''>الكل</SelectItem>
-            {genresQuery.data?.map((genre) => (
-              <SelectItem key={genre.id} value={genre.id}>
-                {genre.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
       </div>
 
       {/* Table */}
@@ -425,45 +362,17 @@ export function BandsListPage() {
         </Table>
       </div>
 
-      {/* Pagination */}
-      <div className='flex items-center justify-between'>
-        <div className='text-sm text-muted-foreground'>
-          عرض {(page - 1) * limit + 1}–{Math.min(page * limit, total)} من {total}
-        </div>
-        <div className='flex items-center gap-2'>
-          <Button
-            variant='outline'
-            size='sm'
-            onClick={() => updatePagination(page - 1)}
-            disabled={page === 1}
-          >
-            السابق
-          </Button>
-          <div className='text-sm'>
-            صفحة {page} من {pageCount}
-          </div>
-          <Button
-            variant='outline'
-            size='sm'
-            onClick={() => updatePagination(page + 1)}
-            disabled={page >= pageCount}
-          >
-            التالي
-          </Button>
-        </div>
-      </div>
-
       {/* Dialogs */}
       <CreateBandDialog
         open={createDialogOpen}
         onOpenChange={setCreateDialogOpen}
       />
 
-      {editingBand && (
+      {editingBandId && (
         <EditBandDialog
-          band={editingBand as any}
-          open={!!editingBand}
-          onOpenChange={(open) => !open && setEditingBand(null)}
+          bandId={editingBandId}
+          open={!!editingBandId}
+          onOpenChange={(open) => !open && setEditingBandId(null)}
         />
       )}
 

@@ -1,35 +1,33 @@
-import { useQuery, useMutation, useQueryClient, keepPreviousData } from '@tanstack/react-query'
-import { listBands, getBand, listGenres, createBand, updateBand, deleteBand, uploadBandMedia } from './bands.api'
-import { bandKeys, genreKeys } from './keys'
+import {
+  useQuery,
+  useMutation,
+  useQueryClient,
+  keepPreviousData,
+} from '@tanstack/react-query'
 import type { BandInput } from '../types'
+import {
+  listBands,
+  getBand,
+  createBand,
+  updateBand,
+  deleteBand,
+  uploadBandMedia,
+} from './bands.api'
+import { bandKeys } from './keys'
 
-interface UseBandsQueryParams {
-  page?: number
-  limit?: number
-  search?: string
-  genreId?: string
-}
-
-export function useBandsQuery(params: UseBandsQueryParams) {
+export function useBandsQuery() {
   return useQuery({
-    queryKey: bandKeys.list(params),
-    queryFn: () => listBands(params),
+    queryKey: bandKeys.list(),
+    queryFn: listBands,
     placeholderData: keepPreviousData,
   })
 }
 
-export function useBandQuery(bandId: string) {
+export function useBandQuery(bandId: string, enabled = true) {
   return useQuery({
     queryKey: bandKeys.detail(bandId),
     queryFn: () => getBand(bandId),
-  })
-}
-
-export function useGenresQuery() {
-  return useQuery({
-    queryKey: genreKeys.all,
-    queryFn: listGenres,
-    staleTime: 1000 * 60 * 60, // 1 hour (genres don't change often)
+    enabled,
   })
 }
 
@@ -53,7 +51,9 @@ export function useUpdateBandMutation() {
       updateBand(bandId, input),
     onSuccess: (_, variables) => {
       // Invalidate the specific band and all lists
-      queryClient.invalidateQueries({ queryKey: bandKeys.detail(variables.bandId) })
+      queryClient.invalidateQueries({
+        queryKey: bandKeys.detail(variables.bandId),
+      })
       queryClient.invalidateQueries({ queryKey: bandKeys.lists() })
     },
   })

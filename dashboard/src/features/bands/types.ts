@@ -1,5 +1,3 @@
-import type { Paginated } from '@/types'
-
 export interface Lookup {
   id: string
   name: string
@@ -53,8 +51,6 @@ export interface BandDetails extends Band {
   packages?: Package[]
   addons?: BandAddon[]
 }
-
-export type PaginatedBands = Paginated<BandListItem>
 
 // Band Creation/Update Input
 export interface BandInput {
@@ -144,4 +140,3 @@ export interface Review {
   comment?: string | null
   createdAt: string
 }
-

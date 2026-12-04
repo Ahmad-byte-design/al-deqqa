@@ -1,39 +1,13 @@
 import { apiClient } from '@/lib/api'
-import type { BandDetails, BandInput, Lookup, MediaUploadResponse, PaginatedBands } from '../types'
+import type {
+  BandDetails,
+  BandInput,
+  BandListItem,
+  MediaUploadResponse,
+} from '../types'
 
-/**
- * Data source is the public /bands endpoint for browsing.
- * Admin operations use /bands CRUD endpoints with appropriate permissions.
- */
-
-interface ListBandsParams {
-  page?: number
-  limit?: number
-  search?: string
-  genreId?: string
-}
-
-export async function listBands(params: ListBandsParams): Promise<PaginatedBands> {
-  // Build query params, omitting undefined/empty values
-  const queryParams: Record<string, string> = {}
-  
-  if (params.page !== undefined) {
-    queryParams.page = String(params.page)
-  }
-  if (params.limit !== undefined) {
-    queryParams.limit = String(params.limit)
-  }
-  if (params.search) {
-    queryParams.search = params.search
-  }
-  if (params.genreId) {
-    queryParams.genreId = params.genreId
-  }
-
-  const { data } = await apiClient.get<PaginatedBands>('/bands', {
-    params: queryParams,
-  })
-
+export async function listBands(): Promise<BandListItem[]> {
+  const { data } = await apiClient.get<BandListItem[]>('/bands')
   return data
 }
 
@@ -59,7 +33,9 @@ export async function deleteBand(bandId: string): Promise<void> {
   await apiClient.delete(`/bands/${bandId}`)
 }
 
-export async function uploadBandMedia(file: File): Promise<MediaUploadResponse> {
+export async function uploadBandMedia(
+  file: File
+): Promise<MediaUploadResponse> {
   const formData = new FormData()
   formData.append('file', file)
 
@@ -73,10 +49,5 @@ export async function uploadBandMedia(file: File): Promise<MediaUploadResponse> 
     }
   )
 
-  return data
-}
-
-export async function listGenres(): Promise<Lookup[]> {
-  const { data } = await apiClient.get<Lookup[]>('/genres')
   return data
 }

@@ -1,8 +1,6 @@
-import {
-  Link,
-  useParams,
-  getRouteApi,
-} from '@tanstack/react-router'
+import { useState } from 'react'
+import { isAxiosError } from 'axios'
+import { Link, useParams, getRouteApi } from '@tanstack/react-router'
 import {
   ArrowRight,
   ExternalLink,
@@ -12,14 +10,10 @@ import {
   Pencil,
   Trash2,
 } from 'lucide-react'
-import { useState } from 'react'
-import { useBandQuery } from './api/hooks'
 import { getErrorMessage } from '@/lib/api'
 import { formatPrice } from '@/lib/format'
-import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Skeleton } from '@/components/ui/skeleton'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Button } from '@/components/ui/button'
 import {
   Card,
   CardContent,
@@ -27,6 +21,8 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import { Skeleton } from '@/components/ui/skeleton'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import {
   Tooltip,
   TooltipContent,
@@ -34,8 +30,9 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { EmptyState } from '@/components/empty-state'
-import { EditBandDialog } from './components/edit-band-dialog'
+import { useBandQuery } from './api/hooks'
 import { DeleteBandDialog } from './components/delete-band-dialog'
+import { EditBandDialog } from './components/edit-band-dialog'
 
 const route = getRouteApi('/_authenticated/bands/$bandId/')
 
@@ -49,8 +46,6 @@ export function BandDetailsPage() {
   // Dialog states
   const [editDialogOpen, setEditDialogOpen] = useState(false)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
-
-  const bandQuery = useBandQuery(bandId)
 
   const currentTab = search.tab ?? 'overview'
 
@@ -75,8 +70,10 @@ export function BandDetailsPage() {
 
   // Error state - 404
   if (bandQuery.isError) {
-    const error = bandQuery.error as { response?: { status?: number } }
-    if (error.response?.status === 404) {
+    if (
+      isAxiosError(bandQuery.error) &&
+      bandQuery.error.response?.status === 404
+    ) {
       return (
         <div className='space-y-4'>
           <Link to='/bands'>
@@ -346,7 +343,7 @@ export function BandDetailsPage() {
 
       {/* Dialogs */}
       <EditBandDialog
-        band={band}
+        bandId={band.id}
         open={editDialogOpen}
         onOpenChange={setEditDialogOpen}
       />
