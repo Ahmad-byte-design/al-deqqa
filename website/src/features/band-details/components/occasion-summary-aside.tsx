@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { CalendarDays, Clock, MapPin, ReceiptText } from 'lucide-react'
 import { AppImage } from '@/shared/components/app-image'
+import { localizedBackendText } from '@/shared/lib/localized-text'
 import type { BandDetail } from '../types/band-details.types'
 import { getOccasionTotal, occasionPricing } from '../data/occasion-content'
 
@@ -77,9 +78,15 @@ export function OccasionSummaryAside({
 
       <div className="relative mt-5 flex items-center justify-between gap-3 rounded-[11px] border border-white/[0.06] bg-white/[0.035] p-3.5">
         <div className="min-w-0 text-end">
-          <p className="truncate text-[11px] font-bold leading-4 text-white">{t(detail.nameKey)}</p>
+          <p className="truncate text-[11px] font-bold leading-4 text-white">
+            {localizedBackendText(i18n.language, t(detail.nameKey), detail.name)}
+          </p>
           <p className="mt-1 line-clamp-2 text-[8px] leading-3 text-[#90AFB9]">
-            {t(detail.taglineKey ?? detail.descriptionKey)}
+            {localizedBackendText(
+              i18n.language,
+              t(detail.taglineKey ?? detail.descriptionKey),
+              detail.description,
+            )}
           </p>
         </div>
         <AppImage

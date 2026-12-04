@@ -1,23 +1,56 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AUTH_ROUTES } from '@/app/router/routes'
+import { ApiError } from '@/shared/api'
 import { i18n } from '@/shared/lib/i18n'
+import { useAuthStore } from '../store/auth-store'
+import type { AuthSession } from '../types'
 import { LoginPage } from './login-page'
 
+vi.mock('@/features/auth/api/auth.api', () => ({
+  login: vi.fn(),
+}))
+
+import { login } from '@/features/auth/api/auth.api'
+
+const loginMock = vi.mocked(login)
+
+const SESSION: AuthSession = {
+  user: {
+    id: 'user-1',
+    fullName: 'Test Customer',
+    phone: '0999000001',
+    role: 'user',
+  },
+  accessToken: 'access-token',
+  refreshToken: 'refresh-token',
+  tokenType: 'Bearer',
+  expiresIn: 900,
+}
+
 function renderPage(initialEntries = ['/auth/login']) {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+  })
+
   return render(
-    <MemoryRouter initialEntries={initialEntries}>
-      <LoginPage />
-    </MemoryRouter>,
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={initialEntries}>
+        <LoginPage />
+      </MemoryRouter>
+    </QueryClientProvider>,
   )
 }
 
 describe('LoginPage', () => {
   beforeEach(async () => {
     await i18n.changeLanguage('ar')
+    loginMock.mockReset()
+    useAuthStore.getState().reset()
   })
 
   it('renders the Figma login copy and local social actions', () => {
@@ -27,7 +60,7 @@ describe('LoginPage', () => {
       screen.getByRole('heading', { level: 1, name: 'تسجيل دخول' }),
     ).toBeInTheDocument()
     expect(screen.getByText('مرحبا بعودتك مجدداً')).toBeInTheDocument()
-    expect(screen.getByPlaceholderText('البريد الألكتروني')).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('رقم الجوال')).toBeInTheDocument()
     expect(screen.getByPlaceholderText('كلمة المرور')).toBeInTheDocument()
     expect(screen.getByText('نسيت كلمة المرور؟')).toBeInTheDocument()
     expect(
@@ -75,27 +108,50 @@ describe('LoginPage', () => {
     const user = userEvent.setup()
     renderPage()
 
-    await user.type(screen.getByPlaceholderText('البريد الألكتروني'), 'invalid')
+    await user.type(screen.getByPlaceholderText('رقم الجوال'), 'invalid')
     await user.click(screen.getByRole('button', { name: 'تسجيل دخول' }))
 
-    expect(await screen.findByText('أدخل بريدًا إلكترونيًا صحيحًا')).toBeInTheDocument()
-    expect(screen.getByText('أدخل كلمة المرور')).toBeInTheDocument()
+    expect(await screen.findByText('أدخل رقم جوال صحيح')).toBeInTheDocument()
+    expect(
+      screen.getByText('يجب ألا تقل كلمة المرور عن ٨ أحرف'),
+    ).toBeInTheDocument()
+    expect(loginMock).not.toHaveBeenCalled()
   })
 
-  it('announces the real integration boundary after a valid submission', async () => {
+  it('signs in with phone and password and stores the session', async () => {
     const user = userEvent.setup()
+    loginMock.mockResolvedValueOnce(SESSION)
     renderPage()
 
-    await user.type(
-      screen.getByPlaceholderText('البريد الألكتروني'),
-      'guest@example.com',
-    )
-    await user.type(screen.getByPlaceholderText('كلمة المرور'), 'secret123')
+    await user.type(screen.getByPlaceholderText('رقم الجوال'), '0999000001')
+    await user.type(screen.getByPlaceholderText('كلمة المرور'), 'password123')
     await user.click(screen.getByRole('button', { name: 'تسجيل دخول' }))
 
-    expect(await screen.findByRole('status')).toHaveTextContent(
-      'تسجيل الدخول غير متصل بخدمة الهوية بعد.',
+    await waitFor(() => {
+      expect(loginMock).toHaveBeenCalledWith({
+        phone: '0999000001',
+        password: 'password123',
+      })
+    })
+    expect(useAuthStore.getState().status).toBe('authenticated')
+    expect(useAuthStore.getState().user?.fullName).toBe('Test Customer')
+  })
+
+  it('shows the server error when the credentials are rejected', async () => {
+    const user = userEvent.setup()
+    loginMock.mockRejectedValueOnce(
+      new ApiError({ message: 'Invalid credentials', status: 401 }),
     )
+    renderPage()
+
+    await user.type(screen.getByPlaceholderText('رقم الجوال'), '0999000001')
+    await user.type(screen.getByPlaceholderText('كلمة المرور'), 'password123')
+    await user.click(screen.getByRole('button', { name: 'تسجيل دخول' }))
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Invalid credentials',
+    )
+    expect(useAuthStore.getState().status).toBe('anonymous')
   })
 
   it('handles forgot-password locally without faking a reset flow', async () => {
@@ -109,37 +165,18 @@ describe('LoginPage', () => {
     )
   })
 
-  it('preserves the return notice only for a safe internal destination', async () => {
-    const user = userEvent.setup()
+  it('shows the return notice only for a safe internal destination', () => {
     renderPage(['/auth/login?returnTo=/packages'])
 
-    await user.type(
-      screen.getByPlaceholderText('البريد الألكتروني'),
-      'guest@example.com',
-    )
-    await user.type(screen.getByPlaceholderText('كلمة المرور'), 'secret123')
-    await user.click(screen.getByRole('button', { name: 'تسجيل دخول' }))
-
-    expect(await screen.findByRole('status')).toHaveTextContent(
+    expect(screen.getByRole('status')).toHaveTextContent(
       'بعد تسجيل الدخول ستعود إلى الصفحة التي طلبتها.',
     )
   })
 
-  it('ignores an external returnTo value', async () => {
-    const user = userEvent.setup()
+  it('ignores an external returnTo value', () => {
     renderPage(['/auth/login?returnTo=https://example.com'])
 
-    await user.type(
-      screen.getByPlaceholderText('البريد الألكتروني'),
-      'guest@example.com',
-    )
-    await user.type(screen.getByPlaceholderText('كلمة المرور'), 'secret123')
-    await user.click(screen.getByRole('button', { name: 'تسجيل دخول' }))
-
-    const status = await screen.findByRole('status')
-    expect(status).not.toHaveTextContent(
-      'بعد تسجيل الدخول ستعود إلى الصفحة التي طلبتها.',
-    )
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 
   it('supports the English translation', async () => {
@@ -149,7 +186,7 @@ describe('LoginPage', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Log in' }),
     ).toBeInTheDocument()
-    expect(screen.getByPlaceholderText('Email address')).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('Mobile number')).toBeInTheDocument()
     expect(screen.getByRole('checkbox', { name: 'Remember me' })).toBeChecked()
     expect(
       screen.getByRole('link', { name: 'Create a new account' }),

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { getBandDetailsRoute } from '@/app/router/routes'
 import { AppImage } from '@/shared/components/app-image'
+import { localizedBackendText } from '@/shared/lib/localized-text'
 import type { PackageBand } from '../types/packages.types'
 
 const STAR_ICON = '/images/home/bands/star.svg'
@@ -35,7 +36,11 @@ export function PackageBandCard({ band }: PackageBandCardProps) {
       <article className="relative flex h-full flex-col overflow-hidden rounded-[16px] border border-card-border/80 bg-card-cream shadow-[0_18px_40px_-34px_rgba(21,91,101,0.55)] transition-shadow group-hover:shadow-[0_22px_44px_-30px_rgba(21,91,101,0.7)]">
         <span className="relative block aspect-373/167 overflow-hidden bg-surface">
           <AppImage
-            alt={t(band.image.altKey)}
+            alt={localizedBackendText(
+              i18n.language,
+              t(band.image.altKey),
+              band.image.alt,
+            )}
             className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
             height={band.image.height}
             src={band.image.src}
@@ -60,11 +65,15 @@ export function PackageBandCard({ band }: PackageBandCardProps) {
 
         <span className="flex flex-1 flex-col gap-2 px-[15px] pb-4 pt-5 transition-opacity duration-300 group-hover:opacity-0">
           <span className="text-[20px] font-semibold leading-snug text-brand-deep">
-            {t(band.nameKey)}
+            {localizedBackendText(i18n.language, t(band.nameKey), band.name)}
           </span>
 
           <span className="text-[16px] leading-relaxed text-muted-copy">
-            {t(band.descriptionKey)}
+            {localizedBackendText(
+              i18n.language,
+              t(band.descriptionKey),
+              band.description,
+            )}
           </span>
 
           <span className="mt-auto border-t border-filter-border/70 pt-4 text-[18px] font-semibold text-price">

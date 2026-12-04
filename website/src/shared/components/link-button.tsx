@@ -1,7 +1,10 @@
 import clx from 'clsx'
 import { Link, type LinkProps } from 'react-router'
-import { syncButtonHoverOrigin } from './button-hover'
-import { buttonVariantClasses, type ButtonVariant } from './button-variants'
+import {
+  buttonVariantClasses,
+  syncButtonHoverOrigin,
+  type ButtonVariant,
+} from './ui/button'
 
 interface LinkButtonProps extends Omit<LinkProps, 'className'> {
   variant?: ButtonVariant

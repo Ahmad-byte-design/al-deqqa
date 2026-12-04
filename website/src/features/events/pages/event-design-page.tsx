@@ -3,17 +3,13 @@ import { useTranslation } from 'react-i18next'
 import { Reveal } from '@/shared/components/motion'
 import { AppImage } from '@/shared/components/app-image'
 import { Button } from '@/shared/components/button'
-import {
-  EVENT_OCCASIONS,
-  EVENT_REGIONAL_GROUPS,
-  EVENT_STYLES,
-} from '../data/event-design-content'
 import { EventDesignSection } from '../components/event-design-section'
 import { EventDesignStepper } from '../components/event-design-stepper'
 import {
   IconOptionButton,
   TextOptionButton,
 } from '../components/event-option-button'
+import { useEventDesignOptions } from '../hooks/use-event-design-options'
 
 function toggleValue(values: string[], id: string): string[] {
   return values.includes(id)
@@ -24,6 +20,7 @@ function toggleValue(values: string[], id: string): string[] {
 /** First step of the custom event-designer flow. */
 export function EventDesignPage() {
   const { t } = useTranslation('common')
+  const { occasions, regionalGroups, styles: styleOptions } = useEventDesignOptions()
   const [occasion, setOccasion] = useState('wedding')
   const [styles, setStyles] = useState<string[]>(['asian', 'arab'])
   const [regionalStyles, setRegionalStyles] = useState<string[]>([])
@@ -109,11 +106,11 @@ export function EventDesignPage() {
               title={t('events.design.sections.occasion.title')}
             >
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                {EVENT_OCCASIONS.map((option) => (
+                {occasions.map((option) => (
                   <IconOptionButton
                     iconSrc={option.iconSrc}
                     key={option.id}
-                    label={t(option.labelKey)}
+                    label={option.label ?? t(option.labelKey)}
                     onSelect={() => selectOccasion(option.id)}
                     selected={occasion === option.id}
                   />
@@ -130,11 +127,11 @@ export function EventDesignPage() {
               title={t('events.design.sections.style.title')}
             >
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                {EVENT_STYLES.map((option) => (
+                {styleOptions.map((option) => (
                   <IconOptionButton
                     iconSrc={option.iconSrc}
                     key={option.id}
-                    label={t(option.labelKey)}
+                    label={option.label ?? t(option.labelKey)}
                     onSelect={() => selectStyle(option.id)}
                     selected={styles.includes(option.id)}
                   />
@@ -151,7 +148,7 @@ export function EventDesignPage() {
               title={t('events.design.sections.regional.title')}
             >
               <div className="flex flex-col gap-5">
-                {EVENT_REGIONAL_GROUPS.map((group) => {
+                {regionalGroups.map((group) => {
                   const labelId = `event-regional-${group.id}-label`
 
                   return (
@@ -171,7 +168,7 @@ export function EventDesignPage() {
                         {group.options.map((option) => (
                           <TextOptionButton
                             key={option.id}
-                            label={t(option.labelKey)}
+                            label={option.label ?? t(option.labelKey)}
                             onSelect={() => selectRegionalStyle(option.id)}
                             selected={regionalStyles.includes(option.id)}
                           />

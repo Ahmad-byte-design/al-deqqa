@@ -3,6 +3,8 @@ export interface BandDetailGalleryImage {
   height: number
   src: string
   width: number
+  /** Backend-provided alt text; design keys remain the fallback. */
+  alt?: string
 }
 
 export interface BandDetailExperience {
@@ -34,6 +36,9 @@ export interface BandCustomizeSong {
   id: string
   sourceLabelKey: string
   titleKey: string
+  /** Backend song label and id used when creating a booking. */
+  title?: string
+  apiId?: string
 }
 
 export interface BandCustomizeAddon {
@@ -43,6 +48,10 @@ export interface BandCustomizeAddon {
   imageSrc: string
   price: number
   titleKey: string
+  /** Backend addon label and id used when creating a booking. */
+  title?: string
+  category?: string
+  apiId?: string
 }
 
 export interface BandDetailDay {
@@ -51,6 +60,18 @@ export interface BandDetailDay {
   id: string
   monthLabelKey: string
   state: 'available' | 'selected' | 'unavailable'
+}
+
+export interface ApiBandSongRecord {
+  id: string
+  title: string
+}
+
+export interface ApiBandAddonRecord {
+  id: string
+  name: string
+  description?: string | null
+  price: string
 }
 
 export interface BandDetail {
@@ -79,4 +100,11 @@ export interface BandDetail {
   startingPriceLabelKey: string
   taglineKey?: string
   timeSlots: readonly BandDetailTimeSlot[]
+  /** Backend-sourced display values layered over the unchanged design copy. */
+  name?: string
+  description?: string
+  availability?: string
+  backendId?: string
+  apiSongs?: readonly ApiBandSongRecord[]
+  apiAddons?: readonly ApiBandAddonRecord[]
 }

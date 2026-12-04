@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
@@ -8,13 +9,19 @@ import { BandOccasionPage } from './band-occasion-page'
 import { BandSuccessPage } from './band-success-page'
 
 function renderPage(path = '/packages/leiali-al-sham/occasion') {
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+  })
+
   return render(
-    <MemoryRouter initialEntries={[path]}>
-      <Routes>
-        <Route path="/packages/:bandId/occasion" element={<BandOccasionPage />} />
-        <Route path="/packages/:bandId/success" element={<BandSuccessPage />} />
-      </Routes>
-    </MemoryRouter>,
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={[path]}>
+        <Routes>
+          <Route path="/packages/:bandId/occasion" element={<BandOccasionPage />} />
+          <Route path="/packages/:bandId/success" element={<BandSuccessPage />} />
+        </Routes>
+      </MemoryRouter>
+    </QueryClientProvider>,
   )
 }
 

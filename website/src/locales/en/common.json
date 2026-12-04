@@ -146,6 +146,7 @@
     },
     "bands": {
       "title": "Most requested bands",
+      "startingFrom": "Starting from ${{price}}",
       "alts": {
         "leiali": "Leiali Al-Sham band in a Levantine procession",
         "istanbul": "Istanbul band performing whirling dervish music",
@@ -493,7 +494,10 @@
   "profile": {
     "title": "My profile",
     "subtitle": "Your account information and preferences.",
-    "integrationNotice": "Your profile details will appear here once this page is connected to your account."
+    "fullName": "Name",
+    "phone": "Mobile number",
+    "logout": "Log out",
+    "loggingOut": "Logging out..."
   },
   "reservations": {
     "title": "My bookings",

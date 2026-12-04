@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { getBandDetailsRoute } from '@/app/router/routes'
 import { BandCard } from '@/shared/components/band-card'
-import { bands } from '../../data/home-content'
+import { usePopularBands } from '../../hooks/use-popular-bands'
 import { SectionHeading } from '../shared/section-heading'
 
 const smoothEase: [number, number, number, number] = [0.16, 1, 0.3, 1]
@@ -11,6 +11,7 @@ const smoothEase: [number, number, number, number] = [0.16, 1, 0.3, 1]
 export function PopularBandsSection() {
   const { t } = useTranslation('common')
   const reduceMotion = useReducedMotion()
+  const bands = usePopularBands()
 
   return (
     <section
@@ -35,17 +36,17 @@ export function PopularBandsSection() {
           >
             <Link
               className="group block h-full rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1aaba3]"
-              to={getBandDetailsRoute(band.id)}
+              to={getBandDetailsRoute(band.detailId)}
             >
               <BandCard
-                description={t(band.descriptionKey)}
+                description={band.description}
                 detailsLabel={t('actions.showDetails')}
-                imageAlt={t(band.altKey)}
-                imageHeight={band.height}
-                imageSrc={band.src}
-                imageWidth={band.width}
-                name={t(band.nameKey)}
-                price={t(band.priceKey)}
+                imageAlt={band.imageAlt}
+                imageHeight={band.imageHeight}
+                imageSrc={band.imageSrc}
+                imageWidth={band.imageWidth}
+                name={band.name}
+                price={band.price}
                 rating={band.rating}
               />
             </Link>

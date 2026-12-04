@@ -87,7 +87,7 @@ export const carouselButtonClass =
 
 export const appShellClass = 'flex min-h-screen flex-col'
 
-export const appMainClass = 'flex-1 p-6'
+export const appMainClass = 'flex-1 p-6  '
 
 export const dashboardShellClass = 'flex min-h-screen flex-col md:flex-row'
 

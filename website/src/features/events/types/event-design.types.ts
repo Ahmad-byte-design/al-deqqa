@@ -14,12 +14,16 @@ export interface EventOccasionOption {
   id: string
   labelKey: string
   iconSrc: string
+  label?: string
+  backendId?: string
 }
 
 export interface EventStyleOption {
   id: string
   labelKey: string
   iconSrc: string
+  label?: string
+  backendId?: string
 }
 
 export interface EventRegionalGroup {
@@ -31,4 +35,6 @@ export interface EventRegionalGroup {
 export interface EventRegionalOption {
   id: string
   labelKey: string
+  label?: string
+  backendId?: string
 }

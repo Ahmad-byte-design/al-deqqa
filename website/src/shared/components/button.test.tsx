@@ -20,8 +20,8 @@ import {
   buttonVariantSecondaryCompact,
   buttonVariantWhatsapp,
 } from '@/shared/styles/classes'
-import { Button } from './button'
-import { buttonVariants } from './button-variants'
+import { Button } from './ui/button/button'
+import { buttonVariants } from './ui/button/button-variants'
 
 describe('Button', () => {
   it('defaults to the primary variant and a safe button type', () => {

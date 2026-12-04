@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
+import { localizedBackendText } from '@/shared/lib/localized-text'
 import type { BandCustomizeSong } from '../types/band-details.types'
 
 interface BandSongSelectionSectionProps {
@@ -39,7 +40,7 @@ export function BandSongSelectionSection({
   selectedSongIds,
   songs,
 }: BandSongSelectionSectionProps) {
-  const { t } = useTranslation('common')
+  const { i18n, t } = useTranslation('common')
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const selectedCount = selectedSongIds.size + (customAudioName ? 1 : 0)
 
@@ -128,7 +129,9 @@ export function BandSongSelectionSection({
               </div>
 
               <div className="min-w-0 flex-1 text-start sm:order-3">
-                <p className="text-sm font-normal leading-6 text-[#153844]">{t(song.titleKey)}</p>
+                <p className="text-sm font-normal leading-6 text-[#153844]">
+                  {localizedBackendText(i18n.language, t(song.titleKey), song.title)}
+                </p>
                 <p className="mt-2 text-[8px] leading-3 text-[#95A4A9]">{t(song.sourceLabelKey)}</p>
                 <p className="mt-2 text-[10px] tracking-[0.05em] text-[#4E7C92] sm:hidden">{song.durationLabel}</p>
               </div>

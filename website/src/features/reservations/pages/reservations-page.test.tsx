@@ -2,9 +2,95 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { i18n } from '@/shared/lib/i18n'
 import { ReservationsPage } from './reservations-page'
+import type { Reservation } from '../data/reservations-content'
+
+const cancelMutateAsync = vi.fn()
+const reservationsState = vi.hoisted(() => ({
+  data: [] as Reservation[],
+  isLoading: false,
+}))
+
+vi.mock('../hooks/use-reservations', () => ({
+  useReservations: () => ({
+    data: reservationsState.data,
+    isLoading: reservationsState.isLoading,
+  }),
+  useCancelReservationMutation: () => ({
+    mutateAsync: cancelMutateAsync,
+    isPending: false,
+  }),
+}))
+
+const sampleReservations: Reservation[] = [
+  {
+    id: 'leiali',
+    bandNameKey: 'reservations.bands.leiali',
+    status: 'awaitingConfirmation',
+    locationKey: 'reservations.locations.rifDimashq',
+    timeKey: 'reservations.times.730pm',
+    dateKey: 'reservations.dates.tueFeb17',
+    price: 320,
+    reference: 'DL-2041',
+    image: {
+      src: '/images/home/bands/leiali-al-sham.png',
+      altKey: 'reservations.images.leiali',
+      width: 1672,
+      height: 941,
+    },
+  },
+  {
+    id: 'latino',
+    bandNameKey: 'reservations.bands.latino',
+    status: 'processing',
+    locationKey: 'reservations.locations.damascusHotel',
+    timeKey: 'reservations.times.830pm',
+    dateKey: 'reservations.dates.thuMay7',
+    price: 390,
+    reference: 'DL-2038',
+    image: {
+      src: '/images/home/bands/istanbul.png',
+      altKey: 'reservations.images.latino',
+      width: 1672,
+      height: 941,
+    },
+  },
+  {
+    id: 'dan',
+    bandNameKey: 'reservations.bands.dan',
+    status: 'cancelled',
+    locationKey: 'reservations.locations.rifDimashq',
+    timeKey: 'reservations.times.730pm',
+    dateKey: 'reservations.dates.tueFeb17',
+    price: 320,
+    reference: 'DL-2033',
+    reasonKey: 'reservations.reasons.scheduleChange',
+    image: {
+      src: '/images/packages/band-daqqa-wa-farha.png',
+      altKey: 'reservations.images.dan',
+      width: 1536,
+      height: 1024,
+    },
+  },
+  {
+    id: 'nagham',
+    bandNameKey: 'reservations.bands.nagham',
+    status: 'confirmed',
+    locationKey: 'reservations.locations.rifDimashq',
+    timeKey: 'reservations.times.730pm',
+    dateKey: 'reservations.dates.tueFeb17',
+    price: 320,
+    reference: 'DL-2029',
+    image: {
+      src: '/images/packages/band-saharat-al-sham.png',
+      altKey: 'reservations.images.nagham',
+      width: 1536,
+      height: 1024,
+    },
+  },
+]
 
 function renderPage() {
   return render(
@@ -26,6 +112,9 @@ function getCard(bandName: string): HTMLElement {
 describe('ReservationsPage', () => {
   beforeEach(async () => {
     await i18n.changeLanguage('ar')
+    reservationsState.data = sampleReservations
+    reservationsState.isLoading = false
+    cancelMutateAsync.mockReset()
   })
 
   it('renders the bookings header, tabs, and all reservation cards', () => {
@@ -92,7 +181,7 @@ describe('ReservationsPage', () => {
     ).toBeDisabled()
   })
 
-  it('reports booking actions as a missing integration instead of mutating status', async () => {
+  it('reports booking actions with backend-aware messages', async () => {
     const user = userEvent.setup()
     renderPage()
 

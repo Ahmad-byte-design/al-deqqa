@@ -3,13 +3,15 @@ import { Eye, EyeOff } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { FormEvent, ReactNode } from 'react'
 import { useForm } from 'react-hook-form'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
-import { AUTH_ROUTES } from '@/app/router/routes'
+import { AUTH_ROUTES, PUBLIC_ROUTES } from '@/app/router/routes'
 import { AppImage } from '@/shared/components/app-image'
 import { Button } from '@/shared/components/button'
 import { RevealGroup, RevealItem } from '@/shared/components/motion'
+import { getApiErrorMessage } from '@/shared/api'
+import { useRegisterMutation } from '../hooks/use-register-mutation'
 import { REGISTER_ASSETS } from '../data/register-content'
 
 type Translate = (key: string) => string
@@ -22,7 +24,6 @@ function createRegisterSchema(t: Translate) {
         .string()
         .trim()
         .regex(/^[\d+\-()\s]{7,20}$/, t('register.errors.phoneInvalid')),
-      email: z.string().trim().email(t('register.errors.emailInvalid')),
       password: z.string().min(8, t('register.errors.passwordShort')),
       confirmPassword: z.string().min(1, t('register.errors.passwordMatch')),
       terms: z.boolean().refine(Boolean, t('register.errors.termsRequired')),
@@ -38,7 +39,6 @@ type RegisterValues = z.infer<ReturnType<typeof createRegisterSchema>>
 const DEFAULT_VALUES: RegisterValues = {
   fullName: '',
   phone: '',
-  email: '',
   password: '',
   confirmPassword: '',
   terms: false,
@@ -56,12 +56,6 @@ const TEXT_FIELDS = [
     icon: REGISTER_ASSETS.phoneIcon,
     name: 'phone',
     type: 'tel',
-  },
-  {
-    autoComplete: 'email',
-    icon: REGISTER_ASSETS.emailIcon,
-    name: 'email',
-    type: 'email',
   },
 ] as const
 
@@ -85,9 +79,11 @@ function FieldError({ id, message }: { id: string; message?: ReactNode }) {
 
 export function RegisterForm() {
   const { t } = useTranslation('auth')
+  const navigate = useNavigate()
+  const registerMutation = useRegisterMutation()
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmation, setShowConfirmation] = useState(false)
-  const [submitted, setSubmitted] = useState(false)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   const schema = useMemo(() => createRegisterSchema((key) => t(key)), [t])
   const {
@@ -100,8 +96,19 @@ export function RegisterForm() {
   })
 
   function submitForm(event: FormEvent<HTMLFormElement>) {
-    setSubmitted(false)
-    void handleSubmit(() => setSubmitted(true))(event)
+    setErrorMessage(null)
+    void handleSubmit(async (values) => {
+      try {
+        await registerMutation.mutateAsync({
+          fullName: values.fullName,
+          phone: values.phone,
+          password: values.password,
+        })
+        navigate(PUBLIC_ROUTES.home, { replace: true })
+      } catch (error) {
+        setErrorMessage(getApiErrorMessage(error, t('register.errors.generic')))
+      }
+    })(event)
   }
 
   function renderPasswordField(
@@ -166,14 +173,14 @@ export function RegisterForm() {
 
   return (
     <RevealGroup
-      className="mx-auto flex w-full max-w-[707px] flex-col gap-[10px] px-5 py-10 sm:px-8 xl:px-[55px] xl:py-0"
+      className="mx-auto flex w-full max-w-[707px] flex-col gap-1.5 px-4 py-3 sm:px-8 sm:py-3 xl:max-w-[1000px] xl:gap-[10px] xl:px-[55px] xl:py-0"
       stagger={0.07}
     >
       <RevealItem>
         <AppImage
           alt=""
           aria-hidden="true"
-          className="mx-auto h-[140px] w-auto rounded-[20px] drop-shadow-[0_12px_24px_rgba(21,91,101,0.18)] sm:h-[160px]"
+          className="mx-auto h-24 w-auto rounded-[20px] drop-shadow-[0_12px_24px_rgba(21,91,101,0.18)] [@media(max-height:850px)]:hidden xl:h-[160px]"
           height={160}
           loading="eager"
           src={REGISTER_ASSETS.logo}
@@ -223,10 +230,10 @@ export function RegisterForm() {
                     alt=""
                     aria-hidden="true"
                     className={iconClass}
-                    height={name === 'email' ? 24 : 22}
+                    height={22}
                     loading="eager"
                     src={icon}
-                    width={name === 'email' ? 24 : 22}
+                    width={22}
                   />
                 </div>
                 <FieldError id={errorId} message={error?.message} />
@@ -264,7 +271,7 @@ export function RegisterForm() {
 
           <Button
             className="mt-1 transition-colors duration-200 hover:bg-brand-deep"
-            disabled={isSubmitting}
+            disabled={isSubmitting || registerMutation.isPending}
             type="submit"
             variant="register"
           >
@@ -280,16 +287,12 @@ export function RegisterForm() {
             />
           </Button>
 
-          <p className="sr-only" id="register-integration">
-            {t('register.integrationNotice')}
-          </p>
-
-          {submitted && (
+          {errorMessage && (
             <p
               className="rounded-xl border border-mint/25 bg-card-mint/60 px-3 py-2 text-center text-xs leading-relaxed text-register-muted"
-              role="status"
+              role="alert"
             >
-              {t('register.integrationNotice')}
+              {errorMessage}
             </p>
           )}
         </form>

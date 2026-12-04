@@ -1,15 +1,13 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Reveal } from '@/shared/components/motion'
 import { NotFoundPage } from '@/shared/components/feedback/not-found-page'
 import { getBandOccasionRoute } from '@/app/router/routes'
-import { getBandDetail } from '../data/band-details-content'
-import {
-  CUSTOMIZE_DEDICATION_MAX_LENGTH,
-  DEFAULT_CUSTOMIZE_ADDONS,
-  DEFAULT_CUSTOMIZE_SONGS,
-} from '../data/band-customize-content'
+import { CUSTOMIZE_DEDICATION_MAX_LENGTH } from '../data/band-customize-content'
+import { useBandCustomizeData } from '../hooks/use-band-customize-data'
+import { useBandDetail } from '../hooks/use-band-detail'
+import { useBookingDraftStore } from '../store/booking-draft-store'
 import { BandAddonsSection } from '../components/band-addons-section'
 import { BandCustomizeHero } from '../components/band-customize-hero'
 import { BandCustomizeSummary } from '../components/band-customize-summary'
@@ -21,7 +19,9 @@ import { BandStepper } from '../components/band-stepper'
 export function BandCustomizePage() {
   const { bandId } = useParams<{ bandId: string }>()
   const { t } = useTranslation('common')
-  const detail = getBandDetail(bandId)
+  const detail = useBandDetail(bandId)
+  const { addons, songs } = useBandCustomizeData(detail)
+  const setCustomizeDraft = useBookingDraftStore((state) => state.setCustomize)
   const [selectedSongIds, setSelectedSongIds] = useState<Set<string>>(
     () => new Set(['ya-sham', 'dabke-shamiya']),
   )
@@ -33,13 +33,30 @@ export function BandCustomizePage() {
     () => new Set(['stage-lighting']),
   )
 
+  useEffect(() => {
+    setCustomizeDraft({
+      bandId: detail?.backendId ?? null,
+      customAudioName,
+      dedication,
+      selectedAddonIds: [...selectedAddonIds],
+      selectedSongIds: [...selectedSongIds],
+    })
+  }, [
+    customAudioName,
+    dedication,
+    detail?.backendId,
+    selectedAddonIds,
+    selectedSongIds,
+    setCustomizeDraft,
+  ])
+
   const addonsTotal = useMemo(
     () =>
-      DEFAULT_CUSTOMIZE_ADDONS.filter((addon) => selectedAddonIds.has(addon.id)).reduce(
+      addons.filter((addon) => selectedAddonIds.has(addon.id)).reduce(
         (sum, addon) => sum + addon.price,
         0,
       ),
-    [selectedAddonIds],
+    [addons, selectedAddonIds],
   )
 
   if (!detail) {
@@ -90,7 +107,7 @@ export function BandCustomizePage() {
         <div className="mt-10 grid gap-6 xl:mt-14 xl:grid-cols-[minmax(0,1fr)_324px] xl:items-start xl:gap-8">
           <Reveal className="xl:sticky xl:top-6 xl:order-2" distance={20}>
             <BandCustomizeSummary
-              addons={DEFAULT_CUSTOMIZE_ADDONS}
+              addons={addons}
               addonsTotal={addonsTotal}
               selectedAddonIds={selectedAddonIds}
               selectedSongsCount={selectedSongIds.size + (customAudioName ? 1 : 0)}
@@ -109,7 +126,7 @@ export function BandCustomizePage() {
                 onToggleSong={toggleSong}
                 playingSongId={playingSongId}
                 selectedSongIds={selectedSongIds}
-                songs={DEFAULT_CUSTOMIZE_SONGS}
+                songs={songs}
               />
             </Reveal>
 
@@ -125,7 +142,7 @@ export function BandCustomizePage() {
 
         <Reveal className="mt-10 sm:mt-14" distance={24}>
           <BandAddonsSection
-            addons={DEFAULT_CUSTOMIZE_ADDONS}
+            addons={addons}
             onToggleAddon={toggleAddon}
             selectedAddonIds={selectedAddonIds}
           />

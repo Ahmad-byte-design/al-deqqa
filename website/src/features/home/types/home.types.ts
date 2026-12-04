@@ -46,6 +46,21 @@ export interface BandItem extends HomeImage {
   priceKey: string
 }
 
+/** Resolved band card content, sourced from the backend when available. */
+export interface PopularBandItem {
+  id: string
+  /** Backend band id when available, otherwise the local design id. */
+  detailId: string
+  name: string
+  description: string
+  rating: string
+  price: string
+  imageSrc: string
+  imageAlt: string
+  imageWidth: number
+  imageHeight: number
+}
+
 export interface StartPanel {
   id: string
   image: HomeImage

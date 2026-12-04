@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Reveal } from '@/shared/components/motion'
 import { NotFoundPage } from '@/shared/components/feedback/not-found-page'
 import { getBandCustomizeRoute } from '@/app/router/routes'
-import { getBandDetail } from '../data/band-details-content'
+import { useBandDetail } from '../hooks/use-band-detail'
 import { BandBookingSection } from '../components/band-booking-section'
 import { BandExperiencesSection } from '../components/band-experiences-section'
 import { BandHero } from '../components/band-hero'
@@ -14,7 +14,7 @@ import { BandStepper } from '../components/band-stepper'
 export function BandDetailsPage() {
   const { bandId } = useParams<{ bandId: string }>()
   const { t } = useTranslation('common')
-  const detail = getBandDetail(bandId)
+  const detail = useBandDetail(bandId)
 
   if (!detail) {
     return <NotFoundPage />

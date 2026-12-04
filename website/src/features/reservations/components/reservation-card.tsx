@@ -60,11 +60,11 @@ export function ReservationCard({
 
   return (
     <article className="overflow-hidden rounded-[20px] border border-[#E4EBE9] bg-white/[0.92] shadow-[0_8px_24px_rgba(24,63,73,0.043)] lg:flex lg:min-h-[220px]">
-      <div className="flex flex-1 flex-col justify-between gap-4 p-5 text-end sm:p-6 lg:p-7">
+      <div className="flex flex-1 flex-col justify-between gap-4 p-5 text-start sm:p-6 lg:p-7">
         <div>
-          <div className="flex flex-wrap items-center justify-end gap-3">
+          <div className="flex flex-wrap items-center justify-start gap-3">
             <h2 className="text-[20px] font-normal leading-[1.5] text-[#173F49] sm:text-[22px]">
-              {t(reservation.bandNameKey)}
+              {reservation.bandName ?? t(reservation.bandNameKey)}
             </h2>
             <span
               className={[
@@ -84,35 +84,36 @@ export function ReservationCard({
           </div>
 
           {status === 'awaitingConfirmation' ? (
-            <p className="mt-3 inline-flex flex-wrap items-center justify-end gap-1.5 rounded-[9px] bg-[#EDF9F5] px-3 py-2 text-[12px] font-bold leading-[18px] text-[#287D68]">
+            <p className="mt-3 inline-flex flex-wrap items-center justify-start gap-1.5 rounded-[9px] bg-[#EDF9F5] px-3 py-2 text-[12px] font-bold leading-[18px] text-[#287D68]">
               <Check aria-hidden="true" className="shrink-0" size={16} strokeWidth={1.8} />
               {t('reservations.notices.awaitingConfirmation')}
             </p>
           ) : null}
 
           {status === 'cancelled' ? (
-            <p className="mt-3 inline-flex flex-wrap items-center justify-end gap-1.5 rounded-[9px] bg-[#FFF1F3] px-3 py-2 text-[12px] font-bold leading-[18px] text-[#8E3448]">
+            <p className="mt-3 inline-flex flex-wrap items-center justify-start gap-1.5 rounded-[9px] bg-[#FFF1F3] px-3 py-2 text-[12px] font-bold leading-[18px] text-[#8E3448]">
               {t('reservations.notices.cancelled')}
-              {reservation.reasonKey ? (
+              {reservation.reasonKey || reservation.reason ? (
                 <span className="font-bold">
-                  {t('reservations.notices.reasonLabel')} {t(reservation.reasonKey)}
+                  {t('reservations.notices.reasonLabel')}{' '}
+                  {reservation.reason ?? (reservation.reasonKey ? t(reservation.reasonKey) : '')}
                 </span>
               ) : null}
             </p>
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-[13px] leading-5 text-[#718A90]">
+        <div className="flex flex-wrap items-center justify-start gap-x-5 gap-y-2 text-[13px] leading-5 text-[#718A90]">
           <span className="inline-flex items-center gap-1.5">
-            {t(reservation.locationKey)}
+            {reservation.location ?? t(reservation.locationKey)}
             <MapPin aria-hidden="true" className="shrink-0 text-[#1FB3AE]" size={18} strokeWidth={1.5} />
           </span>
           <span className="inline-flex items-center gap-1.5">
-            {t(reservation.timeKey)}
+            {reservation.time ?? t(reservation.timeKey)}
             <Clock aria-hidden="true" className="shrink-0 text-[#1FB3AE]" size={18} strokeWidth={1.5} />
           </span>
           <span className="inline-flex items-center gap-1.5">
-            {t(reservation.dateKey)}
+            {reservation.date ?? t(reservation.dateKey)}
             <CalendarDays
               aria-hidden="true"
               className="shrink-0 text-[#1FB3AE]"
@@ -125,7 +126,7 @@ export function ReservationCard({
         <div className="border-t border-[#EDF1F0] pt-4">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             {canCancel ? (
-              <div className="flex flex-wrap items-center justify-end gap-6">
+              <div className="flex flex-wrap items-center justify-start gap-6">
                 <button
                   className="inline-flex min-h-11 items-center justify-center rounded-[12px] border border-[rgba(142,52,72,0.25)] px-4 py-2 text-[12px] font-bold leading-[18px] text-[#8E3448] transition-colors hover:bg-[#FFF1F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8E3448] lg:min-h-[37px]"
                   onClick={() => onAction('cancel')}
@@ -208,7 +209,7 @@ export function ReservationCard({
 
       <div className="order-first lg:order-none lg:w-[340px] lg:shrink-0">
         <AppImage
-          alt={t(reservation.image.altKey)}
+          alt={reservation.image.alt ?? t(reservation.image.altKey)}
           className="h-52 w-full object-cover lg:h-full"
           height={reservation.image.height}
           src={reservation.image.src}

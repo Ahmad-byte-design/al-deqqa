@@ -6,9 +6,9 @@ import { PackageBandCard } from '../components/package-band-card'
 import { PackageFilterBar } from '../components/package-filter-bar'
 import {
   filterPackageBands,
-  packageBands,
   selectPackageFilter,
 } from '../data/packages-content'
+import { usePackageBands } from '../hooks/use-package-bands'
 import type { PackageFilterGroup, PackageFilterId } from '../types/packages.types'
 
 const smoothEase: [number, number, number, number] = [0.16, 1, 0.3, 1]
@@ -17,10 +17,11 @@ export function PackagesPage() {
   const { t } = useTranslation('common')
   const reduceMotion = useReducedMotion()
   const [activeFilters, setActiveFilters] = useState<PackageFilterId[]>([])
+  const bands = usePackageBands()
 
   const visibleBands = useMemo(
-    () => filterPackageBands(packageBands, activeFilters),
-    [activeFilters],
+    () => filterPackageBands(bands, activeFilters),
+    [activeFilters, bands],
   )
 
   const selectFilter = (group: PackageFilterGroup, id: PackageFilterId | null) => {

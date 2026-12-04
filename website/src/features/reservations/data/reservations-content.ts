@@ -8,21 +8,27 @@ export type ReservationFilter = 'all' | ReservationStatus
 
 export interface Reservation {
   bandNameKey: string
+  bandName?: string
   dateKey: string
+  date?: string
   id: string
   image: {
     altKey: string
+    alt?: string
     height: number
     src: string
     width: number
   }
   locationKey: string
+  location?: string
   /** Design price is already the final total, so the deposit is derived from it. */
   price: number
   reasonKey?: string
+  reason?: string
   reference: string
   status: ReservationStatus
   timeKey: string
+  time?: string
 }
 
 export const reservationFilters: readonly {

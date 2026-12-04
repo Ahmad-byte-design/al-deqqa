@@ -1,27 +1,25 @@
-import type { AuthStatus, AuthUser } from '../types'
+import { useAuthStore } from '../store/auth-store'
+import type { AuthStatus, AuthUser, UserRole } from '../types'
 
 export interface UseAuthResult {
   status: AuthStatus
   user: AuthUser | null
-  hasRole: (role: AuthUser['roles'][number]) => boolean
+  isAuthenticated: boolean
+  hasRole: (role: UserRole) => boolean
 }
 
 /**
- * Authentication integration point.
- * Replace this with the real session/token/user query once the backend strategy
- * is known. Until then guests are represented honestly as anonymous.
+ * Reads the authenticated session from the auth store. The session is
+ * restored on startup by `AuthBootstrap` (see use-auth-bootstrap.ts).
  */
-function getCurrentUser(): AuthUser | null {
-  return null
-}
-
 export function useAuth(): UseAuthResult {
-  const status: AuthStatus = 'anonymous'
-  const user = getCurrentUser()
+  const status = useAuthStore((state) => state.status)
+  const user = useAuthStore((state) => state.user)
 
   return {
     status,
     user,
-    hasRole: (role) => (user ? user.roles.includes(role) : false),
+    isAuthenticated: status === 'authenticated' && user !== null,
+    hasRole: (role) => user?.role === role,
   }
 }

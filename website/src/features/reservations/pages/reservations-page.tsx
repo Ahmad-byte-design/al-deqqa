@@ -1,45 +1,73 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { CalendarCheck2 } from 'lucide-react'
 import { PUBLIC_ROUTES } from '@/app/router/routes'
 import { Reveal } from '@/shared/components/motion'
 import { buttonSecondary } from '@/shared/styles/classes'
+import { isApiError } from '@/shared/api'
 import { ReservationCard } from '../components/reservation-card'
 import type { ReservationAction } from '../components/reservation-card'
 import { ReservationTabs } from '../components/reservation-tabs'
-import {
-  getVisibleReservations,
-  type ReservationFilter,
-} from '../data/reservations-content'
+import type { ReservationFilter } from '../data/reservations-content'
+import { useCancelReservationMutation, useReservations } from '../hooks/use-reservations'
 
 interface ActionNotice {
   action: ReservationAction
   reservationId: string
+  message?: string
 }
 
 export function ReservationsPage() {
   const { t } = useTranslation('common')
   const [activeFilter, setActiveFilter] = useState<ReservationFilter>('all')
   const [notice, setNotice] = useState<ActionNotice | null>(null)
+  const { data: reservations = [], isLoading } = useReservations()
+  const cancelReservation = useCancelReservationMutation()
 
-  const visibleReservations = getVisibleReservations(activeFilter)
+  const visibleReservations = useMemo(() => {
+    if (activeFilter === 'all') return reservations
+    return reservations.filter((reservation) => reservation.status === activeFilter)
+  }, [activeFilter, reservations])
 
   const handleFilterChange = (filter: ReservationFilter) => {
     setActiveFilter(filter)
     setNotice(null)
   }
 
-  const handleAction = (reservationId: string, action: ReservationAction) => {
-    setNotice({ action, reservationId })
+  const handleAction = async (reservationId: string, action: ReservationAction) => {
+    if (action === 'cancel') {
+      try {
+        await cancelReservation.mutateAsync(reservationId)
+        setNotice({
+          action,
+          reservationId,
+          message: t('reservations.actions.cancelSuccess', {
+            defaultValue: t('reservations.actions.cancelNotice'),
+          }),
+        })
+      } catch (error: unknown) {
+        const message = isApiError(error)
+          ? error.message
+          : t('errors.generic')
+        setNotice({ action, reservationId, message })
+      }
+      return
+    }
+
+    setNotice({
+      action,
+      reservationId,
+      message: t('reservations.actions.confirmNotice'),
+    })
   }
 
   return (
     <div className="min-h-full bg-[#F4F6F6]">
       <div className="mx-auto w-full max-w-[1085px] px-4 pb-20 pt-10 sm:px-6 lg:pt-14">
         <Reveal distance={16}>
-          <header className="flex items-center justify-end gap-4">
-            <div className="text-end">
+          <header className="flex items-center justify-start gap-4">
+            <div className="text-start">
               <h1 className="text-[clamp(1.875rem,4vw,2.3125rem)] font-normal leading-[1.5] tracking-[-1.5px] text-[#173F49]">
                 {t('reservations.title')}
               </h1>
@@ -58,8 +86,12 @@ export function ReservationsPage() {
         </Reveal>
 
         <div className="mt-6 space-y-6" id="reservations-list">
-          {visibleReservations.length === 0 ? (
-            <div className="rounded-[20px] border border-[#E4EBE9] bg-white/[0.92] p-8 text-end shadow-[0_8px_24px_rgba(24,63,73,0.043)]">
+          {isLoading ? (
+            <div className="rounded-[20px] border border-[#E4EBE9] bg-white/[0.92] p-8 text-start shadow-[0_8px_24px_rgba(24,63,73,0.043)]">
+              <p className="text-[15px] leading-7 text-[#84999E]">{t('common.loading')}</p>
+            </div>
+          ) : visibleReservations.length === 0 ? (
+            <div className="rounded-[20px] border border-[#E4EBE9] bg-white/[0.92] p-8 text-start shadow-[0_8px_24px_rgba(24,63,73,0.043)]">
               <p className="text-[15px] leading-7 text-[#84999E]">
                 {t('reservations.empty')}
               </p>
@@ -73,24 +105,23 @@ export function ReservationsPage() {
                 <ReservationCard
                   actionNotice={
                     notice?.reservationId === reservation.id
-                      ? t(
+                      ? notice.message ??
+                        t(
                           notice.action === 'confirm'
                             ? 'reservations.actions.confirmNotice'
                             : 'reservations.actions.cancelNotice',
                         )
                       : undefined
                   }
-                  onAction={(action) => handleAction(reservation.id, action)}
+                  onAction={(action) => {
+                    void handleAction(reservation.id, action)
+                  }}
                   reservation={reservation}
                 />
               </Reveal>
             ))
           )}
         </div>
-
-        <p className="mt-10 text-end text-[11px] leading-5 text-[#84999E]">
-          {t('reservations.sampleNotice')}
-        </p>
       </div>
     </div>
   )

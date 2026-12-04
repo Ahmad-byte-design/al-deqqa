@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { localizedBackendText } from '@/shared/lib/localized-text'
 import type { BandCustomizeAddon } from '../types/band-details.types'
 
 interface BandCustomizeSummaryProps {
@@ -62,7 +63,7 @@ export function BandCustomizeSummary({
                 ${new Intl.NumberFormat(locale).format(addon.price)}
               </span>
               <span className="flex items-center gap-2 text-white">
-                {t(addon.titleKey)}
+                {localizedBackendText(i18n.language, t(addon.titleKey), addon.title)}
                 <span className="size-[5px] rounded-full bg-[#1AA7A1] shadow-[0_0_0_3px_rgba(26,167,161,0.15)]" />
               </span>
             </div>

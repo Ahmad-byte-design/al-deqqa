@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AppImage } from '@/shared/components/app-image'
+import { localizedBackendText } from '@/shared/lib/localized-text'
 import type { BandDetail } from '../types/band-details.types'
 
 interface BandHeroProps {
@@ -30,7 +31,11 @@ export function BandHero({ detail }: BandHeroProps) {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-stretch lg:order-2">
           <div className="relative min-h-[280px] overflow-hidden rounded-[26px] bg-[#18343E] sm:min-h-[420px] sm:flex-1 lg:min-h-[515px]">
             <AppImage
-              alt={t(detail.gallery.main.altKey)}
+              alt={localizedBackendText(
+                i18n.language,
+                t(detail.gallery.main.altKey),
+                detail.gallery.main.alt,
+              )}
               className="absolute inset-0 size-full object-cover"
               height={detail.gallery.main.height}
               src={activeImage}
@@ -96,7 +101,11 @@ export function BandHero({ detail }: BandHeroProps) {
 
         <div className="flex flex-col items-start text-start lg:order-1">
           <span className="inline-flex items-center gap-2 rounded-full bg-[#E9F8F6] px-3 py-2 text-[10px] font-semibold text-[#0C726F]">
-            {t(detail.availabilityKey)}
+            {localizedBackendText(
+              i18n.language,
+              t(detail.availabilityKey),
+              detail.availability,
+            )}
             <span aria-hidden="true" className="size-[7px] rounded-full bg-[#1AA7A1] shadow-[0_0_0_4px_rgba(26,167,161,0.12)]" />
           </span>
 
@@ -104,7 +113,7 @@ export function BandHero({ detail }: BandHeroProps) {
             className="mt-7 text-[clamp(2rem,4vw,2.25rem)] font-medium leading-tight text-[#18343E]"
             id="band-details-title"
           >
-            {t(detail.nameKey)}
+            {localizedBackendText(i18n.language, t(detail.nameKey), detail.name)}
           </h1>
 
           <div className="mt-6 flex flex-wrap items-center justify-start gap-x-4 gap-y-2">
@@ -126,7 +135,11 @@ export function BandHero({ detail }: BandHeroProps) {
           </div>
 
           <p className="mt-8 max-w-[415px] text-[15px] leading-[29px] text-[#60747C]">
-            {t(detail.descriptionKey)}
+            {localizedBackendText(
+              i18n.language,
+              t(detail.descriptionKey),
+              detail.description,
+            )}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-start gap-2 text-[#18343E]">

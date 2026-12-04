@@ -4,7 +4,7 @@ import { Check, FileSearch } from 'lucide-react'
 import { PUBLIC_ROUTES } from '@/app/router/routes'
 import { AppImage } from '@/shared/components/app-image'
 import { NotFoundPage } from '@/shared/components/feedback/not-found-page'
-import { getBandDetail } from '../data/band-details-content'
+import { useBandDetail } from '../hooks/use-band-detail'
 
 const nextSteps = [
   { id: 'submit', icon: Check, tone: 'complete' },
@@ -25,7 +25,7 @@ const circleToneClasses: Record<StepTone, string> = {
 export function BandSuccessPage() {
   const { bandId } = useParams<{ bandId: string }>()
   const { t } = useTranslation('common')
-  const detail = getBandDetail(bandId)
+  const detail = useBandDetail(bandId)
 
   if (!detail) {
     return <NotFoundPage />

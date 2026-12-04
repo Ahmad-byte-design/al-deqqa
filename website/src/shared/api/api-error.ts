@@ -22,3 +22,13 @@ export class ApiError extends Error {
 export function isApiError(error: unknown): error is ApiError {
   return error instanceof ApiError
 }
+
+/** Safe message for UI display, with a translated fallback supplied by callers. */
+export function getApiErrorMessage(
+  error: unknown,
+  fallback = 'Unexpected API error',
+): string {
+  if (error instanceof ApiError) return error.message || fallback
+  if (error instanceof Error) return error.message || fallback
+  return fallback
+}

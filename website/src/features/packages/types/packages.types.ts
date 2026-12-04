@@ -1,14 +1,6 @@
 export type PackageFilterGroup = 'gender' | 'type' | 'performance'
 
-export type PackageBandId =
-  | 'ahl-al-farah'
-  | 'aldqa'
-  | 'bollywood'
-  | 'daqqa-wa-farha'
-  | 'istanbul'
-  | 'laylat-tarab'
-  | 'leiali-al-sham'
-  | 'saharat-al-sham'
+export type PackageBandId = string
 
 export type PackageFilterId =
   | 'men'
@@ -32,9 +24,10 @@ export interface PackageBandImage {
   height: number
   src: string
   width: number
+  /** Optional backend-provided alt text. */
+  alt?: string
 }
 
-/** A ready package card with a stable id for local list keys. */
 export interface PackageBand {
   descriptionKey: string
   filters: readonly PackageFilterId[]
@@ -43,4 +36,9 @@ export interface PackageBand {
   nameKey: string
   rating: number
   startingPrice: number
+  /** Backend-sourced display text; i18n keys remain the fallback. */
+  name?: string
+  description?: string
+  /** Original backend id when this card was mapped from API data. */
+  backendId?: string
 }

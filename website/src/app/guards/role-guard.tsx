@@ -15,7 +15,7 @@ export function RoleGuard({ allowedRoles, redirectTo = '/dashboard' }: RoleGuard
     return <div role="status" aria-live="polite">Loading...</div>
   }
 
-  const isAllowed = Boolean(user && allowedRoles.some((role) => user.roles.includes(role)))
+  const isAllowed = Boolean(user && allowedRoles.includes(user.role))
 
   if (!isAllowed) {
     return <Navigate to={redirectTo} replace />

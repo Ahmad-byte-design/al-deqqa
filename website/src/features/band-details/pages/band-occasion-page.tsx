@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next'
 import { getBandSuccessRoute } from '@/app/router/routes'
 import { Reveal } from '@/shared/components/motion'
 import { NotFoundPage } from '@/shared/components/feedback/not-found-page'
-import { getBandDetail } from '../data/band-details-content'
+import { useAuthStore } from '@/features/auth/store/auth-store'
+import { useEventTypes } from '@/shared/hooks/use-event-types'
 import {
   OCCASION_DEFAULT_DATE_ID,
   OCCASION_DEFAULT_DAY_ID,
@@ -22,12 +23,30 @@ import {
 } from '../data/occasion-content'
 import { BandConfirmDialog } from '../components/band-confirm-dialog'
 import { BandStepper } from '../components/band-stepper'
+import { useBandCustomizeData } from '../hooks/use-band-customize-data'
+import { useBandDetail } from '../hooks/use-band-detail'
+import { useCreateBookingMutation } from '../hooks/use-create-booking-mutation'
+import { useBookingDraftStore } from '../store/booking-draft-store'
+
+const TIME_TO_24H: Record<string, string> = {
+  '4pm': '16:00',
+  '5pm': '17:00',
+  '7pm': '19:00',
+  '8pm': '20:00',
+}
+
+const DATE_TO_ISO: Record<string, string> = {
+  feb15: '2027-02-15',
+  feb16: '2027-02-16',
+  feb17: '2027-02-17',
+}
 
 export function BandOccasionPage() {
   const { bandId } = useParams<{ bandId: string }>()
   const navigate = useNavigate()
   const { i18n, t } = useTranslation('common')
-  const detail = getBandDetail(bandId)
+  const detail = useBandDetail(bandId)
+  const { addons, songs } = useBandCustomizeData(detail)
   const locale = i18n.language === 'ar' ? 'ar-EG' : 'en-US'
   const [timeId, setTimeId] = useState(OCCASION_DEFAULT_TIME_ID)
   const [dayId, setDayId] = useState(OCCASION_DEFAULT_DAY_ID)
@@ -39,6 +58,13 @@ export function BandOccasionPage() {
   const [address, setAddress] = useState(t('bandDetails.occasion.defaults.address'))
   const [area, setArea] = useState(t('bandDetails.occasion.defaults.area'))
   const [confirmOpen, setConfirmOpen] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
+
+  const isAuthenticated = useAuthStore((state) => Boolean(state.accessToken))
+  const eventTypes = useEventTypes()
+  const createBooking = useCreateBookingMutation()
+  const draft = useBookingDraftStore()
+  const setOccasionDraft = useBookingDraftStore((state) => state.setOccasion)
 
   const totals = useMemo(() => getOccasionTotal(detail?.price ?? 0), [detail?.price])
 
@@ -47,6 +73,55 @@ export function BandOccasionPage() {
   }
 
   const formatPrice = (value: number) => `$${new Intl.NumberFormat(locale).format(value)}`
+
+  const selectedEventType =
+    eventTypes.find((type) => /wedding|عرس|زفاف/i.test(type.name)) ?? eventTypes[0]
+
+  const venueAddress = [address.trim(), area.trim()].filter(Boolean).join(' - ')
+
+  const handleConfirm = async () => {
+    setSubmitError(null)
+    setOccasionDraft({ address, area, dateId, dayId, outdoorPlace, placeType, timeId })
+
+    // Real backend booking only when authenticated and the catalog record is live.
+    const canSubmitBooking = isAuthenticated && Boolean(detail.backendId && selectedEventType)
+    if (!canSubmitBooking) {
+      setConfirmOpen(false)
+      navigate(getBandSuccessRoute(detail.id))
+      return
+    }
+
+    const selectedSongIds = songs
+      .filter((song) => song.apiId && draft.selectedSongIds.includes(song.id))
+      .map((song) => song.apiId as string)
+
+    const selectedAddons = addons
+      .filter((addon) => addon.apiId && draft.selectedAddonIds.includes(addon.id))
+      .map((addon) => ({ addonId: addon.apiId as string, quantity: 1 }))
+
+    try {
+      await createBooking.mutateAsync({
+        bookingType: 'custom',
+        bandId: detail.backendId as string,
+        eventTypeId: selectedEventType!.id,
+        eventDate: DATE_TO_ISO[dateId] ?? '2027-02-15',
+        startTime: TIME_TO_24H[timeId] ?? '20:00',
+        guestCount: 1,
+        durationMinutes: 120,
+        venueType: placeType,
+        venueAddress: venueAddress || address,
+        specialRequest: draft.dedication.trim() || undefined,
+        extraSongRequest: draft.customAudioName || undefined,
+        songIds: selectedSongIds.length > 0 ? selectedSongIds : undefined,
+        addons: selectedAddons.length > 0 ? selectedAddons : undefined,
+      })
+      draft.reset()
+      setConfirmOpen(false)
+      navigate(getBandSuccessRoute(detail.id))
+    } catch {
+      setSubmitError(t('errors.generic'))
+    }
+  }
 
   return (
     <div className="min-h-full bg-[#F4F6F6]" dir="rtl">
@@ -253,8 +328,12 @@ export function BandOccasionPage() {
             <Reveal distance={16}>
               <div className="flex justify-start">
                 <button
-                  className="inline-flex min-h-[59px] min-w-[190px] items-center justify-center gap-8 rounded-full bg-[#1AA7A1] px-8 text-[13px] font-bold text-white shadow-[0_12px_25px_rgba(26,167,161,0.24)] transition-colors hover:bg-[#17938e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1AA7A1]"
-                  onClick={() => setConfirmOpen(true)}
+                  className="inline-flex min-h-[59px] min-w-[190px] items-center justify-center gap-8 rounded-full bg-[#1AA7A1] px-8 text-[13px] font-bold text-white shadow-[0_12px_25px_rgba(26,167,161,0.24)] transition-colors hover:bg-[#17938e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1AA7A1] disabled:opacity-60"
+                  disabled={createBooking.isPending}
+                  onClick={() => {
+                    setSubmitError(null)
+                    setConfirmOpen(true)
+                  }}
                   type="button"
                 >
                   <span className="flex size-[41px] items-center justify-center rounded-full bg-white/16">
@@ -265,6 +344,11 @@ export function BandOccasionPage() {
                   {t('bandDetails.occasion.submit')}
                 </button>
               </div>
+              {submitError ? (
+                <p className="mt-3 text-start text-sm text-[#8E3448]" role="status">
+                  {submitError}
+                </p>
+              ) : null}
             </Reveal>
           </div>
         </div>
@@ -273,8 +357,7 @@ export function BandOccasionPage() {
       <BandConfirmDialog
         onClose={() => setConfirmOpen(false)}
         onConfirm={() => {
-          setConfirmOpen(false)
-          navigate(getBandSuccessRoute(detail.id))
+          void handleConfirm()
         }}
         open={confirmOpen}
       />
