@@ -9,11 +9,9 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
 import { useUpdateBookingStatusMutation } from '../api/hooks'
-import type { BookingStatus } from '../types'
 
 interface UpdateStatusDialogProps {
   bookingId: string
-  currentStatus: BookingStatus
   newStatus: 'confirmed' | 'rejected' | 'completed'
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -26,8 +24,8 @@ const statusLabels: Record<string, string> = {
 }
 
 const statusDescriptions: Record<string, string> = {
-  confirmed: 'سيتم إشعار العميل بتأكيد الحجز.',
-  rejected: 'سيتم إشعار العميل برفض الحجز.',
+  confirmed: 'سيتم تأكيد الحجز.',
+  rejected: 'سيتم رفض الحجز.',
   completed: 'سيتم وضع علامة على الحجز كمكتمل.',
 }
 
@@ -40,8 +38,14 @@ export function UpdateStatusDialog({
   const updateMutation = useUpdateBookingStatusMutation()
 
   const handleConfirm = async () => {
-    await updateMutation.mutateAsync({ bookingId, status: newStatus })
-    onOpenChange(false)
+    try {
+      await updateMutation.mutateAsync({ bookingId, status: newStatus })
+      // Only close on success
+      onOpenChange(false)
+    } catch {
+      // Error is already handled by the mutation hook with toast
+      // Keep dialog open so user can retry or cancel
+    }
   }
 
   return (

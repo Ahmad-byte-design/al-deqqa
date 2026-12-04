@@ -1,4 +1,4 @@
-import { useMemo, useState, useCallback } from 'react'
+import { useMemo, useState, useCallback, useEffect } from 'react'
 import { getRouteApi } from '@tanstack/react-router'
 import {
   type ColumnDef,
@@ -95,6 +95,16 @@ export function BookingsList() {
   // Local state for filters
   const [bandIdInput, setBandIdInput] = useState(bandId || '')
   const [userIdInput, setUserIdInput] = useState(userId || '')
+  const [fromDateInput, setFromDateInput] = useState(fromDate || '')
+  const [toDateInput, setToDateInput] = useState(toDate || '')
+
+  // Sync filter inputs with URL when navigation changes
+  useEffect(() => {
+    setBandIdInput(bandId || '')
+    setUserIdInput(userId || '')
+    setFromDateInput(fromDate || '')
+    setToDateInput(toDate || '')
+  }, [bandId, userId, fromDate, toDate])
 
   // Dialog states
   const [quoteDialog, setQuoteDialog] = useState<{
@@ -105,7 +115,6 @@ export function BookingsList() {
   const [statusDialog, setStatusDialog] = useState<{
     open: boolean
     bookingId: string
-    currentStatus: BookingStatus
     newStatus: 'confirmed' | 'rejected' | 'completed'
   } | null>(null)
 
@@ -143,6 +152,8 @@ export function BookingsList() {
   const clearFilters = useCallback(() => {
     setBandIdInput('')
     setUserIdInput('')
+    setFromDateInput('')
+    setToDateInput('')
     navigate({
       to: '.',
       search: { page: 1, limit },
@@ -150,12 +161,23 @@ export function BookingsList() {
   }, [navigate, limit])
 
   const copyToClipboard = (text: string, label: string) => {
-    navigator.clipboard.writeText(text)
-    toast.success(`تم نسخ ${label}`)
+    try {
+      navigator.clipboard.writeText(text)
+      toast.success(`تم نسخ ${label}`)
+    } catch {
+      toast.error('فشل نسخ النص')
+    }
+  }
+
+  // Check if a custom booking has a valid quote
+  const hasValidQuote = (booking: Booking): boolean => {
+    // A custom booking has a quote if totalPrice and depositAmount are set
+    // Backend sets these when quote is submitted
+    return booking.totalPrice > 0 && booking.depositAmount >= 0
   }
 
   // Determine available actions for a booking
-  const getAvailableActions = (booking: Booking) => {
+  const getAvailableActions = useCallback((booking: Booking) => {
     const actions: Array<{
       label: string
       action: () => void
@@ -171,26 +193,33 @@ export function BookingsList() {
       })
     }
 
-    // Status actions based on current status
+    // Status actions based on current status and booking type
     if (booking.status === 'pending') {
-      actions.push({
-        label: 'تأكيد الحجز',
-        action: () =>
-          setStatusDialog({
-            open: true,
-            bookingId: booking.id,
-            currentStatus: booking.status,
-            newStatus: 'confirmed',
-          }),
-        icon: CheckCircle,
-      })
+      // Package bookings can be confirmed immediately
+      // Custom bookings need a quote before confirmation
+      const canConfirm =
+        booking.bookingType === 'package' ||
+        (booking.bookingType === 'custom' && hasValidQuote(booking))
+
+      if (canConfirm) {
+        actions.push({
+          label: 'تأكيد الحجز',
+          action: () =>
+            setStatusDialog({
+              open: true,
+              bookingId: booking.id,
+              newStatus: 'confirmed',
+            }),
+          icon: CheckCircle,
+        })
+      }
+
       actions.push({
         label: 'رفض الحجز',
         action: () =>
           setStatusDialog({
             open: true,
             bookingId: booking.id,
-            currentStatus: booking.status,
             newStatus: 'rejected',
           }),
         icon: XCircle,
@@ -204,7 +233,6 @@ export function BookingsList() {
           setStatusDialog({
             open: true,
             bookingId: booking.id,
-            currentStatus: booking.status,
             newStatus: 'completed',
           }),
         icon: CheckCheck,
@@ -212,7 +240,7 @@ export function BookingsList() {
     }
 
     return actions
-  }
+  }, [])
 
   const columns = useMemo<ColumnDef<Booking>[]>(
     () => [
@@ -368,7 +396,7 @@ export function BookingsList() {
         },
       },
     ],
-    []
+    [getAvailableActions]
   )
 
   // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table's useReactTable returns functions that change identity
@@ -420,81 +448,16 @@ export function BookingsList() {
 
   // Empty state
   const hasFilters = !!(status || bandId || userId || fromDate || toDate)
-  if (items.length === 0) {
-    return (
-      <div className='space-y-4'>
-        {/* Toolbar */}
-        <div className='flex flex-wrap items-center gap-2'>
-          <Select
-            value={status || 'all'}
-            onValueChange={(value) =>
-              updateFilter('status', value === 'all' ? undefined : value)
-            }
-          >
-            <SelectTrigger className='w-40'>
-              <SelectValue placeholder='الحالة' />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value='all'>الكل</SelectItem>
-              <SelectItem value='pending'>قيد الانتظار</SelectItem>
-              <SelectItem value='confirmed'>مؤكد</SelectItem>
-              <SelectItem value='rejected'>مرفوض</SelectItem>
-              <SelectItem value='cancelled'>ملغي</SelectItem>
-              <SelectItem value='completed'>مكتمل</SelectItem>
-            </SelectContent>
-          </Select>
+  
+  // Validate date range
+  const dateRangeError =
+    fromDateInput && toDateInput && fromDateInput > toDateInput
+      ? 'تاريخ البداية يجب أن يكون قبل تاريخ النهاية'
+      : null
 
-          <Input
-            placeholder='معرف الفرقة'
-            value={bandIdInput}
-            onChange={(e) => setBandIdInput(e.target.value)}
-            onBlur={() => updateFilter('bandId', bandIdInput || undefined)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                updateFilter('bandId', bandIdInput || undefined)
-              }
-            }}
-            className='w-40'
-          />
-
-          <Input
-            placeholder='معرف العميل'
-            value={userIdInput}
-            onChange={(e) => setUserIdInput(e.target.value)}
-            onBlur={() => updateFilter('userId', userIdInput || undefined)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                updateFilter('userId', userIdInput || undefined)
-              }
-            }}
-            className='w-40'
-          />
-
-          {hasFilters && (
-            <Button variant='outline' onClick={clearFilters}>
-              مسح الفلاتر
-            </Button>
-          )}
-        </div>
-
-        <EmptyState
-          icon={SearchX}
-          title={hasFilters ? 'لا توجد نتائج' : 'لا توجد حجوزات'}
-          description={
-            hasFilters
-              ? 'لم يتم العثور على حجوزات تطابق الفلاتر المحددة'
-              : 'لم يتم إنشاء أي حجوزات بعد'
-          }
-        />
-      </div>
-    )
-  }
-
-  const pageCount = Math.ceil(total / limit)
-
-  return (
-    <div className='space-y-4'>
-      {/* Toolbar */}
+  // Toolbar component
+  const renderToolbar = () => (
+    <div className='space-y-2'>
       <div className='flex flex-wrap items-center gap-2'>
         <Select
           value={status || 'all'}
@@ -541,12 +504,63 @@ export function BookingsList() {
           className='w-40'
         />
 
+        <Input
+          type='date'
+          placeholder='من تاريخ'
+          value={fromDateInput}
+          onChange={(e) => {
+            setFromDateInput(e.target.value)
+            updateFilter('fromDate', e.target.value || undefined)
+          }}
+          className='w-40'
+        />
+
+        <Input
+          type='date'
+          placeholder='إلى تاريخ'
+          value={toDateInput}
+          onChange={(e) => {
+            setToDateInput(e.target.value)
+            updateFilter('toDate', e.target.value || undefined)
+          }}
+          className='w-40'
+        />
+
         {hasFilters && (
           <Button variant='outline' onClick={clearFilters}>
             مسح الفلاتر
           </Button>
         )}
       </div>
+      {dateRangeError && (
+        <p className='text-sm text-destructive'>{dateRangeError}</p>
+      )}
+    </div>
+  )
+  
+  if (items.length === 0) {
+    return (
+      <div className='space-y-4'>
+        {renderToolbar()}
+
+        <EmptyState
+          icon={SearchX}
+          title={hasFilters ? 'لا توجد نتائج' : 'لا توجد حجوزات'}
+          description={
+            hasFilters
+              ? 'لم يتم العثور على حجوزات تطابق الفلاتر المحددة'
+              : 'لم يتم إنشاء أي حجوزات بعد'
+          }
+        />
+      </div>
+    )
+  }
+
+  const pageCount = Math.ceil(total / limit)
+
+  return (
+    <div className='space-y-4'>
+      {renderToolbar()}
 
       {/* Table */}
       <div className='rounded-md border'>
@@ -621,7 +635,6 @@ export function BookingsList() {
       {statusDialog && (
         <UpdateStatusDialog
           bookingId={statusDialog.bookingId}
-          currentStatus={statusDialog.currentStatus}
           newStatus={statusDialog.newStatus}
           open={statusDialog.open}
           onOpenChange={(open) =>

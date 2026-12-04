@@ -72,13 +72,19 @@ export function QuoteBookingDialog({
   })
 
   const onSubmit = async (values: QuoteFormValues) => {
-    await quoteMutation.mutateAsync({
-      bookingId,
-      totalPrice: values.totalPrice,
-      depositAmount: values.depositAmount,
-    })
-    form.reset()
-    onOpenChange(false)
+    try {
+      await quoteMutation.mutateAsync({
+        bookingId,
+        totalPrice: values.totalPrice,
+        depositAmount: values.depositAmount,
+      })
+      // Only close and reset on success
+      form.reset()
+      onOpenChange(false)
+    } catch {
+      // Error is already handled by the mutation hook with toast
+      // Keep dialog open so user can retry
+    }
   }
 
   const handleOpenChange = (newOpen: boolean) => {
@@ -94,7 +100,7 @@ export function QuoteBookingDialog({
         <DialogHeader>
           <DialogTitle>تقديم عرض سعر للحجز المخصص</DialogTitle>
           <DialogDescription>
-            قم بإدخال السعر الإجمالي والمبلغ المقدم للحجز. سيتم إشعار العميل بالعرض.
+            قم بإدخال السعر الإجمالي والمبلغ المقدم للحجز.
           </DialogDescription>
         </DialogHeader>
 
