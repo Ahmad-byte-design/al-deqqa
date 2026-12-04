@@ -22,25 +22,41 @@ import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { useQuoteBookingMutation } from '../api/hooks'
 
-// Validation schema
+// Validation schema matching backend DTO
+// Backend accepts: /^\d{1,10}(\.\d{1,2})?$/
 const quoteSchema = z
   .object({
     totalPrice: z
       .string()
       .min(1, 'السعر الإجمالي مطلوب')
-      .regex(/^\d+(\.\d{1,2})?$/, 'يجب أن يكون السعر رقماً صحيحاً بحد أقصى منزلتين عشريتين')
-      .refine((val) => parseFloat(val) > 0, 'السعر يجب أن يكون أكبر من صفر'),
+      .regex(
+        /^\d{1,10}(\.\d{1,2})?$/,
+        'يجب أن يكون السعر رقماً صحيحاً (بحد أقصى 10 أرقام و منزلتين عشريتين)'
+      )
+      .refine((val) => {
+        const num = parseFloat(val)
+        return num > 0
+      }, 'السعر يجب أن يكون أكبر من صفر'),
     depositAmount: z
       .string()
       .min(1, 'المبلغ المقدم مطلوب')
-      .regex(/^\d+(\.\d{1,2})?$/, 'يجب أن يكون المبلغ رقماً صحيحاً بحد أقصى منزلتين عشريتين')
-      .refine((val) => parseFloat(val) >= 0, 'المبلغ المقدم يجب أن يكون صفر أو أكبر'),
+      .regex(
+        /^\d{1,10}(\.\d{1,2})?$/,
+        'يجب أن يكون المبلغ رقماً صحيحاً (بحد أقصى 10 أرقام و منزلتين عشريتين)'
+      )
+      .refine((val) => {
+        const num = parseFloat(val)
+        return num >= 0
+      }, 'المبلغ المقدم يجب أن يكون صفر أو أكبر'),
   })
   .refine(
     (data) => {
-      const total = parseFloat(data.totalPrice)
-      const deposit = parseFloat(data.depositAmount)
-      return deposit <= total
+      // Convert to minor units (cents) to avoid floating-point precision issues
+      // Parse as integers by multiplying by 100
+      const totalCents = Math.round(parseFloat(data.totalPrice) * 100)
+      const depositCents = Math.round(parseFloat(data.depositAmount) * 100)
+      
+      return depositCents <= totalCents
     },
     {
       message: 'المبلغ المقدم يجب أن يكون أقل من أو يساوي السعر الإجمالي',

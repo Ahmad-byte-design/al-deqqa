@@ -160,9 +160,33 @@ export function BookingsList() {
     })
   }, [navigate, limit])
 
-  const copyToClipboard = (text: string, label: string) => {
+  // Validate and update date filter
+  const updateDateFilter = useCallback(
+    (dateType: 'fromDate' | 'toDate', value: string) => {
+      const newFromDate = dateType === 'fromDate' ? value : fromDateInput
+      const newToDate = dateType === 'toDate' ? value : toDateInput
+
+      // If both dates are set, validate the range
+      if (newFromDate && newToDate && newFromDate > newToDate) {
+        // Don't update URL - keep invalid dates local only
+        return
+      }
+
+      // Valid range or one date cleared - update URL
+      updateFilter(dateType, value || undefined)
+    },
+    [fromDateInput, toDateInput, updateFilter]
+  )
+
+  const copyToClipboard = async (text: string, label: string) => {
+    // Check if Clipboard API is available
+    if (!navigator.clipboard) {
+      toast.error('النسخ غير مدعوم في هذا المتصفح')
+      return
+    }
+
     try {
-      navigator.clipboard.writeText(text)
+      await navigator.clipboard.writeText(text)
       toast.success(`تم نسخ ${label}`)
     } catch {
       toast.error('فشل نسخ النص')
@@ -170,9 +194,14 @@ export function BookingsList() {
   }
 
   // Check if a custom booking has a valid quote
+  // LIMITATION: The backend list endpoint doesn't provide an explicit "hasQuote" flag.
+  // We infer quote existence from totalPrice > 0 and depositAmount >= 0.
+  // This assumes:
+  // - New custom bookings are created with totalPrice=0 and depositAmount=0
+  // - After quoting, backend sets both values to the quoted amounts
+  // If the backend behavior differs, this check may produce false positives/negatives.
   const hasValidQuote = (booking: Booking): boolean => {
-    // A custom booking has a quote if totalPrice and depositAmount are set
-    // Backend sets these when quote is submitted
+    // For safety, only allow confirmation if totalPrice is explicitly set
     return booking.totalPrice > 0 && booking.depositAmount >= 0
   }
 
@@ -510,7 +539,7 @@ export function BookingsList() {
           value={fromDateInput}
           onChange={(e) => {
             setFromDateInput(e.target.value)
-            updateFilter('fromDate', e.target.value || undefined)
+            updateDateFilter('fromDate', e.target.value)
           }}
           className='w-40'
         />
@@ -521,7 +550,7 @@ export function BookingsList() {
           value={toDateInput}
           onChange={(e) => {
             setToDateInput(e.target.value)
-            updateFilter('toDate', e.target.value || undefined)
+            updateDateFilter('toDate', e.target.value)
           }}
           className='w-40'
         />
