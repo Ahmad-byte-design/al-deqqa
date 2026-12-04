@@ -1,4 +1,4 @@
-import type { Paginated } from '@/types'
+import type { AdminUser, Paginated } from '@/types'
 
 // Booking types for dashboard
 export enum BookingStatus {
@@ -24,12 +24,7 @@ export interface DashboardBooking {
 export type PaginatedBookings = Paginated<DashboardBooking>
 
 // User types for dashboard
-export interface DashboardUser {
-  id: string
-  fullName: string
-  phone: string
-  role: string
-}
+export type DashboardUser = AdminUser
 
 export type PaginatedUsers = Paginated<DashboardUser>
 

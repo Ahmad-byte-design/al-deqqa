@@ -9,6 +9,12 @@ export interface User {
   role: Role
 }
 
+export interface AdminUser extends User {
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+}
+
 export interface TokenPair {
   accessToken: string
   refreshToken: string
