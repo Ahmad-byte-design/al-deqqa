@@ -1,10 +1,7 @@
 import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { toast } from 'sonner'
 import { useMeQuery } from '@/features/auth/hooks/use-me-query'
-import { useUpdateProfileMutation } from '@/features/auth/hooks/use-update-profile-mutation'
-import { Button } from '@/components/ui/button'
 import {
   Form,
   FormControl,
@@ -15,6 +12,8 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
+import { Alert, AlertDescription } from '@/components/ui/alert'
+import { InfoIcon } from 'lucide-react'
 
 const profileFormSchema = z.object({
   fullName: z
@@ -28,7 +27,6 @@ type ProfileFormValues = z.infer<typeof profileFormSchema>
 
 export function ProfileForm() {
   const { data: user, isLoading } = useMeQuery()
-  const updateProfile = useUpdateProfileMutation()
 
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
@@ -39,19 +37,6 @@ export function ProfileForm() {
         }
       : undefined,
   })
-
-  function onSubmit(data: ProfileFormValues) {
-    updateProfile.mutate(
-      {
-        fullName: data.fullName,
-      },
-      {
-        onSuccess: () => {
-          toast.success('تم حفظ التغييرات')
-        },
-      }
-    )
-  }
 
   if (isLoading) {
     return (
@@ -75,7 +60,13 @@ export function ProfileForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className='space-y-6'>
+      <form className='space-y-6'>
+        <Alert>
+          <InfoIcon className='h-4 w-4' />
+          <AlertDescription>
+            معلومات الملف الشخصي للعرض فقط. تحديث الملف الشخصي غير متاح حالياً.
+          </AlertDescription>
+        </Alert>
         <FormField
           control={form.control}
           name='fullName'
@@ -83,7 +74,7 @@ export function ProfileForm() {
             <FormItem>
               <FormLabel>الاسم الكامل</FormLabel>
               <FormControl>
-                <Input {...field} />
+                <Input {...field} disabled />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -102,9 +93,6 @@ export function ProfileForm() {
             </FormItem>
           )}
         />
-        <Button type='submit' disabled={updateProfile.isPending}>
-          حفظ التغييرات
-        </Button>
       </form>
     </Form>
   )

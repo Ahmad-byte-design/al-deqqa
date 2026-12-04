@@ -24,15 +24,21 @@ const formSchema = z.object({
   phone: z
     .string()
     .min(1, 'الرجاء إدخال رقم الهاتف')
-    .regex(/^[+]?[0-9]{8,}$/, 'الرجاء إدخال رقم هاتف صحيح'),
-  password: z.string().min(1, 'الرجاء إدخال كلمة المرور'),
+    .max(30, 'رقم الهاتف يجب ألا يتجاوز 30 حرفاً'),
+  password: z
+    .string()
+    .min(8, 'كلمة المرور يجب أن تكون 8 أحرف على الأقل'),
 })
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLFormElement> {
   redirectTo?: string
 }
 
-export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
+export function UserAuthForm({
+  className,
+  redirectTo,
+  ...props
+}: UserAuthFormProps) {
   const navigate = useNavigate()
   const search = useSearch({ from: '/(auth)/sign-in' })
   const loginMutation = useLoginMutation()
@@ -50,7 +56,9 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
       await loginMutation.mutateAsync(data)
 
       // Navigate to redirect or home
-      const redirectPath = sanitizeRedirect(search.redirect)
+      // Priority: explicit prop > router search param > default home
+      const targetRedirect = redirectTo ?? search.redirect
+      const redirectPath = sanitizeRedirect(targetRedirect)
       navigate({ to: redirectPath })
     } catch (error) {
       const message = getErrorMessage(error)
@@ -75,7 +83,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
                 <Input
                   type='tel'
                   dir='ltr'
-                  placeholder='+966xxxxxxxxx'
+                  placeholder='0501234567'
                   {...field}
                 />
               </FormControl>
