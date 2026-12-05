@@ -21,10 +21,12 @@ const circleToneClasses: Record<StepTone, string> = {
 
 interface BookingSuccessContentProps {
   reference?: string
+  total?: string
 }
 
 export function BookingSuccessContent({
   reference,
+  total,
 }: BookingSuccessContentProps) {
   const { t } = useTranslation('common')
 
@@ -50,7 +52,12 @@ export function BookingSuccessContent({
           <p className="max-w-[492px] font-cairo text-[13px] leading-[26px] text-[#80979F] sm:leading-[30px]">
             {t('bandDetails.success.description')}
           </p>
-          {reference ? (
+          {reference && total ? (
+            <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-full border border-[#D8ECE9] bg-[#EDF8F6] px-5 py-2 text-[12px] text-[#277C7A] sm:text-[13px]">
+              <span>{reference}</span>
+              <span>{total}</span>
+            </div>
+          ) : reference ? (
             <p className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#244B59]">
               {reference}
             </p>
