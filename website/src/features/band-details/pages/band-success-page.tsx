@@ -1,11 +1,18 @@
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Check, FileSearch } from 'lucide-react'
 import { PUBLIC_ROUTES } from '@/app/router/routes'
+import { apiNumber } from '@/shared/api'
 import { AppImage } from '@/shared/components/app-image'
 import { NotFoundPage } from '@/shared/components/feedback/not-found-page'
+import { useBookingDetail } from '@/shared/hooks/use-booking-detail'
+import { formatBookingReference } from '@/shared/lib/booking'
 import { BandDetailError, BandDetailLoading } from '../components/band-detail-status'
 import { useBandDetailResult } from '../hooks/use-band-detail'
+
+interface SuccessLocationState {
+  bookingId?: string
+}
 
 const nextSteps = [
   { id: 'submit', icon: Check, tone: 'complete' },
@@ -25,8 +32,13 @@ const circleToneClasses: Record<StepTone, string> = {
 /** Post-submit confirmation for the band booking wizard. */
 export function BandSuccessPage() {
   const { bandId } = useParams<{ bandId: string }>()
-  const { t } = useTranslation('common')
+  const location = useLocation()
+  const { i18n, t } = useTranslation('common')
   const { detail, isError, isLoading, refetch } = useBandDetailResult(bandId)
+  const bookingId = (location.state as SuccessLocationState | null)?.bookingId
+  const { data: booking } = useBookingDetail(bookingId)
+  const locale = i18n.language?.toLowerCase().startsWith('ar') ? 'ar-EG' : 'en-US'
+  const totalPrice = apiNumber(booking?.totalPrice)
 
   if (isLoading) {
     return <BandDetailLoading />
@@ -62,6 +74,25 @@ export function BandSuccessPage() {
           <p className="max-w-[492px] font-cairo text-[13px] leading-[26px] text-[#80979F] sm:leading-[30px]">
             {t('bandDetails.success.description')}
           </p>
+
+          {booking ? (
+            <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 rounded-full border border-[#D8ECE9] bg-[#EDF8F6] px-5 py-2 text-[12px] text-[#277C7A] sm:text-[13px]">
+              <span>
+                {t('bandDetails.success.reference')}:{' '}
+                <strong className="font-bold tracking-[0.04em]">
+                  {formatBookingReference(booking.id)}
+                </strong>
+              </span>
+              {totalPrice !== null ? (
+                <span>
+                  {t('bandDetails.success.total')}:{' '}
+                  <strong className="font-bold">
+                    ${new Intl.NumberFormat(locale).format(totalPrice)}
+                  </strong>
+                </span>
+              ) : null}
+            </div>
+          ) : null}
         </div>
 
         <section

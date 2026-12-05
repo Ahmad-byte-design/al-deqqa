@@ -113,60 +113,6 @@ export interface ApiPerformance {
   style?: ApiThemeStyle | null
 }
 
-export type ApiBookingStatus =
-  | 'pending'
-  | 'confirmed'
-  | 'rejected'
-  | 'cancelled'
-  | 'completed'
-
-export interface ApiBooking {
-  id: string
-  userId: string
-  bandId: string
-  packageId?: string | null
-  eventTypeId: string
-  status: ApiBookingStatus
-  bookingType: 'package' | 'custom'
-  eventDate: string
-  startTime: string
-  endTime?: string | null
-  guestCount: number
-  durationMinutes?: number | null
-  venueType: string
-  venueAddress: string
-  totalPrice: string
-  depositAmount: string
-  specialRequest?: string | null
-  extraSongRequest?: string | null
-  createdAt: string
-  updatedAt: string
-}
-
-export interface ApiPaginated<T> {
-  items: T[]
-  total: number
-  page: number
-  limit: number
-}
-
-export interface CreateBookingPayload {
-  bookingType: 'package' | 'custom'
-  bandId: string
-  eventTypeId: string
-  eventDate: string
-  startTime: string
-  guestCount: number
-  venueType: string
-  venueAddress: string
-  durationMinutes?: number
-  packageId?: string
-  specialRequest?: string
-  extraSongRequest?: string
-  songIds?: string[]
-  addons?: { addonId: string; quantity: number }[]
-}
-
 const ABSOLUTE_URL_PATTERN = /^https?:\/\//i
 
 /**
@@ -215,47 +161,39 @@ export async function fetchBand(
   }
 }
 
-export async function fetchEventTypes(): Promise<ApiEventType[]> {
-  const { data } = await apiClient.get<ApiEventType[]>('/event-types')
+export async function fetchEventTypes(
+  signal?: AbortSignal,
+): Promise<ApiEventType[]> {
+  const { data } = await apiClient.get<ApiEventType[]>('/event-types', {
+    signal,
+  })
   return Array.isArray(data) ? data : []
 }
 
-export async function fetchThemes(): Promise<ApiTheme[]> {
-  const { data } = await apiClient.get<ApiTheme[]>('/event-customization/themes')
+export async function fetchThemes(signal?: AbortSignal): Promise<ApiTheme[]> {
+  const { data } = await apiClient.get<ApiTheme[]>(
+    '/event-customization/themes',
+    { signal },
+  )
   return Array.isArray(data) ? data : []
 }
 
-export async function fetchPerformances(): Promise<ApiPerformance[]> {
+export async function fetchPerformances(
+  signal?: AbortSignal,
+): Promise<ApiPerformance[]> {
   const { data } = await apiClient.get<ApiPerformance[]>(
     '/event-customization/performances',
+    { signal },
   )
   return Array.isArray(data) ? data : []
 }
 
-export async function fetchMyBookings(): Promise<ApiBooking[]> {
-  const { data } = await apiClient.get<ApiPaginated<ApiBooking>>('/bookings/me')
-  return Array.isArray(data?.items) ? data.items : []
-}
-
-export async function fetchBookingStatuses(): Promise<string[]> {
+export async function fetchBookingStatuses(
+  signal?: AbortSignal,
+): Promise<string[]> {
   const { data } = await apiClient.get<{ id: string; name: string }[]>(
     '/booking-statuses',
+    { signal },
   )
   return Array.isArray(data) ? data.map((status) => status.name) : []
-}
-
-export async function createBooking(payload: CreateBookingPayload): Promise<ApiBooking> {
-  const { data } = await apiClient.post<ApiBooking>('/bookings', payload)
-  return data
-}
-
-export async function cancelBooking(bookingId: string): Promise<void> {
-  await apiClient.post(`/bookings/${encodeURIComponent(bookingId)}/cancel`)
-}
-
-export async function confirmBooking(bookingId: string): Promise<void> {
-  await apiClient.patch(
-    `/admin/bookings/${encodeURIComponent(bookingId)}/status`,
-    { status: 'confirmed' },
-  )
 }

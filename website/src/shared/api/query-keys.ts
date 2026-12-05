@@ -11,6 +11,19 @@ export const bandKeys = {
   detail: (bandId: string) => [...bandKeys.details(), bandId] as const,
 }
 
+/**
+ * Booking caches are split by list query and by id so a cancel/create can
+ * refresh the reservations page and any open detail view together.
+ */
+export const bookingKeys = {
+  all: ['bookings'] as const,
+  lists: () => [...bookingKeys.all, 'list'] as const,
+  list: (query: object = {}) => [...bookingKeys.lists(), query] as const,
+  details: () => [...bookingKeys.all, 'detail'] as const,
+  detail: (bookingId: string) =>
+    [...bookingKeys.details(), bookingId] as const,
+}
+
 export const catalogKeys = {
   eventTypes: ['catalog', 'event-types'] as const,
   themes: ['catalog', 'themes'] as const,

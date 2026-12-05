@@ -511,6 +511,8 @@
     "subtitle": "Track your requests and finish booking your special moments",
     "empty": "There are no bookings in this category.",
     "browse": "Browse packages",
+    "loadError": "We could not load your bookings. Please try again.",
+    "retry": "Try again",
     "sampleNotice": "These bookings are design samples. Confirm and cancel actions are not connected to a booking service yet.",
     "tabs": {
       "label": "Filter bookings",
@@ -535,7 +537,8 @@
       "cancel": "Cancel request",
       "confirm": "Confirm booking",
       "confirmNotice": "Confirming a booking is not connected to a booking service yet.",
-      "cancelNotice": "Cancelling a request is not connected to a booking service yet."
+      "cancelNotice": "Cancelling a request is not connected to a booking service yet.",
+      "cancelSuccess": "Your request was cancelled."
     },
     "details": {
       "open": "Open booking details",
@@ -772,12 +775,14 @@
       "title": "Occasion details",
       "description": "Set the occasion's date and place so we can prepare the right show.",
       "edit": "Edit",
+      "eventTypeError": "We could not load the event types. Please try again.",
       "schedule": {
         "title": "Occasion schedule",
         "description": "Choose a suitable date and time",
         "time": "Time",
         "day": "Day",
-        "date": "Date"
+        "date": "Date",
+        "guests": "Number of guests"
       },
       "place": {
         "title": "Occasion location",
@@ -852,6 +857,8 @@
       "eyebrow": "Your celebration has begun!",
       "title": "Your request was sent successfully!",
       "description": "Your request is now under review. The Al-Daqqa team will review its details and notify you when its status changes. The booking is not confirmed and no deposit has been paid yet.",
+      "reference": "Booking reference",
+      "total": "Total",
       "stepsTitle": "What happens next?",
       "stepsLabel": "Next steps",
       "steps": {

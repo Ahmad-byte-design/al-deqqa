@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { getBandSuccessRoute } from '@/app/router/routes'
 import { Reveal } from '@/shared/components/motion'
 import { NotFoundPage } from '@/shared/components/feedback/not-found-page'
+import { isApiError } from '@/shared/api'
 import { useAuthStore } from '@/features/auth/store/auth-store'
 import { useEventTypes } from '@/shared/hooks/use-event-types'
 import {
@@ -58,6 +59,7 @@ export function BandOccasionPage() {
   )
   const [address, setAddress] = useState(t('bandDetails.occasion.defaults.address'))
   const [area, setArea] = useState(t('bandDetails.occasion.defaults.area'))
+  const [guestCount, setGuestCount] = useState('100')
   const [confirmOpen, setConfirmOpen] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
 
@@ -92,11 +94,17 @@ export function BandOccasionPage() {
     setSubmitError(null)
     setOccasionDraft({ address, area, dateId, dayId, outdoorPlace, placeType, timeId })
 
-    // Real backend booking only when authenticated and the catalog record is live.
-    const canSubmitBooking = isAuthenticated && Boolean(detail.backendId && selectedEventType)
-    if (!canSubmitBooking) {
+    // Signed-in visitors booking a live backend band go through the API.
+    // Local fallback content stays a demo and keeps its original success flow.
+    if (!isAuthenticated || !detail.backendId) {
       setConfirmOpen(false)
       navigate(getBandSuccessRoute(detail.id))
+      return
+    }
+
+    if (!selectedEventType) {
+      setConfirmOpen(false)
+      setSubmitError(t('bandDetails.occasion.eventTypeError'))
       return
     }
 
@@ -108,14 +116,18 @@ export function BandOccasionPage() {
       .filter((addon) => addon.apiId && draft.selectedAddonIds.includes(addon.id))
       .map((addon) => ({ addonId: addon.apiId as string, quantity: 1 }))
 
+    const parsedGuests = Number.parseInt(guestCount, 10)
+    const guestCountValue =
+      Number.isFinite(parsedGuests) && parsedGuests > 0 ? parsedGuests : 1
+
     try {
-      await createBooking.mutateAsync({
+      const booking = await createBooking.mutateAsync({
         bookingType: 'custom',
-        bandId: detail.backendId as string,
-        eventTypeId: selectedEventType!.id,
+        bandId: detail.backendId,
+        eventTypeId: selectedEventType.id,
         eventDate: DATE_TO_ISO[dateId] ?? '2027-02-15',
         startTime: TIME_TO_24H[timeId] ?? '20:00',
-        guestCount: 1,
+        guestCount: guestCountValue,
         durationMinutes: 120,
         venueType: placeType,
         venueAddress: venueAddress || address,
@@ -124,11 +136,14 @@ export function BandOccasionPage() {
         songIds: selectedSongIds.length > 0 ? selectedSongIds : undefined,
         addons: selectedAddons.length > 0 ? selectedAddons : undefined,
       })
+
       draft.reset()
       setConfirmOpen(false)
-      navigate(getBandSuccessRoute(detail.id))
-    } catch {
-      setSubmitError(t('errors.generic'))
+      navigate(getBandSuccessRoute(detail.id), {
+        state: { bookingId: booking.id },
+      })
+    } catch (error: unknown) {
+      setSubmitError(isApiError(error) ? error.message : t('errors.generic'))
     }
   }
 
@@ -196,7 +211,7 @@ export function BandOccasionPage() {
               <section className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-start shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-8">
                 <h3 className="text-lg font-medium text-[#153844]">{t('bandDetails.occasion.schedule.title')}</h3>
                 <p className="mt-1 text-sm text-[#6D858E]">{t('bandDetails.occasion.schedule.description')}</p>
-                <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   <label className="block">
                     <span className="mb-2 block text-sm text-[#52717F]">{t('bandDetails.occasion.schedule.time')}</span>
                     <select
@@ -235,6 +250,19 @@ export function BandOccasionPage() {
                         <option key={option.id} value={option.id}>{t(option.labelKey)}</option>
                       ))}
                     </select>
+                  </label>
+                  <label className="block">
+                    <span className="mb-2 block text-sm text-[#52717F]">{t('bandDetails.occasion.schedule.guests')}</span>
+                    <input
+                      aria-label={t('bandDetails.occasion.schedule.guests')}
+                      className="h-11 w-full rounded-[10px] border border-[#DFE7E9] bg-white px-3 text-sm text-[#153844] outline-none focus:border-[#1AA7A1]"
+                      inputMode="numeric"
+                      min={1}
+                      onChange={(e) => setGuestCount(e.target.value)}
+                      step={1}
+                      type="number"
+                      value={guestCount}
+                    />
                   </label>
                 </div>
               </section>

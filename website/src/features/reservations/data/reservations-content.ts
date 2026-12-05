@@ -21,6 +21,8 @@ export interface Reservation {
   }
   locationKey: string
   location?: string
+  /** Backend bookings provide the deposit; local fallback derives it from price. */
+  deposit?: number
   /** Design price is already the final total, so the deposit is derived from it. */
   price: number
   reasonKey?: string
@@ -120,11 +122,15 @@ export function getVisibleReservations(
   return reservations.filter((reservation) => reservation.status === filter)
 }
 
-export function getReservationDeposit(price: number): {
+export function getReservationDeposit(
+  price: number,
+  backendDeposit?: number,
+): {
   deposit: number
   remaining: number
 } {
-  const deposit = Math.round((price * RESERVATION_DEPOSIT_PERCENT) / 100)
+  const deposit =
+    backendDeposit ?? Math.round((price * RESERVATION_DEPOSIT_PERCENT) / 100)
 
-  return { deposit, remaining: price - deposit }
+  return { deposit, remaining: Math.max(0, price - deposit) }
 }

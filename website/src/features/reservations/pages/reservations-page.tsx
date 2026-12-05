@@ -22,7 +22,12 @@ export function ReservationsPage() {
   const { t } = useTranslation('common')
   const [activeFilter, setActiveFilter] = useState<ReservationFilter>('all')
   const [notice, setNotice] = useState<ActionNotice | null>(null)
-  const { data: reservations = [], isLoading } = useReservations()
+  const {
+    data: reservations = [],
+    isError,
+    isLoading,
+    refetch,
+  } = useReservations()
   const cancelReservation = useCancelReservationMutation()
 
   const visibleReservations = useMemo(() => {
@@ -86,7 +91,22 @@ export function ReservationsPage() {
         </Reveal>
 
         <div className="mt-6 space-y-6" id="reservations-list">
-          {isLoading ? (
+          {isError ? (
+            <div className="rounded-[20px] border border-[#E4EBE9] bg-white/[0.92] p-8 text-start shadow-[0_8px_24px_rgba(24,63,73,0.043)]">
+              <p className="text-[15px] leading-7 text-[#84999E]">
+                {t('reservations.loadError')}
+              </p>
+              <button
+                className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full bg-[#1AA7A1] px-6 text-sm font-bold text-white transition-colors hover:bg-[#17938e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1AA7A1]"
+                onClick={() => {
+                  void refetch()
+                }}
+                type="button"
+              >
+                {t('reservations.retry')}
+              </button>
+            </div>
+          ) : isLoading ? (
             <div className="rounded-[20px] border border-[#E4EBE9] bg-white/[0.92] p-8 text-start shadow-[0_8px_24px_rgba(24,63,73,0.043)]">
               <p className="text-[15px] leading-7 text-[#84999E]">{t('common.loading')}</p>
             </div>

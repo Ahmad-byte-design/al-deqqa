@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CalendarDays, Check, ChevronDown, Clock, MapPin } from 'lucide-react'
 import { AppImage } from '@/shared/components/app-image'
+import { formatBookingDate } from '@/shared/lib/booking'
 import {
   getReservationDeposit,
   type Reservation,
@@ -46,11 +47,17 @@ export function ReservationCard({
   onAction,
   reservation,
 }: ReservationCardProps) {
-  const { t } = useTranslation('common')
+  const { i18n, t } = useTranslation('common')
   const [detailsOpen, setDetailsOpen] = useState(false)
+  const locale = i18n.language?.toLowerCase().startsWith('ar')
+    ? 'ar-EG'
+    : 'en-US'
 
   const { status } = reservation
-  const { deposit, remaining } = getReservationDeposit(reservation.price)
+  const { deposit, remaining } = getReservationDeposit(
+    reservation.price,
+    reservation.deposit,
+  )
   const displayPrice = formatPrice(reservation.price)
   const detailsId = `reservation-details-${reservation.id}`
 
@@ -113,7 +120,9 @@ export function ReservationCard({
             <Clock aria-hidden="true" className="shrink-0 text-[#1FB3AE]" size={18} strokeWidth={1.5} />
           </span>
           <span className="inline-flex items-center gap-1.5">
-            {reservation.date ?? t(reservation.dateKey)}
+            {reservation.date
+              ? formatBookingDate(reservation.date, locale)
+              : t(reservation.dateKey)}
             <CalendarDays
               aria-hidden="true"
               className="shrink-0 text-[#1FB3AE]"
