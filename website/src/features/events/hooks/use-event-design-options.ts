@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { fetchEventTypes, fetchThemes } from '@/shared/api'
+import { catalogKeys, fetchEventTypes, fetchThemes } from '@/shared/api'
 import { useAuthStore } from '@/features/auth/store/auth-store'
 import { localizedBackendText } from '@/shared/lib/localized-text'
 import {
@@ -48,14 +48,14 @@ export function useEventDesignOptions() {
   const isAuthenticated = useAuthStore((state) => Boolean(state.accessToken))
 
   const themesQuery = useQuery({
-    queryKey: ['catalog', 'themes'],
-    queryFn: fetchThemes,
+    queryKey: catalogKeys.themes,
+    queryFn: ({ signal }) => fetchThemes(signal),
     staleTime: 5 * 60_000,
   })
 
   const eventTypesQuery = useQuery({
-    queryKey: ['catalog', 'event-types'],
-    queryFn: fetchEventTypes,
+    queryKey: catalogKeys.eventTypes,
+    queryFn: ({ signal }) => fetchEventTypes(signal),
     enabled: isAuthenticated,
     staleTime: 5 * 60_000,
   })

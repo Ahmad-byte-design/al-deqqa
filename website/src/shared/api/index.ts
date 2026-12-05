@@ -1,16 +1,34 @@
 export { apiClient } from './axios'
 export { ApiError, getApiErrorMessage, isApiError } from './api-error'
 export type { ApiErrorPayload } from './api-error'
+export { bandKeys, bookingKeys, catalogKeys } from './query-keys'
 export {
-  apiNumber,
   cancelBooking,
   confirmBooking,
   createBooking,
+  fetchBooking,
+  fetchMyBookings,
+} from './bookings.api'
+export type {
+  ApiBooking,
+  ApiBookingAddonRecord,
+  ApiBookingListQuery,
+  ApiBookingPayment,
+  ApiBookingSongRecord,
+  ApiBookingStatus,
+  ApiBookingType,
+  ApiPaginated,
+  ApiPaymentStatus,
+  ApiPaymentType,
+  CreateBookingAddonPayload,
+  CreateBookingPayload,
+} from './bookings.api'
+export {
+  apiNumber,
   fetchBand,
   fetchBands,
   fetchBookingStatuses,
   fetchEventTypes,
-  fetchMyBookings,
   fetchPerformances,
   fetchThemes,
   resolveApiMediaUrl,
@@ -18,17 +36,15 @@ export {
 export type {
   ApiBand,
   ApiBandAddon,
+  ApiBandContact,
   ApiBandMedia,
   ApiBandPackage,
   ApiBandProperties,
   ApiBandSong,
-  ApiBooking,
-  ApiBookingStatus,
   ApiEventType,
-  ApiPaginated,
+  ApiLookup,
   ApiPerformance,
   ApiPerformanceType,
   ApiTheme,
   ApiThemeStyle,
-  CreateBookingPayload,
 } from './catalog.api'

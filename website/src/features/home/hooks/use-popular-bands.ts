@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '@/features/auth/store/auth-store'
+import { bandKeys } from '@/shared/api'
 import {
   fetchBands,
   resolveBandMediaUrl,
@@ -22,8 +23,8 @@ function formatRating(value: number | null | undefined): string | null {
  * Prices come back as decimal strings such as "350.00". Keep Latin digits so
  * the amount matches the existing `$` price treatment in both locales.
  */
-function formatPrice(value: string | null | undefined): string | null {
-  if (!value) return null
+function formatPrice(value: string | number | null | undefined): string | null {
+  if (value === null || value === undefined || value === '') return null
 
   const amount = Number(value)
   if (!Number.isFinite(amount)) return null
@@ -41,8 +42,8 @@ export function usePopularBands(): PopularBandItem[] {
   const isAuthenticated = useAuthStore((state) => Boolean(state.accessToken))
 
   const { data } = useQuery({
-    queryKey: ['home', 'popular-bands', isAuthenticated],
-    queryFn: fetchBands,
+    queryKey: bandKeys.list(),
+    queryFn: ({ signal }) => fetchBands(signal),
     // The endpoint is bearer-protected today; do not fire a doomed anonymous
     // request from the public home page. Remove this guard once `/bands` is
     // exposed publicly (or point this at a public home endpoint).

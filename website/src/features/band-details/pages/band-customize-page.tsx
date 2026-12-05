@@ -6,9 +6,13 @@ import { NotFoundPage } from '@/shared/components/feedback/not-found-page'
 import { getBandOccasionRoute } from '@/app/router/routes'
 import { CUSTOMIZE_DEDICATION_MAX_LENGTH } from '../data/band-customize-content'
 import { useBandCustomizeData } from '../hooks/use-band-customize-data'
-import { useBandDetail } from '../hooks/use-band-detail'
+import { useBandDetailResult } from '../hooks/use-band-detail'
 import { useBookingDraftStore } from '../store/booking-draft-store'
 import { BandAddonsSection } from '../components/band-addons-section'
+import {
+  BandDetailError,
+  BandDetailLoading,
+} from '../components/band-detail-status'
 import { BandCustomizeHero } from '../components/band-customize-hero'
 import { BandCustomizeSummary } from '../components/band-customize-summary'
 import { BandNextCta } from '../components/band-next-cta'
@@ -19,19 +23,38 @@ import { BandStepper } from '../components/band-stepper'
 export function BandCustomizePage() {
   const { bandId } = useParams<{ bandId: string }>()
   const { t } = useTranslation('common')
-  const detail = useBandDetail(bandId)
+  const { detail, isError, isLoading, refetch } = useBandDetailResult(bandId)
   const { addons, songs } = useBandCustomizeData(detail)
   const setCustomizeDraft = useBookingDraftStore((state) => state.setCustomize)
-  const [selectedSongIds, setSelectedSongIds] = useState<Set<string>>(
-    () => new Set(['ya-sham', 'dabke-shamiya']),
-  )
+  const [songSelection, setSongSelection] = useState<Set<string> | null>(null)
   const [playingSongId, setPlayingSongId] = useState<string | null>(null)
   const [customAudioName, setCustomAudioName] = useState<string | null>(null)
   const [customAudioUrl, setCustomAudioUrl] = useState<string | null>(null)
   const [dedication, setDedication] = useState('')
-  const [selectedAddonIds, setSelectedAddonIds] = useState<Set<string>>(
-    () => new Set(['stage-lighting']),
+  const [addonSelection, setAddonSelection] = useState<Set<string> | null>(null)
+
+  const hasApiSongs = (detail?.apiSongs?.length ?? 0) > 0
+  const hasApiAddons = (detail?.apiAddons?.length ?? 0) > 0
+
+  // Backend ids differ from the design ids, so derive the initial selection
+  // from whichever list is actually rendered. A user toggle then takes over.
+  const defaultSongIds = useMemo(
+    () =>
+      hasApiSongs
+        ? new Set(songs.slice(0, 2).map((song) => song.id))
+        : new Set(['ya-sham', 'dabke-shamiya']),
+    [hasApiSongs, songs],
   )
+  const defaultAddonIds = useMemo(
+    () =>
+      hasApiAddons
+        ? new Set(addons.slice(0, 1).map((addon) => addon.id))
+        : new Set(['stage-lighting']),
+    [addons, hasApiAddons],
+  )
+
+  const selectedSongIds = songSelection ?? defaultSongIds
+  const selectedAddonIds = addonSelection ?? defaultAddonIds
 
   useEffect(() => {
     setCustomizeDraft({
@@ -59,13 +82,21 @@ export function BandCustomizePage() {
     [addons, selectedAddonIds],
   )
 
+  if (isLoading) {
+    return <BandDetailLoading />
+  }
+
+  if (isError) {
+    return <BandDetailError onRetry={refetch} />
+  }
+
   if (!detail) {
     return <NotFoundPage />
   }
 
   const toggleSong = (id: string) => {
-    setSelectedSongIds((current) => {
-      const next = new Set(current)
+    setSongSelection((current) => {
+      const next = new Set(current ?? defaultSongIds)
       if (next.has(id)) next.delete(id)
       else next.add(id)
       return next
@@ -73,8 +104,8 @@ export function BandCustomizePage() {
   }
 
   const toggleAddon = (id: string) => {
-    setSelectedAddonIds((current) => {
-      const next = new Set(current)
+    setAddonSelection((current) => {
+      const next = new Set(current ?? defaultAddonIds)
       if (next.has(id)) next.delete(id)
       else next.add(id)
       return next

@@ -1,15 +1,15 @@
 import { useQuery } from '@tanstack/react-query'
 import { useAuthStore } from '@/features/auth/store/auth-store'
-import { fetchEventTypes } from '@/shared/api'
+import { catalogKeys, fetchEventTypes } from '@/shared/api'
 import type { ApiEventType } from '@/shared/api'
 
-/** `GET /event-types` is bearer-protected; fall back to an empty list. */
+/** `GET /event-types` is bearer-protected; anonymous visitors get no options. */
 export function useEventTypes(): ApiEventType[] {
   const isAuthenticated = useAuthStore((state) => Boolean(state.accessToken))
 
   const { data } = useQuery({
-    queryKey: ['catalog', 'event-types'],
-    queryFn: fetchEventTypes,
+    queryKey: catalogKeys.eventTypes,
+    queryFn: ({ signal }) => fetchEventTypes(signal),
     enabled: isAuthenticated,
     staleTime: 5 * 60_000,
   })

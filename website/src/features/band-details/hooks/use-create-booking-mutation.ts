@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { createBooking } from '@/shared/api'
+import { bookingKeys, createBooking } from '@/shared/api'
 import type { CreateBookingPayload } from '@/shared/api'
 
 export function useCreateBookingMutation() {
@@ -7,8 +7,11 @@ export function useCreateBookingMutation() {
 
   return useMutation({
     mutationFn: (payload: CreateBookingPayload) => createBooking(payload),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: ['bookings'] })
+    onSuccess: (booking) => {
+      // Seed the detail cache from the create response, then refresh the
+      // reservations list so the new booking appears immediately.
+      queryClient.setQueryData(bookingKeys.detail(booking.id), booking)
+      void queryClient.invalidateQueries({ queryKey: bookingKeys.lists() })
     },
   })
 }

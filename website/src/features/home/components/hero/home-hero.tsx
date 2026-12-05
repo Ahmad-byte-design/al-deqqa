@@ -1,24 +1,32 @@
-import { motion } from 'motion/react'
-import { useNavigate } from 'react-router'
-import { useTranslation } from 'react-i18next'
-import { AppImage } from '@/shared/components/app-image'
-import { Button } from '@/shared/components/button'
-import { PUBLIC_ROUTES } from '@/app/router/routes'
+import { motion } from "motion/react";
+import { useNavigate } from "react-router";
+import { useTranslation } from "react-i18next";
+import { AppImage } from "@/shared/components/app-image";
+import { Button } from "@/shared/components/button";
+import { PUBLIC_ROUTES } from "@/app/router/routes";
 
-const smoothEase: [number, number, number, number] = [0.22, 1, 0.36, 1]
+const smoothEase: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-/** Centred, full-bleed hero from the Figma home frame (node 3:3). */
+const HERO_GENRES = [
+  { id: "african", iconSrc: "/images/home/hero/genres/african.svg" },
+  { id: "european", iconSrc: "/images/home/hero/genres/european.svg" },
+  { id: "latin", iconSrc: "/images/home/hero/genres/latin.svg" },
+  { id: "asian", iconSrc: "/images/home/hero/genres/asian.svg" },
+  { id: "arab", iconSrc: "/images/home/hero/genres/arab.svg" },
+] as const;
+
+/** Full-bleed hero with right-aligned copy from the Figma home frame. */
 export function HomeHero() {
-  const { t } = useTranslation('common')
-  const navigate = useNavigate()
+  const { t } = useTranslation("common");
+  const navigate = useNavigate();
 
   return (
     <section
       aria-labelledby="home-hero-title"
-      className="relative isolate flex min-h-[560px] w-full items-center justify-center overflow-hidden bg-[#032c34] px-4 pb-20 pt-28 sm:min-h-[640px] sm:px-6 lg:min-h-[720px] lg:pb-28 lg:pt-32"
+      className="relative isolate w-full overflow-hidden bg-[#032c34]"
     >
       <AppImage
-        alt={t('home.hero.imageAlt')}
+        alt={t("home.hero.imageAlt")}
         className="absolute inset-0 -z-20 size-full object-cover"
         height={936}
         loading="eager"
@@ -26,50 +34,100 @@ export function HomeHero() {
         width={1680}
       />
 
-      {/* Even tint keeps the copy legible, then fades into the dark frame bottom. */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[#032c34]/55"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-b from-[#032c34]/10 via-[#032c34]/25 to-[#032c34]"
-      />
+      <div className="relative mx-auto flex min-h-[560px] w-full max-w-[1440px] items-center justify-center px-4 pb-16 pt-28 sm:min-h-[640px] sm:px-6 lg:min-h-[662px] lg:px-8 lg:pb-20 lg:pt-32 xl:items-start xl:justify-start xl:px-[105px] xl:pb-0 xl:pt-[177px]">
+        <motion.div
+          className="flex w-full max-w-[440px] flex-col items-start gap-9 text-start xl:gap-[52px]"
+          transition={{ duration: 0.7, ease: smoothEase }}
+          viewport={{ amount: 0.3, once: false }}
+          whileInView={{ opacity: [0, 1], y: [40, 0] }}
+        >
+          <div className="flex w-full flex-col items-start gap-6 xl:gap-[24px]">
+            <div className="flex w-full flex-col items-start gap-5 sm:gap-7 xl:gap-[28px]">
+              <h1
+                className="relative w-full text-[32px] leading-[1.25] font-bold tracking-[0.03em] text-white sm:text-[40px] sm:leading-[1.3] lg:text-[45px] lg:leading-[59px]"
+                id="home-hero-title"
+              >
+                {t("home.hero.titleFirst")} {t("home.hero.titleSecondLead")}
+                <span className="text-[#37BEB8]">
+                  {t("home.hero.titleSecondAccent")}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[12px] xl:block"
+                >
+                  <AppImage
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute start-0 bottom-[2px] h-[5px] w-[115px]"
+                    height={5}
+                    src="/images/home/hero/genres/line1.svg"
+                    width={115}
+                  />
+                  <AppImage
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute start-[8px] -bottom-[2px] h-[5px] w-[101px]"
+                    height={5}
+                    src="/images/home/hero/genres/line2.svg"
+                    width={101}
+                  />
+                </span>
+              </h1>
 
-      <motion.div
-        className="flex w-full max-w-[433px] flex-col items-center gap-9 text-center"
-        transition={{ duration: 0.7, ease: smoothEase }}
-        viewport={{ amount: 0.3, once: false }}
-        whileInView={{ opacity: [0, 1], y: [40, 0] }}
-      >
-        <div className="flex flex-col items-center gap-3">
-          <h1
-            className="text-[32px] leading-[1.2] font-bold tracking-[0.03em] text-[#f8fdff] sm:text-[40px] sm:leading-[1.2] lg:text-[45px] lg:leading-[54px]"
-            id="home-hero-title"
-          >
-            {t('home.hero.title')}
-          </h1>
+              <p className="w-full text-[18px] leading-7 tracking-[0.03em] text-white sm:text-[20px] sm:leading-[32px]">
+                {t("home.hero.subtitle")}
+              </p>
+            </div>
 
-          <p className="text-[18px] leading-7 tracking-[0.03em] text-[#f8fdff] sm:text-[20px] sm:leading-7">
-            {t('home.hero.subtitle')}
-          </p>
-        </div>
+            <ul className="flex w-full flex-wrap items-center gap-x-[18px] gap-y-3 sm:gap-x-[26px]">
+              {HERO_GENRES.map((genre, index) => (
+                <li
+                  className="flex items-center gap-x-[18px] sm:gap-x-[26px]"
+                  key={genre.id}
+                >
+                  {" "}
+                  {index > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="hidden h-[23px] w-px shrink-0 bg-white/70 sm:block"
+                    />
+                  )}
+                  <span className="flex w-8 shrink-0 flex-col items-center gap-[9px]">
+                    <AppImage
+                      alt=""
+                      aria-hidden="true"
+                      className="size-[22px] object-contain"
+                      height={24}
+                      src={genre.iconSrc}
+                      width={24}
+                    />
 
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <Button
-            onClick={() => navigate(PUBLIC_ROUTES.contact)}
-            variant="heroOutline"
-          >
-            {t('home.hero.contactCta')}
-          </Button>
-          <Button
-            onClick={() => navigate(PUBLIC_ROUTES.eventDesign)}
-            variant="heroPrimary"
-          >
-            {t('home.hero.cta')}
-          </Button>
-        </div>
-      </motion.div>
+                    <span className="whitespace-nowrap text-[14px] leading-[1.2] font-normal text-white sm:text-[16px]">
+                      {t(`home.hero.genres.${genre.id}`)}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="flex w-full flex-wrap items-center justify-start gap-3 xl:gap-[12px]">
+          
+            <Button
+              onClick={() => navigate(PUBLIC_ROUTES.eventDesign)}
+              variant="heroPrimary"
+            >
+              {t("home.hero.cta")}
+            </Button>
+              <Button
+              onClick={() => navigate(PUBLIC_ROUTES.contact)}
+              variant="heroOutline"
+            >
+              {t("home.hero.contactCta")}
+            </Button>
+          </div>
+        </motion.div>
+      </div>
     </section>
-  )
+  );
 }

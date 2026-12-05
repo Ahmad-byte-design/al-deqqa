@@ -31,13 +31,13 @@ export function StartHereSection() {
               src={panel.image.src}
               width={panel.image.width}
             />
-            <span
+            {/* <span
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-l from-[#032c34]/90 via-[#032c34]/45 to-[#032c34]/5"
-            />
+            /> */}
 
-            <div className="relative z-10 flex w-[276px] max-w-[calc(100%-3rem)] flex-col items-end gap-[30px] ps-6 text-end text-white sm:ps-12">
-              <div className="flex flex-col gap-3">
+            <div className="relative z-10 flex w-[276px] max-w-[calc(100%-3rem)] flex-col   gap-[30px] ps-6 text-end text-white  sm:ps-12">
+              <div className="flex flex-col gap-3 justify-end text-right">
                 <h3 className="text-[22px] leading-[30px] font-medium tracking-[0.03em] sm:text-[25px]">
                   {t(panel.titleKey)}
                 </h3>

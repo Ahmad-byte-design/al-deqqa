@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 import type { OccasionOutdoorPlaceId, OccasionPlaceType } from '../data/occasion-content'
 
 interface BookingOccasionDraft {
@@ -38,19 +39,30 @@ const EMPTY_DRAFT = {
   selectedSongIds: [] as string[],
 }
 
-export const useBookingDraftStore = create<BookingDraftState>()((set) => ({
-  ...EMPTY_DRAFT,
+export const useBookingDraftStore = create<BookingDraftState>()(
+  persist(
+    (set) => ({
+      ...EMPTY_DRAFT,
 
-  setCustomize: (draft) =>
-    set({
-      bandId: draft.bandId,
-      customAudioName: draft.customAudioName,
-      dedication: draft.dedication,
-      selectedAddonIds: [...draft.selectedAddonIds],
-      selectedSongIds: [...draft.selectedSongIds],
+      setCustomize: (draft) =>
+        set({
+          bandId: draft.bandId,
+          customAudioName: draft.customAudioName,
+          dedication: draft.dedication,
+          selectedAddonIds: [...draft.selectedAddonIds],
+          selectedSongIds: [...draft.selectedSongIds],
+        }),
+
+      setOccasion: (occasion) => set({ occasion: { ...occasion } }),
+
+      reset: () => set({ ...EMPTY_DRAFT }),
     }),
-
-  setOccasion: (occasion) => set({ occasion: { ...occasion } }),
-
-  reset: () => set({ ...EMPTY_DRAFT }),
-}))
+    {
+      // Keep the wizard draft across the customize → occasion → success steps
+      // and across accidental refreshes. Zustand owns client state; TanStack
+      // Query remains the source of truth for server data.
+      name: 'aldeqqa.booking-draft',
+      version: 1,
+    },
+  ),
+)

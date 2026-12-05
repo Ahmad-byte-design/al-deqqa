@@ -53,105 +53,6 @@ export function PublicFooter() {
     <footer className={footerClass}>
       <div className={footerInnerClass}>
         <div className={footerRowClass}>
-          <section
-            aria-labelledby="footer-trust-title"
-            className={`${footerColumnClass} xl:w-[283px]`}
-          >
-            <h2 className={footerHeadingClass} id="footer-trust-title">
-              {t("home.footerHome.trustTitle")}
-            </h2>
-            <p className={footerBodyClass}>
-              {t("home.footerHome.trustDescription")}
-            </p>
-            <ul className={footerBadgesClass}>
-              {footerTrustBadges.map((badge) => (
-                <li className={footerBadgeClass} key={badge.id}>
-                  <span>{t(badge.labelKey)}</span>
-                  <AppImage
-                    alt=""
-                    aria-hidden="true"
-                    className="shrink-0"
-                    height={badge.iconHeight}
-                    src={badge.iconSrc}
-                    width={badge.iconWidth}
-                  />
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <span aria-hidden="true" className={footerDividerClass} />
-
-          <section
-            aria-labelledby="footer-contact-title"
-            className={`${footerColumnClass} xl:w-[283px]`}
-          >
-            <h2 className={footerHeadingClass} id="footer-contact-title">
-              {t("home.footerHome.contactTitle")}
-            </h2>
-            <div className="flex w-full flex-col gap-1.5">
-              {footerContactItems.map((item) => {
-                const label = t(item.labelKey);
-                return (
-                  <div className={footerContactRowClass} key={item.id}>
-                    {item.href ? (
-                      <a
-                        className={footerContactLinkClass}
-                        dir={item.direction}
-                        href={item.href}
-                      >
-                        {label}
-                      </a>
-                    ) : (
-                      <span className="min-w-0" dir={item.direction}>
-                        {label}
-                      </span>
-                    )}
-                    <AppImage
-                      alt=""
-                      aria-hidden="true"
-                      className="shrink-0"
-                      height={item.iconHeight}
-                      src={item.iconSrc}
-                      width={item.iconWidth}
-                    />
-                  </div>
-                );
-              })}
-              <div className={footerContactRowClass}>
-                <Link
-                  className={footerContactLinkClass}
-                  to={accountDestination}
-                >
-                  {t(accountLabelKey)}
-                </Link>
-              </div>
-            </div>
-          </section>
-
-          <span aria-hidden="true" className={footerDividerClass} />
-
-          <nav
-            className={`${footerColumnClass} xl:w-[173px]`}
-            aria-label={t("home.footerHome.linksTitle")}
-          >
-            <h2 className={footerHeadingClass}>
-              {t("home.footerHome.linksTitle")}
-            </h2>
-            <div className="flex w-full flex-col gap-1.5">
-              {footerQuickLinks.map((link) => (
-                <Link
-                  className={footerLinkClass}
-                  key={link.id}
-                  to={link.requiresAuth ? reservationsDestination : link.to}
-                >
-                  {t(link.labelKey)}
-                </Link>
-              ))}
-            </div>
-          </nav>
-
-          <span aria-hidden="true" className={footerDividerClass} />
 
           <div className={`${footerBrandColumnClass} xl:w-[282px]`}>
             <Link
@@ -214,6 +115,109 @@ export function PublicFooter() {
               </ul>
             </details>
           </div>
+
+          <span aria-hidden="true" className={footerDividerClass} />
+
+          <nav
+            className={`${footerColumnClass} xl:w-[173px]`}
+            aria-label={t("home.footerHome.linksTitle")}
+          >
+            <h2 className={footerHeadingClass}>
+              {t("home.footerHome.linksTitle")}
+            </h2>
+            <div className="flex w-full flex-col gap-1.5">
+              {footerQuickLinks.map((link) => (
+                <Link
+                  className={footerLinkClass}
+                  key={link.id}
+                  to={link.requiresAuth ? reservationsDestination : link.to}
+                >
+                  {t(link.labelKey)}
+                </Link>
+              ))}
+            </div>
+          </nav>
+
+          <span aria-hidden="true" className={footerDividerClass} />
+
+          <section
+            aria-labelledby="footer-contact-title"
+            className={`${footerColumnClass} xl:w-[283px]`}
+          >
+            <h2 className={footerHeadingClass} id="footer-contact-title">
+              {t("home.footerHome.contactTitle")}
+            </h2>
+            <div className="flex w-full flex-col gap-1.5">
+              {footerContactItems.map((item) => {
+                const label = t(item.labelKey);
+                return (
+                  <div className={footerContactRowClass} key={item.id}>
+                       <AppImage
+                      alt=""
+                      aria-hidden="true"
+                      className="shrink-0"
+                      height={item.iconHeight}
+                      src={item.iconSrc}
+                      width={item.iconWidth}
+                    />
+                    
+                    {item.href ? (
+                      <a
+                        className={footerContactLinkClass}
+                        dir={item.direction}
+                        href={item.href}
+                      >
+                        {label}
+                      </a>
+                    ) : (
+                      <span className="min-w-0" dir={item.direction}>
+                        {label}
+                      </span>
+                    )}
+                 
+                  </div>
+                );
+              })}
+              <div className={footerContactRowClass}>
+                <Link
+                  className={footerContactLinkClass}
+                  to={accountDestination}
+                >
+                  {t(accountLabelKey)}
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          <span aria-hidden="true" className={footerDividerClass} />
+
+          <section
+            aria-labelledby="footer-trust-title"
+            className={`${footerColumnClass} xl:w-[283px]`}
+          >
+            <h2 className={footerHeadingClass} id="footer-trust-title">
+              {t("home.footerHome.trustTitle")}
+            </h2>
+            <p className={footerBodyClass}>
+              {t("home.footerHome.trustDescription")}
+            </p>
+            <ul className={footerBadgesClass}>
+              {footerTrustBadges.map((badge) => (
+                <li className={footerBadgeClass} key={badge.id}>
+                  <span>{t(badge.labelKey)}</span>
+                  <AppImage
+                    alt=""
+                    aria-hidden="true"
+                    className="shrink-0"
+                    height={badge.iconHeight}
+                    src={badge.iconSrc}
+                    width={badge.iconWidth}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+
         </div>
       </div>
     </footer>
