@@ -25,9 +25,7 @@ const formSchema = z.object({
     .string()
     .min(1, 'الرجاء إدخال رقم الهاتف')
     .max(30, 'رقم الهاتف يجب ألا يتجاوز 30 حرفاً'),
-  password: z
-    .string()
-    .min(8, 'كلمة المرور يجب أن تكون 8 أحرف على الأقل'),
+  password: z.string().min(8, 'كلمة المرور يجب أن تكون 8 أحرف على الأقل'),
 })
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLFormElement> {
@@ -70,7 +68,7 @@ export function UserAuthForm({
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className={cn('grid gap-3', className)}
+        className={cn('grid gap-5', className)}
         {...props}
       >
         <FormField
@@ -83,7 +81,10 @@ export function UserAuthForm({
                 <Input
                   type='tel'
                   dir='ltr'
+                  inputMode='tel'
+                  autoComplete='tel'
                   placeholder='0501234567'
+                  className='h-12 rounded-lg'
                   {...field}
                 />
               </FormControl>
@@ -98,14 +99,19 @@ export function UserAuthForm({
             <FormItem>
               <FormLabel>كلمة المرور</FormLabel>
               <FormControl>
-                <PasswordInput placeholder='••••••••' {...field} />
+                <PasswordInput
+                  placeholder='••••••••'
+                  autoComplete='current-password'
+                  className='[&_input]:h-12 [&_input]:rounded-lg [&_input]:pe-14'
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
         <Button
-          className='mt-2'
+          className='mt-1 h-12 w-full rounded-lg font-semibold'
           disabled={loginMutation.isPending}
           type='submit'
         >

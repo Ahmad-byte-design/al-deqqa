@@ -1,4 +1,4 @@
-import { Logo } from '@/assets/logo'
+import aldeqqaLogo from '@/assets/logoAldeqqa.svg'
 
 type AuthLayoutProps = {
   children: React.ReactNode
@@ -6,14 +6,21 @@ type AuthLayoutProps = {
 
 export function AuthLayout({ children }: AuthLayoutProps) {
   return (
-    <div className='container grid h-svh max-w-none items-center justify-center'>
-      <div className='mx-auto flex w-full flex-col justify-center space-y-2 py-8 sm:p-8'>
-        <div className='mb-4 flex items-center justify-center'>
-          <Logo className='me-2' />
-          <h1 className='text-xl font-medium'>علدقة</h1>
-        </div>
+    <main className='grid min-h-svh place-items-center bg-muted/50 px-4 py-8 sm:px-6'>
+      <div className='flex w-full max-w-md flex-col gap-7'>
+        <header className='flex items-center justify-center gap-3'>
+          <img
+            src={aldeqqaLogo}
+            alt=''
+            className='size-12 rounded-lg object-cover'
+          />
+          <div className='text-start'>
+            <h1 className='text-2xl leading-tight font-bold'>علدقة</h1>
+            <p className='mt-1 text-sm text-muted-foreground'>لوحة التحكم</p>
+          </div>
+        </header>
         {children}
       </div>
-    </div>
+    </main>
   )
 }

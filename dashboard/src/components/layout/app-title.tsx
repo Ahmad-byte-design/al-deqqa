@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
-import { Menu, X, Music } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
+import aldeqqaLogo from '@/assets/logoAldeqqa.svg'
 import { cn } from '@/lib/utils'
 import {
   SidebarMenu,
@@ -20,9 +21,11 @@ export function AppTitle() {
           asChild
         >
           <div>
-            <div className='flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground'>
-              <Music className='size-4' />
-            </div>
+            <img
+              src={aldeqqaLogo}
+              alt=''
+              className='size-8 shrink-0 rounded-md object-cover'
+            />
             <Link
               to='/'
               onClick={() => setOpenMobile(false)}
