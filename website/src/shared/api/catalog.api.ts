@@ -12,6 +12,7 @@ export interface ApiBandProperties {
 
 export interface ApiBandMedia {
   id?: string
+  bandId?: string
   mediaUrl: string
   mediaType?: 'image' | 'video'
 }
@@ -19,13 +20,19 @@ export interface ApiBandMedia {
 export interface ApiBandSong {
   id: string
   title: string
+  performanceTypeId?: string | null
+  performanceTypeName?: string | null
 }
+
+/** Nest/TypeORM can serialize decimals as either strings or numbers. */
+type ApiDecimal = string | number
 
 export interface ApiBandPackage {
   id: string
+  bandId?: string
   name: string
   description?: string | null
-  price: string
+  price: ApiDecimal
   durationMinutes?: number | null
   includedSongsCount?: number | null
   isActive?: boolean
@@ -33,10 +40,22 @@ export interface ApiBandPackage {
 
 export interface ApiBandAddon {
   id: string
+  addonId?: string
   name: string
   description?: string | null
-  price: string
+  price: ApiDecimal
   isActive?: boolean
+}
+
+export interface ApiBandContact {
+  id?: string
+  contactType?: string | null
+  contactValue?: string | null
+}
+
+export interface ApiLookup {
+  id: string
+  name: string
 }
 
 export interface ApiPerformanceType {
@@ -50,14 +69,19 @@ export interface ApiBand {
   name: string
   description: string | null
   bandType?: string | null
-  basePrice?: string | null
+  basePrice?: ApiDecimal | null
   bandComposition?: string | null
   memberCount?: number | null
+  genreId?: string | null
+  categoryId?: string | null
+  genre?: ApiLookup | null
+  category?: ApiLookup | null
   properties?: ApiBandProperties | null
   media?: ApiBandMedia[] | null
   songs?: ApiBandSong[] | null
   packages?: ApiBandPackage[] | null
   addons?: ApiBandAddon[] | null
+  contacts?: ApiBandContact[] | null
   performanceTypes?: ApiPerformanceType[] | null
   createdAt?: string
   updatedAt?: string
@@ -170,15 +194,19 @@ export function apiNumber(value: string | number | null | undefined): number | n
   return Number.isFinite(parsed) ? parsed : null
 }
 
-export async function fetchBands(): Promise<ApiBand[]> {
-  const { data } = await apiClient.get<ApiBand[]>('/bands')
+export async function fetchBands(signal?: AbortSignal): Promise<ApiBand[]> {
+  const { data } = await apiClient.get<ApiBand[]>('/bands', { signal })
   return Array.isArray(data) ? data : []
 }
 
-export async function fetchBand(bandId: string): Promise<ApiBand | null> {
+export async function fetchBand(
+  bandId: string,
+  signal?: AbortSignal,
+): Promise<ApiBand | null> {
   try {
     const { data } = await apiClient.get<ApiBand>(
       `/bands/${encodeURIComponent(bandId)}`,
+      { signal },
     )
     return data ?? null
   } catch (error: unknown) {

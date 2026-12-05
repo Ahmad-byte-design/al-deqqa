@@ -4,7 +4,8 @@ import { Check, FileSearch } from 'lucide-react'
 import { PUBLIC_ROUTES } from '@/app/router/routes'
 import { AppImage } from '@/shared/components/app-image'
 import { NotFoundPage } from '@/shared/components/feedback/not-found-page'
-import { useBandDetail } from '../hooks/use-band-detail'
+import { BandDetailError, BandDetailLoading } from '../components/band-detail-status'
+import { useBandDetailResult } from '../hooks/use-band-detail'
 
 const nextSteps = [
   { id: 'submit', icon: Check, tone: 'complete' },
@@ -25,7 +26,15 @@ const circleToneClasses: Record<StepTone, string> = {
 export function BandSuccessPage() {
   const { bandId } = useParams<{ bandId: string }>()
   const { t } = useTranslation('common')
-  const detail = useBandDetail(bandId)
+  const { detail, isError, isLoading, refetch } = useBandDetailResult(bandId)
+
+  if (isLoading) {
+    return <BandDetailLoading />
+  }
+
+  if (isError) {
+    return <BandDetailError onRetry={refetch} />
+  }
 
   if (!detail) {
     return <NotFoundPage />

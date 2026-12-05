@@ -55,7 +55,9 @@ export function mapBandToPackage(band: ApiBand, index: number): PackageBand {
   }
 }
 
-export async function fetchPackageBands(): Promise<PackageBand[]> {
-  const bands = await fetchBands()
+export async function fetchPackageBands(
+  signal?: AbortSignal,
+): Promise<PackageBand[]> {
+  const bands = await fetchBands(signal)
   return bands.map(mapBandToPackage)
 }

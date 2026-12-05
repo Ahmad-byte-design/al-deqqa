@@ -191,6 +191,26 @@ function createFallbackDetail(band: FallbackBand): BandDetail {
   }
 }
 
+/**
+ * Neutral design shell for backend-only bands that are not in the local
+ * catalogue. Live API values replace the copy and imagery in the mapper.
+ */
+export function createBandDetailShell(bandId: string): BandDetail {
+  return {
+    ...leialiAlShamDetail,
+    id: bandId,
+    nameKey: 'bandDetails.generic.name',
+    descriptionKey: 'bandDetails.generic.description',
+    name: undefined,
+    description: undefined,
+    availability: undefined,
+    backendId: bandId,
+    apiSongs: [],
+    apiAddons: [],
+    apiPackages: [],
+  }
+}
+
 const explicitDetails: Record<string, BandDetail> = {
   'leiali-al-sham': leialiAlShamDetail,
 }

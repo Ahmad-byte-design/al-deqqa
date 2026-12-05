@@ -2,8 +2,9 @@ import { apiNumber, resolveApiMediaUrl } from '@/shared/api'
 import type { ApiBand } from '@/shared/api'
 import type { BandDetail } from '../types/band-details.types'
 
+/** Accept any UUID version (v4 today, but v7 is increasingly common). */
 const UUID_PATTERN =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
 export function isBackendBandId(bandId: string | undefined): boolean {
   return Boolean(bandId && UUID_PATTERN.test(bandId))
@@ -12,11 +13,13 @@ export function isBackendBandId(bandId: string | undefined): boolean {
 /** Backend values are layered over the existing design detail, not vice versa. */
 export function mapApiBandToDetail(band: ApiBand, fallback: BandDetail): BandDetail {
   const images = (band.media ?? []).filter(
-    (item) => item.mediaUrl && item.mediaType !== 'video',
+    (item) => Boolean(item.mediaUrl) && item.mediaType !== 'video',
   )
   const mainImage = images[0]
   const thumbnailImages = images.slice(1, 4)
-  const packagePrice = band.packages?.find((item) => item.isActive !== false)?.price
+  const packages = band.packages ?? []
+  const activePackage =
+    packages.find((item) => item.isActive !== false) ?? packages[0]
 
   const withMedia = (
     image: BandDetail['gallery']['main'],
@@ -45,9 +48,13 @@ export function mapApiBandToDetail(band: ApiBand, fallback: BandDetail): BandDet
       typeof band.properties?.reviewCount === 'number'
         ? band.properties.reviewCount
         : fallback.reviewCount,
-    price: apiNumber(band.basePrice) ?? apiNumber(packagePrice) ?? fallback.price,
+    price:
+      apiNumber(band.basePrice) ??
+      apiNumber(activePackage?.price) ??
+      fallback.price,
     apiSongs: band.songs ?? [],
     apiAddons: band.addons ?? [],
+    apiPackages: packages,
     gallery: {
       ...fallback.gallery,
       main: withMedia(fallback.gallery.main, mainImage?.mediaUrl),

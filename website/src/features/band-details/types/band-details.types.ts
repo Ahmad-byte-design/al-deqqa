@@ -65,13 +65,26 @@ export interface BandDetailDay {
 export interface ApiBandSongRecord {
   id: string
   title: string
+  performanceTypeId?: string | null
+  performanceTypeName?: string | null
 }
 
 export interface ApiBandAddonRecord {
   id: string
+  addonId?: string
   name: string
   description?: string | null
-  price: string
+  price: string | number
+}
+
+export interface ApiBandPackageRecord {
+  id: string
+  name: string
+  description?: string | null
+  price: string | number
+  durationMinutes?: number | null
+  includedSongsCount?: number | null
+  isActive?: boolean
 }
 
 export interface BandDetail {
@@ -107,4 +120,5 @@ export interface BandDetail {
   backendId?: string
   apiSongs?: readonly ApiBandSongRecord[]
   apiAddons?: readonly ApiBandAddonRecord[]
+  apiPackages?: readonly ApiBandPackageRecord[]
 }

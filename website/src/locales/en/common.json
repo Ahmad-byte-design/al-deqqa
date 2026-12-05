@@ -53,7 +53,14 @@
       "cta": "Design your event",
       "contactCta": "Contact us",
       "join": "Join us",
-      "imageAlt": "A Levantine celebration with a live band and wedding procession"
+      "imageAlt": "A Levantine celebration with a live band and wedding procession",
+      "genres": {
+        "african": "African",
+        "european": "European",
+        "latin": "Latin",
+        "asian": "Asian",
+        "arab": "Arabic"
+      }
     },
     "benefits": {
       "title": "Platform benefits",
@@ -575,6 +582,24 @@
       "label": "Booking steps"
     },
     "availability": "Available for booking this week",
+    "generic": {
+      "name": "Live band",
+      "description": "A live band ready to bring your occasion to life with a mix of live performance and traditional rhythms."
+    },
+    "loading": "Loading band details…",
+    "loadError": "We could not load the band details. Please try again.",
+    "retry": "Try again",
+    "packages": {
+      "eyebrow": "Ready-made packages",
+      "title": "Choose the package",
+      "titleEmphasis": "that fits your occasion",
+      "description": "Each package includes a set performance length and song count. You can still customise the request in the next step.",
+      "featured": "Featured package",
+      "duration": "Performance length",
+      "minutes": "{{count}} min",
+      "songs": "Included songs",
+      "startingFrom": "starting from"
+    },
     "watchShow": "Watch the show",
     "live": "Live",
     "ratingFrom": "From {{count}} reviews",

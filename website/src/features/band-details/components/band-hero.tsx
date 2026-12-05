@@ -19,8 +19,16 @@ function StarIcon() {
 export function BandHero({ detail }: BandHeroProps) {
   const { t, i18n } = useTranslation('common')
   const locale = i18n.language?.toLowerCase().startsWith('ar') ? 'ar-EG' : 'en-US'
-  const [activeImage, setActiveImage] = useState(detail.gallery.main.src)
+  const [selection, setSelection] = useState<{
+    bandId: string
+    src: string
+  } | null>(null)
   const galleryImages = [detail.gallery.main, ...detail.gallery.thumbnails]
+
+  // The route component is reused when only `:bandId` changes. Tie the chosen
+  // thumbnail to the band id so a new backend band starts on its main image.
+  const activeImage =
+    selection?.bandId === detail.id ? selection.src : detail.gallery.main.src
 
   return (
     <section
@@ -79,7 +87,7 @@ export function BandHero({ detail }: BandHeroProps) {
                     selected ? 'ring-2 ring-[#1AA7A1] ring-offset-2 ring-offset-[#18343E]' : '',
                   ].join(' ')}
                   key={image.src}
-                  onClick={() => setActiveImage(image.src)}
+                  onClick={() => setSelection({ bandId: detail.id, src: image.src })}
                   type="button"
                 >
                   <AppImage

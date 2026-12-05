@@ -22,9 +22,10 @@ import {
   type OccasionPlaceType,
 } from '../data/occasion-content'
 import { BandConfirmDialog } from '../components/band-confirm-dialog'
+import { BandDetailError, BandDetailLoading } from '../components/band-detail-status'
 import { BandStepper } from '../components/band-stepper'
 import { useBandCustomizeData } from '../hooks/use-band-customize-data'
-import { useBandDetail } from '../hooks/use-band-detail'
+import { useBandDetailResult } from '../hooks/use-band-detail'
 import { useCreateBookingMutation } from '../hooks/use-create-booking-mutation'
 import { useBookingDraftStore } from '../store/booking-draft-store'
 
@@ -45,7 +46,7 @@ export function BandOccasionPage() {
   const { bandId } = useParams<{ bandId: string }>()
   const navigate = useNavigate()
   const { i18n, t } = useTranslation('common')
-  const detail = useBandDetail(bandId)
+  const { detail, isError, isLoading, refetch } = useBandDetailResult(bandId)
   const { addons, songs } = useBandCustomizeData(detail)
   const locale = i18n.language === 'ar' ? 'ar-EG' : 'en-US'
   const [timeId, setTimeId] = useState(OCCASION_DEFAULT_TIME_ID)
@@ -67,6 +68,14 @@ export function BandOccasionPage() {
   const setOccasionDraft = useBookingDraftStore((state) => state.setOccasion)
 
   const totals = useMemo(() => getOccasionTotal(detail?.price ?? 0), [detail?.price])
+
+  if (isLoading) {
+    return <BandDetailLoading />
+  }
+
+  if (isError) {
+    return <BandDetailError onRetry={refetch} />
+  }
 
   if (!detail) {
     return <NotFoundPage />

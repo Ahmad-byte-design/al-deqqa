@@ -1,6 +1,7 @@
 export { apiClient } from './axios'
 export { ApiError, getApiErrorMessage, isApiError } from './api-error'
 export type { ApiErrorPayload } from './api-error'
+export { bandKeys, catalogKeys } from './query-keys'
 export {
   apiNumber,
   cancelBooking,
@@ -18,6 +19,7 @@ export {
 export type {
   ApiBand,
   ApiBandAddon,
+  ApiBandContact,
   ApiBandMedia,
   ApiBandPackage,
   ApiBandProperties,
@@ -25,6 +27,7 @@ export type {
   ApiBooking,
   ApiBookingStatus,
   ApiEventType,
+  ApiLookup,
   ApiPaginated,
   ApiPerformance,
   ApiPerformanceType,
