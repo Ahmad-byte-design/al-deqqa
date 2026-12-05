@@ -12,10 +12,12 @@ interface EventProgramStepProps {
   selectedPerformanceIds: string[]
   selectedSongIds: string[]
   selectedAddonIds: string[]
+  addonQuantities: Record<string, number>
   onSelectBand: (band: ApiBand) => void
   onTogglePerformance: (id: string) => void
   onToggleSong: (id: string) => void
   onToggleAddon: (id: string) => void
+  onChangeAddonQuantity: (id: string, quantity: number) => void
 }
 
 function ChoiceMark({ selected }: { selected: boolean }) {
@@ -41,10 +43,12 @@ export function EventProgramStep({
   selectedPerformanceIds,
   selectedSongIds,
   selectedAddonIds,
+  addonQuantities,
   onSelectBand,
   onTogglePerformance,
   onToggleSong,
   onToggleAddon,
+  onChangeAddonQuantity,
 }: EventProgramStepProps) {
   const { t } = useTranslation('common')
   const selectedBand = bands.find((band) => band.id === selectedBandId)
@@ -239,19 +243,21 @@ export function EventProgramStep({
                     const price = apiNumber(addon.price)
 
                     return (
-                      <button
-                        aria-pressed={selected}
+                      <div
                         className={[
-                          'flex min-h-12 items-center justify-between gap-3 rounded-xl border px-4 py-3 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading',
+                          'flex min-h-12 items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-colors',
                           selected
                             ? 'border-event-heading bg-[#F0F7F6]'
-                            : 'border-event-option-border bg-white hover:border-event-heading/35',
+                            : 'border-event-option-border bg-white',
                         ].join(' ')}
                         key={addon.id}
-                        onClick={() => onToggleAddon(addon.id)}
-                        type="button"
                       >
-                        <span className="flex min-w-0 items-center gap-3">
+                        <button
+                          aria-pressed={selected}
+                          className="flex min-w-0 flex-1 items-center gap-3 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading"
+                          onClick={() => onToggleAddon(addon.id)}
+                          type="button"
+                        >
                           <Users aria-hidden="true" className="size-4 shrink-0 text-event-heading" />
                           <span className="min-w-0">
                             <span className="block line-clamp-1 text-sm font-medium text-event-heading">
@@ -265,9 +271,30 @@ export function EventProgramStep({
                               </span>
                             ) : null}
                           </span>
-                        </span>
-                        <ChoiceMark selected={selected} />
-                      </button>
+                        </button>
+                        {selected ? (
+                          <label className="flex shrink-0 items-center gap-2 text-xs text-[#657A80]">
+                            {t('events.design.flow.program.quantity')}
+                            <input
+                              aria-label={t('events.design.flow.program.quantityFor', {
+                                name: addon.name,
+                              })}
+                              className="h-9 w-16 rounded-lg border border-[#CFE0DE] bg-white px-2 text-center text-sm text-event-heading outline-none focus:border-event-heading/60 focus:ring-2 focus:ring-event-heading/10"
+                              min="1"
+                              onChange={(event) =>
+                                onChangeAddonQuantity(
+                                  addon.id,
+                                  Math.max(1, Number.parseInt(event.target.value, 10) || 1),
+                                )
+                              }
+                              type="number"
+                              value={addonQuantities[addon.id] ?? 1}
+                            />
+                          </label>
+                        ) : (
+                          <ChoiceMark selected={false} />
+                        )}
+                      </div>
                     )
                   })}
               </div>

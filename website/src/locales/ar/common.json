@@ -337,7 +337,9 @@
           "addonsTitle": "خدمات إضافية",
           "addonsHelper": "اختياري، اختار الخدمات اللي بتناسب مناسبتك.",
           "addonPrice": "{{price}} $",
-          "noAddons": "ما في خدمات إضافية متاحة من هالفرقة."
+          "noAddons": "ما في خدمات إضافية متاحة من هالفرقة.",
+          "quantity": "الكمية",
+          "quantityFor": "كمية {{name}}"
         },
         "details": {
           "subtitle": "أضف موعد المناسبة ومكانها وعدد الضيوف لنبعت طلب مكتمل.",
@@ -350,10 +352,13 @@
           "venueAddress": "عنوان المكان",
           "venueAddressPlaceholder": "المدينة، المنطقة، وتفاصيل العنوان",
           "guestCount": "عدد الضيوف المتوقع",
+          "durationMinutes": "مدة المناسبة بالدقائق",
           "requestTitle": "ملاحظات إضافية",
           "requestHelper": "اكتب أي تفاصيل بتحب توصل لفريقنا.",
           "specialRequest": "ملاحظاتك",
-          "specialRequestPlaceholder": "تفاصيل أو طلبات خاصة بالمناسبة"
+          "specialRequestPlaceholder": "تفاصيل أو طلبات خاصة بالمناسبة",
+          "extraSongRequest": "طلب أغنية إضافية",
+          "extraSongRequestPlaceholder": "اكتب اسم الأغنية أو اسم الفنان"
         },
         "review": {
           "subtitle": "راجع اختياراتك قبل إرسال الطلب.",
@@ -385,6 +390,8 @@
           "scheduleRequired": "أدخل تاريخ ووقت المناسبة لإرسال طلب الحجز.",
           "addressRequired": "أدخل عنوان مكان المناسبة.",
           "guestCountRequired": "أدخل عدد ضيوف صحيحاً، ويجب أن يكون شخصاً واحداً على الأقل.",
+          "durationRequired": "أدخل مدة صحيحة بالدقائق، ويجب أن تكون دقيقة واحدة على الأقل.",
+          "venueTypeRequired": "نوع المكان لا يمكن أن يتجاوز 50 حرفاً.",
           "detailsRequired": "أكمل تفاصيل المناسبة المطلوبة قبل إرسال الطلب.",
           "bookingResponse": "وصلنا رد غير مكتمل من خدمة الحجز. لم نتمكن من تأكيد استلام الطلب."
         },

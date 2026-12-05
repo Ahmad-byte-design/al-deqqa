@@ -116,7 +116,12 @@ export function EventReviewStep({
             label={t('events.design.flow.program.addonsTitle')}
             value={
               selectedAddons.length
-                ? selectedAddons.map((addon) => addon.name).join('، ')
+                ? selectedAddons
+                    .map(
+                      (addon) =>
+                        `${addon.name} × ${draft.addonQuantities[addon.id] ?? 1}`,
+                    )
+                    .join('، ')
                 : notSelected
             }
           />
@@ -142,12 +147,31 @@ export function EventReviewStep({
             value={draft.venueAddress}
           />
           <ReviewLine
+            label={t('events.design.flow.summary.schedule')}
+            value={
+              draft.eventDate && draft.startTime
+                ? `${draft.eventDate} · ${draft.startTime}`
+                : notSelected
+            }
+          />
+          <ReviewLine
             label={t('events.design.flow.details.venueType')}
             value={t(`events.design.flow.details.${draft.venueType}`)}
           />
           <ReviewLine
             label={t('events.design.flow.details.guestCount')}
             value={draft.guestCount}
+          />
+          <ReviewLine
+            label={t('events.design.flow.details.durationMinutes')}
+            value={draft.durationMinutes}
+          />
+          <ReviewLine
+            label={t('events.design.flow.details.extraSongRequest')}
+            value={
+              draft.extraSongRequest.trim() ||
+              t('events.design.flow.summary.notSelected')
+            }
           />
           {draft.specialRequest.trim() ? (
             <ReviewLine

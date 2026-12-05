@@ -7,14 +7,14 @@ export function useEventProgramOptions(enabled: boolean) {
 
   const bandsQuery = useQuery({
     queryKey: ['catalog', 'bands', 'event-design'],
-    queryFn: fetchBands,
+    queryFn: ({ signal }) => fetchBands(signal),
     enabled: enabled && isAuthenticated,
     staleTime: 5 * 60_000,
   })
 
   const performancesQuery = useQuery({
     queryKey: ['catalog', 'performances', 'event-design'],
-    queryFn: fetchPerformances,
+    queryFn: ({ signal }) => fetchPerformances(signal),
     enabled,
     staleTime: 5 * 60_000,
   })

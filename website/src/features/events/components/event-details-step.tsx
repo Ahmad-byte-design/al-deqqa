@@ -11,6 +11,12 @@ export function EventDetailsStep({ draft, onChange }: EventDetailsStepProps) {
   const { t } = useTranslation('common')
   const requiresSchedule =
     draft.scheduleUnknown || !draft.eventDate || !draft.startTime
+  const now = new Date()
+  const today = [
+    now.getFullYear(),
+    String(now.getMonth() + 1).padStart(2, '0'),
+    String(now.getDate()).padStart(2, '0'),
+  ].join('-')
 
   return (
     <div className="flex flex-col gap-6">
@@ -27,6 +33,7 @@ export function EventDetailsStep({ draft, onChange }: EventDetailsStepProps) {
               <input
                 className="h-12 w-full rounded-xl border border-[#DCE5E4] bg-white px-3 text-base text-event-heading outline-none transition focus:border-event-heading/60 focus:ring-2 focus:ring-event-heading/10"
                 dir="ltr"
+                min={today}
                 onChange={(event) =>
                   onChange({
                     eventDate: event.target.value,
@@ -116,6 +123,20 @@ export function EventDetailsStep({ draft, onChange }: EventDetailsStepProps) {
             value={draft.guestCount}
           />
         </label>
+
+        <label className="flex max-w-[320px] flex-col gap-2 text-sm font-medium text-event-heading">
+          {t('events.design.flow.details.durationMinutes')}
+          <input
+            className="h-12 w-full rounded-xl border border-[#DCE5E4] bg-white px-4 text-base text-event-heading outline-none transition focus:border-event-heading/60 focus:ring-2 focus:ring-event-heading/10"
+            min="1"
+            onChange={(event) =>
+              onChange({ durationMinutes: event.target.value })
+            }
+            required
+            type="number"
+            value={draft.durationMinutes}
+          />
+        </label>
       </EventDesignSection>
 
       <EventDesignSection
@@ -134,6 +155,19 @@ export function EventDetailsStep({ draft, onChange }: EventDetailsStepProps) {
             placeholder={t('events.design.flow.details.specialRequestPlaceholder')}
             value={draft.specialRequest}
           />
+        </label>
+        <label className="flex flex-col gap-2 text-sm font-medium text-event-heading">
+            {t('events.design.flow.details.extraSongRequest')}
+            <input
+              className="h-12 w-full rounded-xl border border-[#DCE5E4] bg-white px-4 text-base text-event-heading outline-none transition placeholder:text-[#78888C] focus:border-event-heading/60 focus:ring-2 focus:ring-event-heading/10"
+              onChange={(event) =>
+                onChange({ extraSongRequest: event.target.value })
+              }
+              placeholder={t(
+                'events.design.flow.details.extraSongRequestPlaceholder',
+              )}
+              value={draft.extraSongRequest}
+            />
         </label>
       </EventDesignSection>
     </div>

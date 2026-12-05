@@ -121,7 +121,7 @@ describe('EventDesignPage', () => {
       await screen.findByRole('heading', { name: 'مراجعة الحجز' }),
     ).toBeInTheDocument()
     expect(screen.getAllByText('زفة شامية')).not.toHaveLength(0)
-    expect(screen.getByText('إضاءة مسرح')).toBeInTheDocument()
+    expect(screen.getByText(/إضاءة مسرح/)).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'إرسال طلب الحجز' }))
 
@@ -136,6 +136,7 @@ describe('EventDesignPage', () => {
         eventDate: '2027-05-21',
         startTime: '19:30',
         guestCount: 120,
+        durationMinutes: 120,
         venueType: 'indoor',
         venueAddress: 'دمشق - المزة',
         songIds: ['song-1'],

@@ -11,13 +11,16 @@ export interface EventDesignDraft {
   selectedPerformanceIds: string[]
   selectedSongIds: string[]
   selectedAddonIds: string[]
+  addonQuantities: Record<string, number>
   scheduleUnknown: boolean
   eventDate: string
   startTime: string
   venueType: 'indoor' | 'outdoor'
   venueAddress: string
   guestCount: string
+  durationMinutes: string
   specialRequest: string
+  extraSongRequest: string
   completedBookingId: string | null
 }
 
@@ -35,13 +38,16 @@ export const initialEventDesignDraft: EventDesignDraft = {
   selectedPerformanceIds: [],
   selectedSongIds: [],
   selectedAddonIds: [],
+  addonQuantities: {},
   scheduleUnknown: true,
   eventDate: '',
   startTime: '',
   venueType: 'indoor',
   venueAddress: '',
   guestCount: '',
+  durationMinutes: '120',
   specialRequest: '',
+  extraSongRequest: '',
   completedBookingId: null,
 }
 

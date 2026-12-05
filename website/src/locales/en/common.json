@@ -337,7 +337,9 @@
           "addonsTitle": "Additional services",
           "addonsHelper": "Optional. Choose the services that suit your event.",
           "addonPrice": "${{price}}",
-          "noAddons": "This band has no available additional services."
+          "noAddons": "This band has no available additional services.",
+          "quantity": "Quantity",
+          "quantityFor": "{{name}} quantity"
         },
         "details": {
           "subtitle": "Add the event date, venue, and guest count to complete your request.",
@@ -350,10 +352,13 @@
           "venueAddress": "Venue address",
           "venueAddressPlaceholder": "City, area, and address details",
           "guestCount": "Expected guest count",
+          "durationMinutes": "Event duration (minutes)",
           "requestTitle": "Additional notes",
           "requestHelper": "Add any details you would like our team to know.",
           "specialRequest": "Your notes",
-          "specialRequestPlaceholder": "Event details or special requests"
+          "specialRequestPlaceholder": "Event details or special requests",
+          "extraSongRequest": "Extra song request",
+          "extraSongRequestPlaceholder": "Enter the song or artist name"
         },
         "review": {
           "subtitle": "Review your selections before sending your request.",
@@ -385,6 +390,8 @@
           "scheduleRequired": "Enter the event date and time to send a booking request.",
           "addressRequired": "Enter the event venue address.",
           "guestCountRequired": "Enter a valid guest count of at least one.",
+          "durationRequired": "Enter a valid duration in minutes of at least one minute.",
+          "venueTypeRequired": "Venue type must not exceed 50 characters.",
           "detailsRequired": "Complete the required event details before sending your request.",
           "bookingResponse": "The booking service returned an incomplete response. We could not confirm that your request was received."
         },

@@ -118,7 +118,20 @@ export function EventDesignPage() {
 
     if (draft.currentStep === 'details') {
       const guestCount = Number(draft.guestCount)
-      if (!draft.eventDate || !draft.startTime) {
+      const durationMinutes = Number(draft.durationMinutes)
+      const today = new Date()
+      const todayValue = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, '0'),
+        String(today.getDate()).padStart(2, '0'),
+      ].join('-')
+      if (
+        !draft.eventDate ||
+        !draft.startTime ||
+        draft.eventDate < todayValue ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(draft.eventDate) ||
+        !/^([01]\d|2[0-3]):[0-5]\d$/.test(draft.startTime)
+      ) {
         setFlowError(t('events.design.flow.errors.scheduleRequired'))
         return
       }
@@ -126,8 +139,19 @@ export function EventDesignPage() {
         setFlowError(t('events.design.flow.errors.addressRequired'))
         return
       }
+      if (draft.venueType.length > 50) {
+        setFlowError(t('events.design.flow.errors.venueTypeRequired'))
+        return
+      }
       if (!Number.isInteger(guestCount) || guestCount < 1) {
         setFlowError(t('events.design.flow.errors.guestCountRequired'))
+        return
+      }
+      if (
+        !Number.isInteger(durationMinutes) ||
+        durationMinutes < 1
+      ) {
+        setFlowError(t('events.design.flow.errors.durationRequired'))
         return
       }
 
@@ -157,12 +181,43 @@ export function EventDesignPage() {
     }
 
     const guestCount = Number(draft.guestCount)
+    const durationMinutes = Number(draft.durationMinutes)
+    const submitToday = new Date()
+    const submitTodayValue = [
+      submitToday.getFullYear(),
+      String(submitToday.getMonth() + 1).padStart(2, '0'),
+      String(submitToday.getDate()).padStart(2, '0'),
+    ].join('-')
+    const validSongIds = (selectedBand.songs ?? [])
+      .map((song) => song.id)
+      .filter((songId) => draft.selectedSongIds.includes(songId))
+    const validAddons = (selectedBand.addons ?? [])
+      .filter(
+        (addon) =>
+          addon.isActive !== false &&
+          draft.selectedAddonIds.includes(addon.id),
+      )
+      .map((addon) => ({
+        addonId: addon.id,
+        quantity: Math.max(
+          1,
+          Number.parseInt(
+            String(draft.addonQuantities[addon.id] ?? 1),
+            10,
+          ) || 1,
+        ),
+      }))
     if (
       !draft.eventDate ||
       !draft.startTime ||
       !draft.venueAddress.trim() ||
+      draft.eventDate < submitTodayValue ||
+      draft.venueType.length > 50 ||
       !Number.isInteger(guestCount) ||
-      guestCount < 1
+      guestCount < 1 ||
+      !Number.isInteger(durationMinutes) ||
+      durationMinutes < 1 ||
+      !/^([01]\d|2[0-3]):[0-5]\d$/.test(draft.startTime)
     ) {
       setFlowError(t('events.design.flow.errors.detailsRequired'))
       goToStep('details')
@@ -199,18 +254,13 @@ export function EventDesignPage() {
         eventDate: draft.eventDate,
         startTime: draft.startTime,
         guestCount,
+        durationMinutes,
         venueType: draft.venueType,
         venueAddress: draft.venueAddress.trim(),
         specialRequest,
-        songIds: draft.selectedSongIds.length
-          ? draft.selectedSongIds
-          : undefined,
-        addons: draft.selectedAddonIds.length
-          ? draft.selectedAddonIds.map((addonId) => ({
-              addonId,
-              quantity: 1,
-            }))
-          : undefined,
+        extraSongRequest: draft.extraSongRequest.trim() || undefined,
+        songIds: validSongIds.length ? validSongIds : undefined,
+        addons: validAddons.length ? validAddons : undefined,
       })
 
       if (!booking?.id) {
@@ -234,6 +284,7 @@ export function EventDesignPage() {
       selectedBandId: band.id,
       selectedSongIds: [],
       selectedAddonIds: [],
+      addonQuantities: {},
     })
   }
 
@@ -526,6 +577,7 @@ export function EventDesignPage() {
                 ) : (
                   <EventProgramStep
                     bands={bandsQuery.data ?? []}
+                    addonQuantities={draft.addonQuantities}
                     onSelectBand={handleBandSelect}
                     onToggleAddon={(id) =>
                       updateDraft({
@@ -533,6 +585,14 @@ export function EventDesignPage() {
                           draft.selectedAddonIds,
                           id,
                         ),
+                      })
+                    }
+                    onChangeAddonQuantity={(id, quantity) =>
+                      updateDraft({
+                        addonQuantities: {
+                          ...draft.addonQuantities,
+                          [id]: quantity,
+                        },
                       })
                     }
                     onTogglePerformance={(id) =>
