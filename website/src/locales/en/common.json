@@ -297,7 +297,95 @@
       },
       "cta": "Let’s design your program",
       "selected": "Selected",
-      "saved": "Your preferences are saved. Program design is the next step."
+      "saved": "Your preferences are saved. Program design is the next step.",
+      "flow": {
+        "loading": "Preparing event options...",
+        "actions": {
+          "back": "Back",
+          "next": "Continue",
+          "submit": "Send booking request",
+          "submitting": "Sending your request...",
+          "retry": "Try again"
+        },
+        "auth": {
+          "title": "Sign in to continue designing your program",
+          "description": "Signing in lets us show available bands and save the booking request to your account.",
+          "login": "Sign in",
+          "loginPrompt": "You need to sign in before sending your request."
+        },
+        "program": {
+          "subtitle": "Choose a band, performances, and available services for your event.",
+          "bandTitle": "Choose a band",
+          "bandHelper": "Options shown here come from bands currently available on the platform.",
+          "bandFallback": "Music band",
+          "startingPrice": "Starting at ${{price}}",
+          "noBands": "No bands are available right now. Please try again later.",
+          "performanceTitle": "Choose performances",
+          "performanceHelper": "Optional. You can choose more than one performance.",
+          "estimatedPrice": "Estimated ${{price}}",
+          "noPerformances": "No additional performances are available right now.",
+          "songsTitle": "Choose songs",
+          "songsHelper": "Songs available from the selected band.",
+          "noSongs": "This band has no available songs.",
+          "addonsTitle": "Additional services",
+          "addonsHelper": "Optional. Choose the services that suit your event.",
+          "addonPrice": "${{price}}",
+          "noAddons": "This band has no available additional services."
+        },
+        "details": {
+          "subtitle": "Add the event date, venue, and guest count to complete your request.",
+          "scheduleHelper": "A date and time are required to send a booking request. You can set them now.",
+          "placeTitle": "Event venue",
+          "placeHelper": "Tell us where your event will take place.",
+          "venueType": "Venue type",
+          "indoor": "Indoor venue",
+          "outdoor": "Outdoor venue",
+          "venueAddress": "Venue address",
+          "venueAddressPlaceholder": "City, area, and address details",
+          "guestCount": "Expected guest count",
+          "requestTitle": "Additional notes",
+          "requestHelper": "Add any details you would like our team to know.",
+          "specialRequest": "Your notes",
+          "specialRequestPlaceholder": "Event details or special requests"
+        },
+        "review": {
+          "subtitle": "Review your selections before sending your request.",
+          "editHint": "Check these details or go back to make changes.",
+          "edit": "Edit",
+          "priceNotice": "Prices shown from band data are estimates. The final price will be confirmed after your request is reviewed.",
+          "styleNote": "Preferred music styles: {{items}}",
+          "regionalNote": "Preferred regional styles: {{items}}",
+          "performanceNote": "Requested performances: {{items}}"
+        },
+        "summary": {
+          "eyebrow": "Your selections",
+          "title": "Event summary",
+          "notSelected": "Not selected",
+          "occasion": "Occasion",
+          "band": "Band",
+          "performances": "Performances",
+          "schedule": "Date and time",
+          "scheduleLater": "Not set",
+          "guests": "guests"
+        },
+        "errors": {
+          "occasionRequired": "Choose an event type to continue.",
+          "eventTypesUnavailable": "We couldn't load event types. Try again before sending your request.",
+          "occasionUnavailable": "The selected event type is not available for booking. Choose another or contact us.",
+          "bandsUnavailable": "We couldn't load bands. Check your connection and try again.",
+          "catalogUnavailable": "We couldn't load program options. Check your connection and try again.",
+          "bandRequired": "Choose an available band to continue.",
+          "scheduleRequired": "Enter the event date and time to send a booking request.",
+          "addressRequired": "Enter the event venue address.",
+          "guestCountRequired": "Enter a valid guest count of at least one.",
+          "detailsRequired": "Complete the required event details before sending your request.",
+          "bookingResponse": "The booking service returned an incomplete response. We could not confirm that your request was received."
+        },
+        "success": {
+          "reference": "Request number: {{id}}",
+          "newRequest": "Design another event"
+        }
+      }
     }
   },
   "contact": {

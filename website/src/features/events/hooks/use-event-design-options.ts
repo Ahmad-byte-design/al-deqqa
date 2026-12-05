@@ -106,5 +106,11 @@ export function useEventDesignOptions() {
     }))
   }, [i18n.language, t, themes])
 
-  return { occasions, styles, regionalGroups }
+  return {
+    occasions,
+    styles,
+    regionalGroups,
+    eventTypesQuery,
+    themesQuery,
+  }
 }

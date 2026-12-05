@@ -7,6 +7,7 @@ export const PUBLIC_ROUTES = {
   join: '/join',
   reservations: '/reservations',
   eventDesign: '/events/new',
+  eventDesignSuccess: '/events/new/success',
 } as const
 
 export function getBandDetailsRoute(bandId: string): string {

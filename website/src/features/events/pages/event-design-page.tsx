@@ -1,15 +1,27 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { Link, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { Reveal } from '@/shared/components/motion'
+import { ArrowLeft, ArrowRight, LoaderCircle } from 'lucide-react'
+import { buildLoginUrl, PUBLIC_ROUTES } from '@/app/router/routes'
+import { useAuthStore } from '@/features/auth/store/auth-store'
+import { useCreateBookingMutation } from '@/features/band-details/hooks/use-create-booking-mutation'
 import { AppImage } from '@/shared/components/app-image'
 import { Button } from '@/shared/components/button'
+import { getApiErrorMessage } from '@/shared/api'
+import type { ApiBand } from '@/shared/api'
 import { EventDesignSection } from '../components/event-design-section'
 import { EventDesignStepper } from '../components/event-design-stepper'
+import { EventDesignSummary } from '../components/event-design-summary'
+import { EventDetailsStep } from '../components/event-details-step'
+import { EventProgramStep } from '../components/event-program-step'
+import { EventReviewStep } from '../components/event-review-step'
 import {
   IconOptionButton,
   TextOptionButton,
 } from '../components/event-option-button'
 import { useEventDesignOptions } from '../hooks/use-event-design-options'
+import { useEventProgramOptions } from '../hooks/use-event-program-options'
+import { useEventDesignStore } from '../store/event-design-store'
 
 function toggleValue(values: string[], id: string): string[] {
   return values.includes(id)
@@ -17,52 +29,236 @@ function toggleValue(values: string[], id: string): string[] {
     : [...values, id]
 }
 
-/** First step of the custom event-designer flow. */
 export function EventDesignPage() {
   const { t } = useTranslation('common')
-  const { occasions, regionalGroups, styles: styleOptions } = useEventDesignOptions()
-  const [occasion, setOccasion] = useState('wedding')
-  const [styles, setStyles] = useState<string[]>(['asian', 'arab'])
-  const [regionalStyles, setRegionalStyles] = useState<string[]>([])
-  const [scheduleUnknown, setScheduleUnknown] = useState(true)
-  const [startTime, setStartTime] = useState('')
-  const [eventDate, setEventDate] = useState('')
-  const [saved, setSaved] = useState(false)
+  const navigate = useNavigate()
+  const draft = useEventDesignStore()
+  const isAuthenticated = useAuthStore((state) => Boolean(state.accessToken))
+  const {
+    occasions,
+    regionalGroups,
+    styles: styleOptions,
+    eventTypesQuery,
+  } = useEventDesignOptions()
+  const programEnabled =
+    isAuthenticated && draft.currentStep !== 'preferences'
+  const { bandsQuery, performancesQuery } =
+    useEventProgramOptions(programEnabled)
+  const createBooking = useCreateBookingMutation()
+  const [flowError, setFlowError] = useState<string | null>(null)
 
-  const selectOccasion = (id: string) => {
-    setOccasion(id)
-    setSaved(false)
+  const selectedBand = useMemo(
+    () => bandsQuery.data?.find((band) => band.id === draft.selectedBandId),
+    [bandsQuery.data, draft.selectedBandId],
+  )
+  const selectedOccasion = occasions.find(
+    (option) => option.id === draft.occasionId,
+  )
+  const occasionLabel = selectedOccasion
+    ? selectedOccasion.label ?? t(selectedOccasion.labelKey)
+    : ''
+  const styleLabels = styleOptions
+    .filter((option) => draft.styleIds.includes(option.id))
+    .map((option) => option.label ?? t(option.labelKey))
+  const regionalOptions = regionalGroups.flatMap((group) => group.options)
+  const regionalLabels = regionalOptions
+    .filter((option) => draft.regionalStyleIds.includes(option.id))
+    .map((option) => option.label ?? t(option.labelKey))
+  const selectedPerformances =
+    performancesQuery.data?.filter((item) =>
+      draft.selectedPerformanceIds.includes(item.id),
+    ) ?? []
+  const performanceNames = selectedPerformances.map((item) => item.name)
+
+  const updateDraft = useEventDesignStore((state) => state.updateDraft)
+  const canShowSummary = draft.currentStep !== 'preferences'
+  const title =
+    draft.currentStep === 'preferences'
+      ? t('events.design.title')
+      : t(`events.design.stepper.${draft.currentStep}`)
+
+  const goToStep = (step: typeof draft.currentStep) => {
+    setFlowError(null)
+    updateDraft({ currentStep: step })
   }
 
-  const selectStyle = (id: string) => {
-    setStyles((current) => toggleValue(current, id))
-    setSaved(false)
+  const handleNext = () => {
+    setFlowError(null)
+
+    if (draft.currentStep === 'preferences') {
+      if (!selectedOccasion) {
+        setFlowError(t('events.design.flow.errors.occasionRequired'))
+        return
+      }
+
+      if (!isAuthenticated) {
+        updateDraft({ currentStep: 'program' })
+        navigate(buildLoginUrl(PUBLIC_ROUTES.eventDesign))
+        return
+      }
+
+      goToStep('program')
+      return
+    }
+
+    if (draft.currentStep === 'program') {
+      if (bandsQuery.isLoading || performancesQuery.isLoading) return
+      if (bandsQuery.isError) {
+        setFlowError(t('events.design.flow.errors.bandsUnavailable'))
+        return
+      }
+      if (!selectedBand) {
+        setFlowError(t('events.design.flow.errors.bandRequired'))
+        return
+      }
+
+      goToStep('details')
+      return
+    }
+
+    if (draft.currentStep === 'details') {
+      const guestCount = Number(draft.guestCount)
+      if (!draft.eventDate || !draft.startTime) {
+        setFlowError(t('events.design.flow.errors.scheduleRequired'))
+        return
+      }
+      if (!draft.venueAddress.trim()) {
+        setFlowError(t('events.design.flow.errors.addressRequired'))
+        return
+      }
+      if (!Number.isInteger(guestCount) || guestCount < 1) {
+        setFlowError(t('events.design.flow.errors.guestCountRequired'))
+        return
+      }
+
+      updateDraft({ currentStep: 'review', scheduleUnknown: false })
+    }
   }
 
-  const selectRegionalStyle = (id: string) => {
-    setRegionalStyles((current) => toggleValue(current, id))
-    setSaved(false)
+  const handleSubmit = async () => {
+    setFlowError(null)
+
+    if (!isAuthenticated) {
+      navigate(buildLoginUrl(PUBLIC_ROUTES.eventDesign))
+      return
+    }
+
+    if (eventTypesQuery.isError) {
+      setFlowError(t('events.design.flow.errors.eventTypesUnavailable'))
+      return
+    }
+    if (!selectedOccasion?.backendId) {
+      setFlowError(t('events.design.flow.errors.occasionUnavailable'))
+      return
+    }
+    if (!selectedBand?.id) {
+      setFlowError(t('events.design.flow.errors.bandRequired'))
+      return
+    }
+
+    const guestCount = Number(draft.guestCount)
+    if (
+      !draft.eventDate ||
+      !draft.startTime ||
+      !draft.venueAddress.trim() ||
+      !Number.isInteger(guestCount) ||
+      guestCount < 1
+    ) {
+      setFlowError(t('events.design.flow.errors.detailsRequired'))
+      goToStep('details')
+      return
+    }
+
+    const designNotes = [
+      styleLabels.length
+        ? t('events.design.flow.review.styleNote', {
+            items: styleLabels.join('، '),
+          })
+        : '',
+      regionalLabels.length
+        ? t('events.design.flow.review.regionalNote', {
+            items: regionalLabels.join('، '),
+          })
+        : '',
+      performanceNames.length
+        ? t('events.design.flow.review.performanceNote', {
+            items: performanceNames.join('، '),
+          })
+        : '',
+      draft.specialRequest.trim(),
+    ].filter(Boolean)
+    const specialRequest = designNotes.length
+      ? designNotes.join('\n')
+      : undefined
+
+    try {
+      const booking = await createBooking.mutateAsync({
+        bookingType: 'custom',
+        bandId: selectedBand.id,
+        eventTypeId: selectedOccasion.backendId,
+        eventDate: draft.eventDate,
+        startTime: draft.startTime,
+        guestCount,
+        venueType: draft.venueType,
+        venueAddress: draft.venueAddress.trim(),
+        specialRequest,
+        songIds: draft.selectedSongIds.length
+          ? draft.selectedSongIds
+          : undefined,
+        addons: draft.selectedAddonIds.length
+          ? draft.selectedAddonIds.map((addonId) => ({
+              addonId,
+              quantity: 1,
+            }))
+          : undefined,
+      })
+
+      if (!booking?.id) {
+        setFlowError(t('events.design.flow.errors.bookingResponse'))
+        return
+      }
+
+      updateDraft({ completedBookingId: booking.id })
+      navigate(PUBLIC_ROUTES.eventDesignSuccess)
+    } catch (error: unknown) {
+      if (!useAuthStore.getState().accessToken) {
+        navigate(buildLoginUrl(PUBLIC_ROUTES.eventDesign))
+        return
+      }
+      setFlowError(getApiErrorMessage(error, t('errors.generic')))
+    }
   }
 
-  const updateSchedule = (value: string, setValue: (next: string) => void) => {
-    setValue(value)
-    setScheduleUnknown(false)
-    setSaved(false)
+  const handleBandSelect = (band: ApiBand) => {
+    updateDraft({
+      selectedBandId: band.id,
+      selectedSongIds: [],
+      selectedAddonIds: [],
+    })
   }
+
+  const submitLabel =
+    draft.currentStep === 'review'
+      ? t('events.design.flow.actions.submit')
+      : draft.currentStep === 'preferences'
+        ? t('events.design.cta')
+        : t('events.design.flow.actions.next')
 
   return (
     <section
       aria-labelledby="event-design-title"
-      className="relative min-h-screen overflow-hidden bg-event-canvas pb-10"
+      className="relative min-h-screen overflow-hidden bg-event-canvas pb-12"
+      dir="rtl"
     >
-      <div className="relative mx-auto flex w-full max-w-[1248px] flex-col gap-8 px-4 pt-10 sm:px-6 lg:pt-12">
-        <Reveal distance={14}>
-          <EventDesignStepper currentStep="preferences" />
-        </Reveal>
+      <div className="relative mx-auto flex w-full max-w-[1248px] flex-col gap-7 px-4 pt-8 sm:px-6 sm:pt-10">
+        <EventDesignStepper
+          currentStep={draft.currentStep}
+          onStepSelect={goToStep}
+        />
 
-        <Reveal distance={20}>
-          <header className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex max-w-[420px] flex-col items-start gap-3 text-right">
+        <header className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex max-w-[550px] flex-col items-start gap-2 text-right">
+            {draft.currentStep === 'preferences' ? (
               <p className="flex items-center gap-2 text-sm leading-5 font-bold text-[#27847F]">
                 <span
                   aria-hidden="true"
@@ -70,208 +266,435 @@ export function EventDesignPage() {
                 />
                 {t('events.design.eyebrow')}
               </p>
-              <h1
-                className="text-3xl leading-tight font-bold text-event-heading sm:text-4xl sm:leading-[45px]"
-                id="event-design-title"
-              >
-                {t('events.design.title')}
-              </h1>
-              <p className="max-w-[338px] text-lg leading-[29px] font-normal text-[#507780]">
-                {t('events.design.subtitle')}
-              </p>
-            </div>
+            ) : null}
+            <h1
+              className="text-3xl leading-tight font-bold text-event-heading sm:text-4xl sm:leading-[45px]"
+              id="event-design-title"
+            >
+              {title}
+            </h1>
+            <p className="max-w-[440px] text-base leading-7 text-[#507780] sm:text-lg">
+              {draft.currentStep === 'preferences'
+                ? t('events.design.subtitle')
+                : t(`events.design.flow.${draft.currentStep}.subtitle`)}
+            </p>
+          </div>
 
+          {draft.currentStep === 'preferences' ? (
             <AppImage
               alt={t('events.design.heroAlt')}
-              className="h-[150px] w-full max-w-[288px] self-start rounded-[24px] object-cover sm:h-[192px] sm:self-auto"
+              className="h-[132px] w-full max-w-[240px] self-start rounded-2xl object-cover sm:h-[156px] sm:self-auto"
               height={192}
               src="/images/events/hero/darbuka.png"
               width={288}
             />
-          </header>
-        </Reveal>
+          ) : null}
+        </header>
 
         <form
           className="flex flex-col gap-6"
+          noValidate
           onSubmit={(event) => {
             event.preventDefault()
-            setSaved(true)
+            if (draft.currentStep === 'review') {
+              void handleSubmit()
+            } else {
+              handleNext()
+            }
           }}
         >
-          <Reveal distance={22}>
-            <EventDesignSection
-              headingId="event-occasion-heading"
-              helper={t('events.design.sections.occasion.helper')}
-              number={1}
-              title={t('events.design.sections.occasion.title')}
-            >
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                {occasions.map((option) => (
-                  <IconOptionButton
-                    iconSrc={option.iconSrc}
-                    key={option.id}
-                    label={option.label ?? t(option.labelKey)}
-                    onSelect={() => selectOccasion(option.id)}
-                    selected={occasion === option.id}
-                  />
-                ))}
-              </div>
-            </EventDesignSection>
-          </Reveal>
-
-          <Reveal distance={22}>
-            <EventDesignSection
-              headingId="event-style-heading"
-              helper={t('events.design.sections.style.helper')}
-              number={2}
-              title={t('events.design.sections.style.title')}
-            >
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                {styleOptions.map((option) => (
-                  <IconOptionButton
-                    iconSrc={option.iconSrc}
-                    key={option.id}
-                    label={option.label ?? t(option.labelKey)}
-                    onSelect={() => selectStyle(option.id)}
-                    selected={styles.includes(option.id)}
-                  />
-                ))}
-              </div>
-            </EventDesignSection>
-          </Reveal>
-
-          <Reveal distance={22}>
-            <EventDesignSection
-              headingId="event-regional-heading"
-              helper={t('events.design.sections.regional.helper')}
-              number={3}
-              title={t('events.design.sections.regional.title')}
-            >
-              <div className="flex flex-col gap-5">
-                {regionalGroups.map((group) => {
-                  const labelId = `event-regional-${group.id}-label`
-
-                  return (
-                    <div
-                      aria-labelledby={labelId}
-                      className="flex flex-col gap-3"
-                      key={group.id}
-                      role="group"
-                    >
-                      <p
-                        className="text-right text-sm leading-5 font-bold text-[#688087]"
-                        id={labelId}
+          <div
+            className={
+              canShowSummary
+                ? 'grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_300px]'
+                : ''
+            }
+          >
+            <div className="flex min-w-0 flex-col gap-6">
+              {draft.currentStep === 'preferences' ? (
+                <>
+                  {eventTypesQuery.isError ? (
+                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E8DCCB] bg-[#FFF9F1] px-4 py-3 text-sm text-[#675C50]">
+                      <p>{t('events.design.flow.errors.eventTypesUnavailable')}</p>
+                      <button
+                        className="font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading"
+                        onClick={() => void eventTypesQuery.refetch()}
+                        type="button"
                       >
-                        {t(group.labelKey)}
-                      </p>
-                      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                        {group.options.map((option) => (
-                          <TextOptionButton
-                            key={option.id}
-                            label={option.label ?? t(option.labelKey)}
-                            onSelect={() => selectRegionalStyle(option.id)}
-                            selected={regionalStyles.includes(option.id)}
-                          />
-                        ))}
-                      </div>
+                        {t('events.design.flow.actions.retry')}
+                      </button>
                     </div>
-                  )
-                })}
-              </div>
-            </EventDesignSection>
-          </Reveal>
+                  ) : null}
 
-          <Reveal distance={22}>
-            <EventDesignSection
-              headingId="event-schedule-heading"
-              helper={t('events.design.sections.schedule.helper')}
-              number={5}
-              title={t('events.design.sections.schedule.title')}
+                  <EventDesignSection
+                    headingId="event-occasion-heading"
+                    helper={t('events.design.sections.occasion.helper')}
+                    number={1}
+                    title={t('events.design.sections.occasion.title')}
+                  >
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                      {occasions.map((option) => (
+                        <IconOptionButton
+                          iconSrc={option.iconSrc}
+                          key={option.id}
+                          label={option.label ?? t(option.labelKey)}
+                          onSelect={() => {
+                            setFlowError(null)
+                            updateDraft({ occasionId: option.id })
+                          }}
+                          selected={draft.occasionId === option.id}
+                        />
+                      ))}
+                    </div>
+                  </EventDesignSection>
+
+                  <EventDesignSection
+                    headingId="event-style-heading"
+                    helper={t('events.design.sections.style.helper')}
+                    number={2}
+                    title={t('events.design.sections.style.title')}
+                  >
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+                      {styleOptions.map((option) => (
+                        <IconOptionButton
+                          iconSrc={option.iconSrc}
+                          key={option.id}
+                          label={option.label ?? t(option.labelKey)}
+                          onSelect={() =>
+                            updateDraft({
+                              styleIds: toggleValue(draft.styleIds, option.id),
+                            })
+                          }
+                          selected={draft.styleIds.includes(option.id)}
+                        />
+                      ))}
+                    </div>
+                  </EventDesignSection>
+
+                  <EventDesignSection
+                    headingId="event-regional-heading"
+                    helper={t('events.design.sections.regional.helper')}
+                    number={3}
+                    title={t('events.design.sections.regional.title')}
+                  >
+                    <div className="flex flex-col gap-5">
+                      {regionalGroups.map((group) => {
+                        const labelId = `event-regional-${group.id}-label`
+
+                        return (
+                          <div
+                            aria-labelledby={labelId}
+                            className="flex flex-col gap-3"
+                            key={group.id}
+                            role="group"
+                          >
+                            <p
+                              className="text-right text-sm leading-5 font-bold text-[#688087]"
+                              id={labelId}
+                            >
+                              {t(group.labelKey)}
+                            </p>
+                            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                              {group.options.map((option) => (
+                                <TextOptionButton
+                                  key={option.id}
+                                  label={
+                                    option.label ?? t(option.labelKey)
+                                  }
+                                  onSelect={() =>
+                                    updateDraft({
+                                      regionalStyleIds: toggleValue(
+                                        draft.regionalStyleIds,
+                                        option.id,
+                                      ),
+                                    })
+                                  }
+                                  selected={draft.regionalStyleIds.includes(
+                                    option.id,
+                                  )}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </EventDesignSection>
+
+                  <EventDesignSection
+                    headingId="event-schedule-heading"
+                    helper={t('events.design.sections.schedule.helper')}
+                    number={4}
+                    title={t('events.design.sections.schedule.title')}
+                  >
+                    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_240px_240px] lg:items-end">
+                      <label
+                        className="flex min-h-12 cursor-pointer items-center justify-end gap-3 text-right text-base leading-6 text-event-heading"
+                        htmlFor="event-date-unknown"
+                      >
+                        <span>
+                          {t('events.design.sections.schedule.unknown')}
+                        </span>
+                        <input
+                          checked={draft.scheduleUnknown}
+                          className="size-5 shrink-0 accent-event-heading"
+                          id="event-date-unknown"
+                          onChange={() =>
+                            updateDraft({ scheduleUnknown: true })
+                          }
+                          type="checkbox"
+                        />
+                      </label>
+
+                      <label className="flex flex-col gap-2 text-sm text-event-heading">
+                        {t('events.design.sections.schedule.startTime')}
+                        <input
+                          className="h-[49px] w-full rounded-xl border border-[#DCE5E4] bg-white px-3 text-base text-event-heading outline-none transition focus:border-event-heading/60 focus:ring-2 focus:ring-event-heading/10"
+                          dir="ltr"
+                          onChange={(event) =>
+                            updateDraft({
+                              startTime: event.target.value,
+                              scheduleUnknown: false,
+                            })
+                          }
+                          type="time"
+                          value={draft.startTime}
+                        />
+                      </label>
+
+                      <label className="flex flex-col gap-2 text-sm text-event-heading">
+                        {t('events.design.sections.schedule.date')}
+                        <input
+                          className="h-[49px] w-full rounded-xl border border-[#DCE5E4] bg-white px-3 text-base text-event-heading outline-none transition focus:border-event-heading/60 focus:ring-2 focus:ring-event-heading/10"
+                          dir="ltr"
+                          onChange={(event) =>
+                            updateDraft({
+                              eventDate: event.target.value,
+                              scheduleUnknown: false,
+                            })
+                          }
+                          type="date"
+                          value={draft.eventDate}
+                        />
+                      </label>
+                    </div>
+                  </EventDesignSection>
+                </>
+              ) : null}
+
+              {draft.currentStep === 'program' ? (
+                !isAuthenticated ? (
+                  <section className="rounded-2xl border border-event-border bg-white p-6 text-right shadow-[0_8px_24px_rgba(27,62,73,0.04)]">
+                    <h2 className="text-xl font-bold text-event-heading">
+                      {t('events.design.flow.auth.title')}
+                    </h2>
+                    <p className="mt-2 text-sm leading-6 text-[#657A80]">
+                      {t('events.design.flow.auth.description')}
+                    </p>
+                    <Link
+                      className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#1AA7A1] px-6 text-sm font-bold text-white transition-colors hover:bg-[#17938E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading"
+                      to={buildLoginUrl(PUBLIC_ROUTES.eventDesign)}
+                    >
+                      {t('events.design.flow.auth.login')}
+                    </Link>
+                  </section>
+                ) : bandsQuery.isLoading || performancesQuery.isLoading ? (
+                  <div
+                    aria-live="polite"
+                    className="flex min-h-44 items-center justify-center gap-3 rounded-2xl border border-event-border bg-white text-event-heading"
+                    role="status"
+                  >
+                    <LoaderCircle aria-hidden="true" className="size-5 animate-spin" />
+                    {t('events.design.flow.loading')}
+                  </div>
+                ) : bandsQuery.isError || performancesQuery.isError ? (
+                  <div className="rounded-2xl border border-[#E8DCCB] bg-[#FFF9F1] p-5 text-sm leading-6 text-[#675C50]">
+                    <p>{t('events.design.flow.errors.catalogUnavailable')}</p>
+                    <button
+                      className="mt-3 font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading"
+                      onClick={() => {
+                        if (bandsQuery.isError) void bandsQuery.refetch()
+                        if (performancesQuery.isError) {
+                          void performancesQuery.refetch()
+                        }
+                      }}
+                      type="button"
+                    >
+                      {t('events.design.flow.actions.retry')}
+                    </button>
+                  </div>
+                ) : (
+                  <EventProgramStep
+                    bands={bandsQuery.data ?? []}
+                    onSelectBand={handleBandSelect}
+                    onToggleAddon={(id) =>
+                      updateDraft({
+                        selectedAddonIds: toggleValue(
+                          draft.selectedAddonIds,
+                          id,
+                        ),
+                      })
+                    }
+                    onTogglePerformance={(id) =>
+                      updateDraft({
+                        selectedPerformanceIds: toggleValue(
+                          draft.selectedPerformanceIds,
+                          id,
+                        ),
+                      })
+                    }
+                    onToggleSong={(id) =>
+                      updateDraft({
+                        selectedSongIds: toggleValue(
+                          draft.selectedSongIds,
+                          id,
+                        ),
+                      })
+                    }
+                    performances={performancesQuery.data ?? []}
+                    selectedAddonIds={draft.selectedAddonIds}
+                    selectedBandId={draft.selectedBandId}
+                    selectedPerformanceIds={draft.selectedPerformanceIds}
+                    selectedSongIds={draft.selectedSongIds}
+                  />
+                )
+              ) : null}
+
+              {draft.currentStep === 'details' ? (
+                <EventDetailsStep draft={draft} onChange={updateDraft} />
+              ) : null}
+
+              {draft.currentStep === 'review' ? (
+                <EventReviewStep
+                  band={selectedBand}
+                  draft={draft}
+                  occasionLabel={occasionLabel}
+                  onEditStep={goToStep}
+                  performances={performancesQuery.data ?? []}
+                  regionalLabels={regionalLabels}
+                  styleLabels={styleLabels}
+                />
+              ) : null}
+            </div>
+
+            {canShowSummary ? (
+              <div className="xl:sticky xl:top-6">
+                <EventDesignSummary
+                  band={selectedBand}
+                  draft={draft}
+                  occasionLabel={occasionLabel}
+                  performances={performancesQuery.data ?? []}
+                />
+              </div>
+            ) : null}
+          </div>
+
+          {flowError ? (
+            <p
+              className="rounded-xl border border-[#E7C6C9] bg-[#FFF5F5] px-4 py-3 text-sm leading-6 text-[#8E3448]"
+              role="alert"
             >
-              <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_296px_296px] lg:items-end">
-                <label
-                  className="flex min-h-12 cursor-pointer items-center justify-end gap-3 text-right text-base leading-6 font-normal text-event-heading"
-                  htmlFor="event-date-unknown"
-                >
-                  <span>{t('events.design.sections.schedule.unknown')}</span>
-                  <input
-                    checked={scheduleUnknown}
-                    className="size-5 shrink-0 rounded-[2.5px] border border-[#767676] accent-event-heading"
-                    id="event-date-unknown"
-                    onChange={() => setScheduleUnknown(true)}
-                    type="radio"
-                  />
-                </label>
+              {flowError}
+            </p>
+          ) : null}
 
-                <div className="flex flex-col gap-2">
-                  <label
-                    className="text-right text-sm leading-5 font-normal text-event-heading"
-                    htmlFor="event-start-time"
-                  >
-                    {t('events.design.sections.schedule.startTime')}
-                  </label>
-                  <input
-                    className="h-[49px] w-full rounded-xl border border-[#DCE5E4] bg-white px-3 text-base leading-6 text-event-heading outline-none transition focus:border-event-heading/60 focus:ring-2 focus:ring-event-heading/10"
-                    dir="ltr"
-                    id="event-start-time"
-                    onChange={(event) =>
-                      updateSchedule(event.target.value, setStartTime)
-                    }
-                    type="time"
-                    value={startTime}
-                  />
-                </div>
-
-                <div className="flex flex-col gap-2">
-                  <label
-                    className="text-right text-sm leading-5 font-normal text-event-heading"
-                    htmlFor="event-date"
-                  >
-                    {t('events.design.sections.schedule.date')}
-                  </label>
-                  <input
-                    className="h-[49px] w-full rounded-xl border border-[#DCE5E4] bg-white px-3 text-base leading-6 text-event-heading outline-none transition focus:border-event-heading/60 focus:ring-2 focus:ring-event-heading/10"
-                    dir="ltr"
-                    id="event-date"
-                    onChange={(event) =>
-                      updateSchedule(event.target.value, setEventDate)
-                    }
-                    type="date"
-                    value={eventDate}
-                  />
-                </div>
-              </div>
-            </EventDesignSection>
-          </Reveal>
-
-          <div className="flex flex-wrap items-center justify-between gap-6 py-5">
-            <AppImage
-              alt=""
-              aria-hidden="true"
-              className="hidden h-[151px] w-[139px] object-contain sm:block"
-              height={151}
-              src="/images/register/plant-decoration.webp"
-              width={139}
-            />
+          <div className="flex flex-col-reverse items-stretch justify-between gap-4 border-t border-[#DEE7E6] pt-5 sm:flex-row sm:items-center">
+            {draft.currentStep !== 'preferences' ? (
+              <Button
+                className="w-full gap-3 sm:w-auto"
+                disabled={createBooking.isPending}
+                onClick={() => {
+                  const previousStep =
+                    draft.currentStep === 'review'
+                      ? 'details'
+                      : draft.currentStep === 'details'
+                        ? 'program'
+                        : 'preferences'
+                  goToStep(previousStep)
+                }}
+                type="button"
+                variant="secondary"
+              >
+                <ArrowRight aria-hidden="true" className="size-4" />
+                {t('events.design.flow.actions.back')}
+              </Button>
+            ) : (
+              <span className="hidden sm:block" />
+            )}
 
             <Button
-              className="w-full gap-8 sm:w-[256px]"
+              className="w-full gap-3 sm:w-auto sm:min-w-[220px]"
+              disabled={
+                createBooking.isPending ||
+                (draft.currentStep === 'review' &&
+                  eventTypesQuery.isLoading) ||
+                (draft.currentStep === 'program' &&
+                  (bandsQuery.isLoading || performancesQuery.isLoading))
+              }
               type="submit"
               variant="primary"
             >
-              <span aria-hidden="true">←</span>
-              {t('events.design.cta')}
+              {createBooking.isPending ? (
+                <LoaderCircle
+                  aria-hidden="true"
+                  className="size-4 animate-spin"
+                />
+              ) : (
+                <ArrowLeft aria-hidden="true" className="size-4" />
+              )}
+              {createBooking.isPending
+                ? t('events.design.flow.actions.submitting')
+                : submitLabel}
             </Button>
           </div>
 
-          <p
-            aria-live="polite"
-            className="min-h-6 text-right text-sm leading-5 font-medium text-event-help"
-            role="status"
-          >
-            {saved ? t('events.design.saved') : ''}
-          </p>
+          {draft.currentStep === 'review' && !isAuthenticated ? (
+            <p className="text-sm text-[#657A80]">
+              {t('events.design.flow.auth.loginPrompt')}{' '}
+              <Link
+                className="font-bold text-[#218E91] underline underline-offset-4"
+                to={buildLoginUrl(PUBLIC_ROUTES.eventDesign)}
+              >
+                {t('events.design.flow.auth.login')}
+              </Link>
+            </p>
+          ) : null}
+
+          {draft.currentStep === 'review' && eventTypesQuery.isError ? (
+            <p className="text-sm text-[#8E3448]" role="status">
+              {t('events.design.flow.errors.eventTypesUnavailable')}{' '}
+              <button
+                className="font-bold underline underline-offset-4"
+                onClick={() => void eventTypesQuery.refetch()}
+                type="button"
+              >
+                {t('events.design.flow.actions.retry')}
+              </button>
+            </p>
+          ) : null}
+
+          {draft.currentStep === 'review' && eventTypesQuery.isLoading ? (
+            <p
+              aria-live="polite"
+              className="flex items-center gap-2 text-sm text-[#657A80]"
+              role="status"
+            >
+              <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
+              {t('events.design.flow.loading')}
+            </p>
+          ) : null}
         </form>
+
+        {draft.currentStep === 'preferences' ? (
+          <AppImage
+            alt=""
+            aria-hidden="true"
+            className="hidden h-[112px] w-[103px] self-end object-contain sm:block"
+            height={151}
+            src="/images/register/plant-decoration.webp"
+            width={139}
+          />
+        ) : null}
       </div>
     </section>
   )

@@ -1,4 +1,5 @@
 import { AppImage } from '@/shared/components/app-image'
+import { Check } from 'lucide-react'
 
 interface IconOptionButtonProps {
   iconSrc: string
@@ -29,9 +30,9 @@ export function IconOptionButton({
       {selected ? (
         <span
           aria-hidden="true"
-          className="absolute end-2 top-2 flex size-[18px] items-center justify-center rounded-full border border-white text-xs leading-4"
+          className="absolute end-2 top-2 flex size-[18px] items-center justify-center rounded-full border border-white"
         >
-          ✓
+          <Check className="size-3" strokeWidth={2.5} />
         </span>
       ) : null}
       <AppImage

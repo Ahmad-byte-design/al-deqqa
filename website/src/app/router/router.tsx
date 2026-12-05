@@ -74,6 +74,11 @@ const EventDesignPage = lazy(() =>
     default: module.EventDesignPage,
   })),
 )
+const EventDesignSuccessPage = lazy(() =>
+  import('@/features/events/pages/event-design-success-page').then((module) => ({
+    default: module.EventDesignSuccessPage,
+  })),
+)
 const NotFoundPage = lazy(() =>
   import('@/shared/components/feedback/not-found-page').then((module) => ({
     default: module.NotFoundPage,
@@ -94,6 +99,7 @@ export const router = createBrowserRouter([
       { path: 'packages/:bandId/success', element: <BandSuccessPage /> },
       { path: 'contact', element: <ContactPage /> },
       { path: 'events/new', element: <EventDesignPage /> },
+      { path: 'events/new/success', element: <EventDesignSuccessPage /> },
       { path: 'join', element: <JoinPage /> },
       {
         path: 'reservations',

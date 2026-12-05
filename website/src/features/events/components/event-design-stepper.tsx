@@ -4,6 +4,7 @@ import type { EventDesignStepId } from '../types/event-design.types'
 
 interface EventDesignStepperProps {
   currentStep?: EventDesignStepId
+  onStepSelect?: (step: EventDesignStepId) => void
 }
 
 /**
@@ -12,6 +13,7 @@ interface EventDesignStepperProps {
  */
 export function EventDesignStepper({
   currentStep = 'preferences',
+  onStepSelect,
 }: EventDesignStepperProps) {
   const { t } = useTranslation('common')
   const currentIndex = Math.max(
@@ -39,29 +41,43 @@ export function EventDesignStepper({
                   className="h-px min-w-2 flex-1 bg-event-step-line"
                 />
               ) : null}
-              <span
-                aria-current={isCurrent ? 'step' : undefined}
-                className={[
-                  'flex h-9 shrink-0 items-center gap-2 rounded-full px-3 py-2 text-sm font-bold leading-5 whitespace-nowrap',
-                  isCurrent
-                    ? 'bg-event-heading text-white'
-                    : 'bg-[#ECECEC] text-[#6E777C]',
-                ].join(' ')}
-              >
-                <span className={isCurrent ? undefined : 'hidden md:inline'}>
-                  {t(step.labelKey)}
-                </span>
+              {onStepSelect && index < currentIndex ? (
+                <button
+                  aria-label={t(step.labelKey)}
+                  className="flex h-9 shrink-0 items-center gap-2 rounded-full bg-[#ECECEC] px-3 py-2 text-sm leading-5 font-bold whitespace-nowrap text-[#6E777C] transition-colors hover:bg-[#DFE7E7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading"
+                  onClick={() => onStepSelect(step.id)}
+                  type="button"
+                >
+                  <span className="hidden md:inline">{t(step.labelKey)}</span>
+                  <span className="flex size-5 items-center justify-center rounded-full bg-white/70 text-xs leading-4 text-[#6E777C]">
+                    {index + 1}
+                  </span>
+                </button>
+              ) : (
                 <span
+                  aria-current={isCurrent ? 'step' : undefined}
                   className={[
-                    'flex size-5 items-center justify-center rounded-full text-xs leading-4',
+                    'flex h-9 shrink-0 items-center gap-2 rounded-full px-3 py-2 text-sm leading-5 font-bold whitespace-nowrap',
                     isCurrent
-                      ? 'bg-white text-event-heading'
-                      : 'bg-white/70 text-[#6E777C]',
+                      ? 'bg-event-heading text-white'
+                      : 'bg-[#ECECEC] text-[#6E777C]',
                   ].join(' ')}
                 >
-                  {index + 1}
+                  <span className={isCurrent ? undefined : 'hidden md:inline'}>
+                    {t(step.labelKey)}
+                  </span>
+                  <span
+                    className={[
+                      'flex size-5 items-center justify-center rounded-full text-xs leading-4',
+                      isCurrent
+                        ? 'bg-white text-event-heading'
+                        : 'bg-white/70 text-[#6E777C]',
+                    ].join(' ')}
+                  >
+                    {index + 1}
+                  </span>
                 </span>
-              </span>
+              )}
             </li>
           )
         })}
