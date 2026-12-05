@@ -31,6 +31,13 @@ export const footerTrustBadges: readonly FooterIconItem[] = [
     iconHeight: 13.333,
     labelKey: 'home.footerHome.contract',
   },
+  {
+    id: 'guarantee',
+    iconSrc: '/images/home/footer/icon-contract.svg',
+    iconWidth: 15,
+    iconHeight: 15,
+    labelKey: 'home.footerHome.guarantee',
+  }
 ]
 
 export interface FooterContactItem extends FooterIconItem {

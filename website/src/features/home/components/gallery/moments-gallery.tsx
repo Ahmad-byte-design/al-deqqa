@@ -19,7 +19,7 @@ export function MomentsGallery() {
         <img
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute -top-8 start-0 -z-5 h-14 w-full"
+          className="pointer-events-none absolute inset-x-0 -top-8 -z-[1] block h-auto w-full"
           src="/images/home/gallery/wave-top.svg"
         />
         <ul
@@ -60,7 +60,7 @@ export function MomentsGallery() {
         <img
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute top-[275px] -z-5 h-14 w-full"
+          className="pointer-events-none absolute inset-x-0 bottom-[10px] -z-[1] block h-auto w-full"
           src="/images/home/gallery/wave-bottom.svg"
         />
       </div>
