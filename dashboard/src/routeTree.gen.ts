@@ -21,6 +21,7 @@ import { Route as AuthenticatedSettingsRouteRouteImport } from './routes/_authen
 import { Route as AuthenticatedBandsIndexRouteImport } from './routes/_authenticated/bands/index'
 import { Route as AuthenticatedBookingsIndexRouteImport } from './routes/_authenticated/bookings/index'
 import { Route as AuthenticatedCustomersIndexRouteImport } from './routes/_authenticated/customers/index'
+import { Route as AuthenticatedEventTypesIndexRouteImport } from './routes/_authenticated/event-types/index'
 import { Route as AuthenticatedPaymentsIndexRouteImport } from './routes/_authenticated/payments/index'
 import { Route as AuthenticatedSettingsIndexRouteImport } from './routes/_authenticated/settings/index'
 import { Route as AuthenticatedSettingsAppearanceRouteImport } from './routes/_authenticated/settings/appearance'
@@ -89,6 +90,12 @@ const AuthenticatedCustomersIndexRoute =
     path: '/customers/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedEventTypesIndexRoute =
+  AuthenticatedEventTypesIndexRouteImport.update({
+    id: '/event-types/',
+    path: '/event-types/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedPaymentsIndexRoute =
   AuthenticatedPaymentsIndexRouteImport.update({
     id: '/payments/',
@@ -132,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/bands/': typeof AuthenticatedBandsIndexRoute
   '/bookings/': typeof AuthenticatedBookingsIndexRoute
   '/customers/': typeof AuthenticatedCustomersIndexRoute
+  '/event-types/': typeof AuthenticatedEventTypesIndexRoute
   '/payments/': typeof AuthenticatedPaymentsIndexRoute
   '/settings/': typeof AuthenticatedSettingsIndexRoute
   '/users/': typeof AuthenticatedUsersIndexRoute
@@ -149,6 +157,7 @@ export interface FileRoutesByTo {
   '/bands': typeof AuthenticatedBandsIndexRoute
   '/bookings': typeof AuthenticatedBookingsIndexRoute
   '/customers': typeof AuthenticatedCustomersIndexRoute
+  '/event-types': typeof AuthenticatedEventTypesIndexRoute
   '/payments': typeof AuthenticatedPaymentsIndexRoute
   '/settings': typeof AuthenticatedSettingsIndexRoute
   '/users': typeof AuthenticatedUsersIndexRoute
@@ -169,6 +178,7 @@ export interface FileRoutesById {
   '/_authenticated/bands/': typeof AuthenticatedBandsIndexRoute
   '/_authenticated/bookings/': typeof AuthenticatedBookingsIndexRoute
   '/_authenticated/customers/': typeof AuthenticatedCustomersIndexRoute
+  '/_authenticated/event-types/': typeof AuthenticatedEventTypesIndexRoute
   '/_authenticated/payments/': typeof AuthenticatedPaymentsIndexRoute
   '/_authenticated/settings/': typeof AuthenticatedSettingsIndexRoute
   '/_authenticated/users/': typeof AuthenticatedUsersIndexRoute
@@ -189,6 +199,7 @@ export interface FileRouteTypes {
     | '/bands/'
     | '/bookings/'
     | '/customers/'
+    | '/event-types/'
     | '/payments/'
     | '/settings/'
     | '/users/'
@@ -206,6 +217,7 @@ export interface FileRouteTypes {
     | '/bands'
     | '/bookings'
     | '/customers'
+    | '/event-types'
     | '/payments'
     | '/settings'
     | '/users'
@@ -225,6 +237,7 @@ export interface FileRouteTypes {
     | '/_authenticated/bands/'
     | '/_authenticated/bookings/'
     | '/_authenticated/customers/'
+    | '/_authenticated/event-types/'
     | '/_authenticated/payments/'
     | '/_authenticated/settings/'
     | '/_authenticated/users/'
@@ -327,6 +340,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCustomersIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/event-types/': {
+      id: '/_authenticated/event-types/'
+      path: '/event-types'
+      fullPath: '/event-types/'
+      preLoaderRoute: typeof AuthenticatedEventTypesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/payments/': {
       id: '/_authenticated/payments/'
       path: '/payments'
@@ -387,6 +407,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedBandsIndexRoute: typeof AuthenticatedBandsIndexRoute
   AuthenticatedBookingsIndexRoute: typeof AuthenticatedBookingsIndexRoute
   AuthenticatedCustomersIndexRoute: typeof AuthenticatedCustomersIndexRoute
+  AuthenticatedEventTypesIndexRoute: typeof AuthenticatedEventTypesIndexRoute
   AuthenticatedPaymentsIndexRoute: typeof AuthenticatedPaymentsIndexRoute
   AuthenticatedUsersIndexRoute: typeof AuthenticatedUsersIndexRoute
   AuthenticatedBandsBandIdIndexRoute: typeof AuthenticatedBandsBandIdIndexRoute
@@ -398,6 +419,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedBandsIndexRoute: AuthenticatedBandsIndexRoute,
   AuthenticatedBookingsIndexRoute: AuthenticatedBookingsIndexRoute,
   AuthenticatedCustomersIndexRoute: AuthenticatedCustomersIndexRoute,
+  AuthenticatedEventTypesIndexRoute: AuthenticatedEventTypesIndexRoute,
   AuthenticatedPaymentsIndexRoute: AuthenticatedPaymentsIndexRoute,
   AuthenticatedUsersIndexRoute: AuthenticatedUsersIndexRoute,
   AuthenticatedBandsBandIdIndexRoute: AuthenticatedBandsBandIdIndexRoute,
