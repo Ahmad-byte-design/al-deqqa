@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { AppImage } from '@/shared/components/app-image'
 
 export function BandCustomizeHero() {
   const { t } = useTranslation('common')
@@ -16,26 +17,23 @@ export function BandCustomizeHero() {
 
       <div className="relative flex flex-col items-center gap-8 lg:flex-row lg:justify-between lg:gap-10">
         <div className="relative order-2 flex shrink-0 items-center justify-center lg:order-2">
-          <div className="relative size-[180px] rounded-full bg-[radial-gradient(70.71%_70.71%_at_50%_50%,#112F3B_0%,#173947_55%,#112F3B_100%)] shadow-[0_24px_35px_rgba(5,29,37,0.3)] sm:size-[218px]">
-            <div className="absolute inset-[-20px] rounded-full border border-dashed border-white/15" />
-            <div className="absolute inset-[31%] rounded-full border-[15px] border-[#F5A623]/90" />
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="flex size-[42px] items-center justify-center rounded-full bg-[#FAF9F5]">
-                <svg aria-hidden="true" fill="none" height="24" viewBox="0 0 24 24" width="24">
-                  <path d="M15 4.5 19.5 9 10.5 18H6v-4.5L15 4.5Z" stroke="#0D7774" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
-                  <path d="M13.5 6 18 10.5" stroke="#0D7774" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
-                </svg>
-              </div>
-            </div>
-            <div className="absolute -bottom-2 -start-3 flex items-end gap-[5px] opacity-85 sm:-start-4">
-              {[22, 38, 54, 30, 68, 45, 58, 26, 72, 42, 60, 34, 50].map((h, i) => (
-                <span
-                  className="w-[3px] rounded bg-[linear-gradient(0deg,#F5A623_0%,#F9D080_100%)]"
-                  key={i}
-                  style={{ height: `${h}px` }}
-                />
-              ))}
-            </div>
+          <div className="relative h-[180px] w-[240px] sm:h-[220px] sm:w-[300px]">
+            <AppImage
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 mx-auto w-full"
+              height={40}
+              src="/images/packages/waves-music.svg"
+              width={40}
+            />
+            <AppImage
+              alt=""
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-[28%] w-[56%] -translate-x-1/2 animate-[spin_6s_linear_infinite]"
+              height={328}
+              src="/images/packages/vinyl-record.png"
+              width={328}
+            />
           </div>
         </div>
 
