@@ -1,32 +1,34 @@
-# AnimatedIcon
+# Animated Icon
 
-Reusable `.lottie` icon component for the Al-Daqqa website, built on `@lottiefiles/dotlottie-react`.
+`AnimatedIcon` is a reusable wrapper for `.lottie` animations, implemented with `@lottiefiles/dotlottie-react`. Use it for icons that need animation while keeping assets registered by semantic name.
 
-## Location
+## Files and assets
 
 - Component: `website/src/shared/components/animated-icon/`
-- Assets: `website/public/lottie/*.lottie` (served as static files)
-- Registry: `website/src/shared/components/animated-icon/animation-registry.ts`
+- Animation assets: `website/public/lottie/`
+- Animation registry: `website/src/shared/components/animated-icon/animation-registry.ts`
 
-## Current registry
+Only the `logo` animation is currently registered. The project otherwise prefers SVG icons; register a Lottie animation only when it is needed.
 
-Only `logo` is currently registered. Other `.lottie` assets were removed to keep icon usage SVG-first unless a Lottie asset is explicitly needed.
+## Register an animation
 
-## Registering a New Animation
+1. Add the `.lottie` asset to `website/public/lottie/`.
+2. Register its semantic name in `animation-registry.ts`:
 
-1. Export the animation as `.lottie` and place it in `website/public/lottie/`.
-2. Add a semantic entry to `animationRegistry` in `animation-registry.ts`:
+   ```ts
+   export const animationRegistry = {
+     logo: '/lottie/logo.lottie',
+     'my-icon': '/lottie/my-icon.lottie',
+   } as const
+   ```
 
-```ts
-export const animationRegistry = {
-  logo: '/lottie/logo.lottie',
-  'my-icon': '/lottie/my-icon.lottie',
-} as const
-```
+3. Use the registered name with the component:
 
-3. Use the semantic name with `<AnimatedIcon name="my-icon" />`.
+   ```tsx
+   <AnimatedIcon name="my-icon" />
+   ```
 
-Only register animations that exist in `public/lottie/`. Keep names semantic (what the icon means), not visual.
+Register only assets that exist in `public/lottie/`. Choose names that describe the icon's meaning rather than its visual appearance.
 
 ## Usage
 
@@ -38,36 +40,38 @@ import { AnimatedIcon } from '@/shared/components/animated-icon'
 <AnimatedIcon
   name="logo"
   size={48}
-  aria-label="Al-Daqqa logo"
+  aria-label="Al-Deqqa logo"
   playWhenInView
 />
 ```
 
 ## Props
 
-| Prop | Type | Default | Notes |
-|------|------|---------|-------|
-| `name` | `AnimationName` | - | Semantic key from `animationRegistry`. Preferred over `src`. |
-| `src` | `string` | - | Direct `.lottie` URL/data. Use when not in registry. |
-| `size` | `number \| string` | `24` | Applied to width and height when explicit dimensions are omitted. |
-| `width` | `number \| string` | - | Overrides width. |
-| `height` | `number \| string` | - | Overrides height. |
-| `autoplay` | `boolean` | `false` | Plays on mount. Disabled when user prefers reduced motion. |
-| `loop` | `boolean` | `true` | Loops playback. Disabled when user prefers reduced motion. |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `name` | `AnimationName` | — | Semantic name from `animationRegistry`. Preferred over `src`. |
+| `src` | `string` | — | Direct `.lottie` URL or data for an unregistered animation. |
+| `size` | `number \| string` | `24` | Sets both dimensions unless `width` or `height` is provided. |
+| `width` | `number \| string` | — | Overrides the width. |
+| `height` | `number \| string` | — | Overrides the height. |
+| `autoplay` | `boolean` | `false` | Start playback on mount. |
+| `loop` | `boolean` | `true` | Loop playback when triggered. |
 | `speed` | `number` | `1` | Playback speed multiplier. |
-| `playOnHover` | `boolean` | `false` | Plays on hover/focus, pauses on leave/blur. |
-| `playWhenInView` | `boolean` | `false` | Plays while the icon is near/in the viewport; pauses when it leaves. |
-| `playOnClick` | `boolean` | `false` | Toggles/replays on click and keyboard (Enter/Space). |
-| `className` | `string` | - | Wrapper classes; use for layout/sizing compatibility. |
-| `style` | `CSSProperties` | - | Wrapper inline styles. |
-| `aria-label` | `string` | - | Provide for meaningful icons. |
-| `aria-hidden` | `boolean` | `true` when no label | Decorative icons are hidden by default. |
-| `dotLottieRefCallback` | `(DotLottie \| null) => void` | - | Access DotLottie instance for controlled playback. |
-| `onReady` | `() => void` | - | Called when animation is loaded. |
+| `playOnHover` | `boolean` | `false` | Play on pointer hover or focus; pause on leave or blur. |
+| `playWhenInView` | `boolean` | `false` | Play while near or within the viewport; pause when out of view. |
+| `playOnClick` | `boolean` | `false` | Toggle playback on click or keyboard activation with Enter or Space. |
+| `className` | `string` | — | CSS classes for the wrapper. |
+| `style` | `CSSProperties` | — | Inline styles for the wrapper. |
+| `aria-label` | `string` | — | Accessible label for meaningful icons. |
+| `aria-hidden` | `boolean \| 'true' \| 'false'` | `true` when unlabeled | Whether to hide the icon from assistive technology. |
+| `dotLottieRefCallback` | `(DotLottie \| null) => void` | — | Callback for accessing the DotLottie instance. |
+| `onReady` | `() => void` | — | Callback invoked when the animation is ready. |
 
-## Playback Behavior
+The component also accepts standard `HTMLDivElement` attributes.
 
-- **Default**: static first frame, no autoplay. Loop defaults to true for when playback is triggered.
-- **In view**: use `playWhenInView` for subtle motion while visible.
-- **Hover/click**: available for interaction-driven playback.
-- **Reduced motion**: when `prefers-reduced-motion: reduce` is active, playback is suppressed and the icon stays on the first frame.
+## Playback and accessibility
+
+- By default, the animation stays on its first frame and does not play automatically.
+- Set `autoplay`, `playOnHover`, `playWhenInView`, or `playOnClick` to control playback.
+- When `prefers-reduced-motion: reduce` is enabled, playback is suppressed and the icon stays on its first frame.
+- Provide `aria-label` for meaningful icons. Unlabeled icons are hidden from assistive technology by default.

@@ -1,60 +1,73 @@
 # Al-Deqqa (علدقة)
 
-**Al-Deqqa** is an online booking platform for traditional Levantine entertainment troupes. It lets customers browse and book **Shami Arada (العراضة الشامية)** groups, **Dabke (الدبكة)** troupes, and live **music bands** for weddings, celebrations, and other events.
+Al-Deqqa is a booking platform for traditional Levantine entertainment. Customers can discover Shami Arada (العراضة الشامية), Dabke (الدبكة), and music groups, then arrange entertainment for weddings, celebrations, and other events.
 
-🌐 Live site: [al-deqqa.vercel.app](https://al-deqqa.vercel.app)
+**Live website:** [al-deqqa.vercel.app](https://al-deqqa.vercel.app)
 
-## Overview
+## Repository structure
 
-The project is a monorepo made up of the following parts:
+| Path | Description |
+| --- | --- |
+| [`website`](./website) | Customer-facing website for discovering groups, creating bookings, and managing reservations. |
+| [`dashboard`](./dashboard) | Arabic, right-to-left administration dashboard for managing platform activity. |
+| [`docs/openapi`](./docs/openapi) | OpenAPI specification for the platform API. |
+| [`dashboard/docs/api-contract.yaml`](./dashboard/docs/api-contract.yaml) | API contract used by the dashboard. |
 
-| Folder | Description |
-|---|---|
-| [`website`](./website) | The public-facing website where customers discover troupes and request bookings. |
-| [`dashboard`](./dashboard) | The admin dashboard (Arabic, RTL) for managing bookings, troupes, customers, payments, and viewing statistics. |
-| [`docs/openapi`](./docs/openapi) | OpenAPI documentation describing the backend REST API used by the website and the dashboard. |
+The website and dashboard are separate frontend applications. Each has its own dependencies, environment configuration, development server, and production build.
 
-## Key Features
+## Technology
 
-- Browse troupes by type (Arada, Dabke, music bands), city, and price
-- Online booking requests with date, venue, and event details
-- Admin dashboard for managing bookings, troupes, customers, and payments
-- Full Arabic interface with right-to-left (RTL) support
-- REST API with documented endpoints
-
-## Tech Stack
-
-- **Dashboard:** React, Vite, TypeScript, shadcn/ui, Tailwind CSS, TanStack Router / Query / Table
+- **Frontend:** React, TypeScript, and Vite
+- **Website:** React Router, TanStack Query, i18next, and Tailwind CSS
+- **Dashboard:** TanStack Router, TanStack Query, TanStack Table, and Tailwind CSS
 - **API:** REST, documented with OpenAPI
-- **Hosting:** Vercel
+- **Deployment:** Vercel
 
-## Getting Started
+## Requirements
 
-Each app is installed and run from its own folder:
+- Node.js and npm
+- Access to the backend API for application data and authentication
+
+## Getting started
+
+Choose an application and run these commands from its directory:
 
 ```bash
-cd dashboard   # or: cd website
-npm install
+cd website
+npm ci
+```
+
+Or:
+
+```bash
+cd dashboard
+npm ci
+```
+
+Copy that application's `.env.example` to `.env`, then configure `VITE_API_BASE_URL`. The example value `/api/v1` uses the Vite development proxy, which forwards API requests to `http://localhost:3000`. For a deployed build, set the variable to the backend's absolute API URL.
+
+Start the development server from the application directory:
+
+```bash
 npm run dev
 ```
 
-Create a `.env` file in the app folder and set the API base URL:
+## Build and verification
 
-```
-VITE_API_URL=https://your-backend.com/api
-```
-
-To create a production build:
+Run commands from either `website` or `dashboard`:
 
 ```bash
 npm run build
-npm run preview
+npm run lint
+npm test
 ```
+
+The available scripts vary slightly by application. See its `package.json` for additional type-checking, coverage, browser, and preview commands. To serve a production build locally, run `npm run preview` after building.
 
 ## Deployment
 
-Each app is deployed to Vercel as a separate project. Set the **Root Directory** to the app folder (`website` or `dashboard`) and add the required environment variables in the Vercel project settings.
+Deploy the website and dashboard as separate Vercel projects. Set each project's root directory to `website` or `dashboard`, and configure `VITE_API_BASE_URL` in the project settings for the intended API environment.
 
 ## Acknowledgements
 
-The dashboard is built on top of the open-source [shadcn-admin](https://github.com/satnaing/shadcn-admin) template (MIT License).
+The dashboard is based on the open-source [shadcn-admin](https://github.com/satnaing/shadcn-admin) project, distributed under the MIT License.

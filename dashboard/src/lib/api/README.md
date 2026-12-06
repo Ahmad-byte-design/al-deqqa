@@ -1,13 +1,20 @@
-# API Client
+# Dashboard API Client
 
-Axios client configuration with authentication and token refresh:
+The shared API client is implemented in this directory. It centralizes request configuration, authentication, token refresh, and user-facing API error messages.
 
-- **Base client** (`client.ts`): Configured with the API base URL from environment variables, JSON headers, 15s timeout
-- **Request interceptor**: Automatically attaches `Authorization: Bearer <accessToken>` header (except for `/auth/login` and `/auth/refresh`)
-- **Response interceptor**: Handles 401 responses with silent token refresh
-  - Single-flight refresh: if multiple requests fail with 401, only one refresh call is made
-  - Queues failed requests and retries them after refresh succeeds
-  - If refresh fails, clears the session and calls the unauthorized handler (set by `main.tsx`)
-- **Error handling** (`errors.ts`): Extracts user-friendly Arabic messages from API error responses, handles network errors and timeouts
+## Client configuration
 
-The client avoids circular dependencies by accessing the auth store via a global reference rather than direct imports.
+`client.ts` creates an Axios instance using `VITE_API_BASE_URL`, JSON request headers, and a 15-second timeout.
+
+## Authentication and token refresh
+
+- The request interceptor attaches the current access token as a bearer token, except for login and token-refresh requests.
+- On an eligible `401` response, the client attempts to refresh the session.
+- Concurrent unauthorized requests share a single refresh request and wait for its result before retrying.
+- If refresh fails, queued requests are rejected, the session is cleared, and the unauthorized handler registered by `main.tsx` is called.
+
+The client accesses authentication state without importing application bootstrap code directly, avoiding a circular dependency.
+
+## Error messages
+
+`errors.ts` extracts messages from API responses and provides Arabic messages for network failures, timeouts, and common HTTP status codes.

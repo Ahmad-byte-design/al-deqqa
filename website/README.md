@@ -1,75 +1,70 @@
-# React + TypeScript + Vite
+# Al-Deqqa Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The Al-Deqqa website is the customer-facing application for discovering traditional Levantine entertainment groups and arranging event bookings. It supports Arabic and English content, with Arabic as the default locale.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Browse entertainment groups and packages
+- Review group details, availability, and customer reviews
+- Create and manage bookings and reservations
+- Access account, favorites, and payment flows
+- Use the interface in Arabic or English
 
-## React Compiler
+## Technology
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React and TypeScript
+- Vite
+- React Router and TanStack Query
+- i18next for localization
+- Tailwind CSS
+- Vitest and Playwright for testing
 
-## Expanding the ESLint configuration
+## Requirements
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js and npm
+- Access to the platform API
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting started
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+From this directory, install the locked dependencies:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm ci
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Copy `.env.example` to `.env`. The local configuration uses `/api/v1`; Vite proxies API requests to `http://localhost:3000`. For a deployed build, set `VITE_API_BASE_URL` to the backend API's absolute URL.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+The environment file also supports:
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `VITE_API_BASE_URL` | API base URL or root-relative path | Required |
+| `VITE_APP_NAME` | Application name | `Al-Daqqa` |
+| `VITE_APP_ENV` | Application environment (`development`, `test`, `staging`, or `production`) | `development` |
+| `VITE_DEFAULT_LOCALE` | Default locale (`ar` or `en`) | `ar` |
 
+Only frontend-safe values belong in `VITE_` variables. Do not put private API keys, payment credentials, or other secrets in the website environment.
+
+Start the development server:
+
+```bash
+npm run dev
 ```
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server. |
+| `npm run build` | Type-check the project and create a production build. |
+| `npm run preview` | Preview the production build locally. |
+| `npm run lint` | Run ESLint. |
+| `npm run typecheck` | Run the TypeScript project checks. |
+| `npm test` | Run the Vitest test suite. |
+| `npm run test:e2e` | Run the Playwright end-to-end tests. |
+
+Coverage and watch-mode scripts are also available in `package.json`.
+
+## Deployment
+
+The website can be deployed independently from the dashboard. When configuring a hosting project, use this directory as its root and set `VITE_API_BASE_URL` to the API endpoint for the target environment.

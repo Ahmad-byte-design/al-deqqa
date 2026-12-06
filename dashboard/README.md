@@ -1,133 +1,57 @@
-# Shadcn Admin Dashboard
+# Al-Deqqa Administration Dashboard
 
-Admin Dashboard UI crafted with Shadcn and Vite. Built with responsiveness and accessibility in mind.
+The dashboard is the Arabic, right-to-left administration interface for the Al-Deqqa booking platform. It provides operational views for bookings, entertainment groups, customers, users, event types, payments, and dashboard statistics.
 
-![alt text](public/images/shadcn-admin.png)
+## Technology
 
-I've been creating dashboard UIs at work and for my personal projects. I always wanted to make a reusable collection of dashboard UI for future projects; and here it is now. While I've created a few custom components, some of the code is directly adapted from ShadcnUI examples.
+- React and TypeScript
+- Vite
+- TanStack Router, Query, and Table
+- Tailwind CSS, Radix UI, and shadcn/ui components
+- Zustand for client-side state
 
-> This is not a starter project (template) though. I'll probably make one in the future.
+## Requirements
 
-## Features
+- Node.js and npm
+- Access to the platform API
 
-- Light/dark mode
-- Responsive
-- Accessible
-- With built-in Sidebar component
-- Global search command
-- 10+ pages
-- Extra custom components
-- RTL support
+## Getting started
 
-<details>
-<summary>Customized Components (click to expand)</summary>
-
-This project uses Shadcn UI components, but some have been slightly modified for better RTL (Right-to-Left) support and other improvements. These customized components differ from the original Shadcn UI versions.
-
-If you want to update components using the Shadcn CLI (e.g., `npx shadcn@latest add <component>`), it's generally safe for non-customized components. For the listed customized ones, you may need to manually merge changes to preserve the project's modifications and avoid overwriting RTL support or other updates.
-
-> If you don't require RTL support, you can safely update the 'RTL Updated Components' via the Shadcn CLI, as these changes are primarily for RTL compatibility. The 'Modified Components' may have other customizations to consider.
-
-### Modified Components
-
-- scroll-area
-- sonner
-- separator
-
-### RTL Updated Components
-
-- alert-dialog
-- calendar
-- command
-- dialog
-- dropdown-menu
-- select
-- table
-- sheet
-- sidebar
-- switch
-
-**Notes:**
-
-- **Modified Components**: These have general updates, potentially including RTL adjustments.
-- **RTL Updated Components**: These have specific changes for RTL language support (e.g., layout, positioning).
-- For implementation details, check the source files in `src/components/ui/`.
-- All other Shadcn UI components in the project are standard and can be safely updated via the CLI.
-
-</details>
-
-## Tech Stack
-
-**UI:** [ShadcnUI](https://ui.shadcn.com) (TailwindCSS + RadixUI)
-
-**Build Tool:** [Vite](https://vitejs.dev/)
-
-**Routing:** [TanStack Router](https://tanstack.com/router/latest)
-
-**Type Checking:** [TypeScript](https://www.typescriptlang.org/)
-
-**Linting/Formatting:** [ESLint](https://eslint.org/) & [Prettier](https://prettier.io/)
-
-**Icons:** [Lucide Icons](https://lucide.dev/icons/), [Tabler Icons](https://tabler.io/icons) (Brand icons only)
-
-**Auth (partial):** [Clerk](https://go.clerk.com/GttUAaK)
-
-## Run Locally
-
-Clone the project
+From this directory, install the locked dependencies:
 
 ```bash
-  git clone https://github.com/satnaing/shadcn-admin.git
+npm ci
 ```
 
-Go to the project directory
+Copy `.env.example` to `.env` and set `VITE_API_BASE_URL`. The default `/api/v1` value is intended for local development; Vite proxies `/api` requests to `http://localhost:3000`. For deployments, set an absolute URL for the backend API.
+
+Start the development server:
 
 ```bash
-  cd shadcn-admin
+npm run dev
 ```
 
-Install dependencies
+## Available scripts
 
-```bash
-  pnpm install
-```
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server. |
+| `npm run build` | Type-check the project and create a production build. |
+| `npm run preview` | Preview the production build locally. |
+| `npm run lint` | Run ESLint. |
+| `npm test` | Run the Vitest browser tests in headless mode. |
+| `npm run test:coverage` | Run the test suite with coverage reporting. |
 
-Start the server
+See `package.json` for additional test and formatting scripts.
 
-```bash
-  pnpm run dev
-```
+## API client
 
-## Sponsoring this project ❤️
+The shared Axios client attaches access tokens to requests and handles unauthorized responses by refreshing the session and retrying failed requests. API error responses are converted to user-facing Arabic messages. See the [API client notes](./src/lib/api/README.md) for details.
 
-If you find this project helpful or use this in your own work, consider [sponsoring me](https://github.com/sponsors/satnaing) to support development and maintenance. You can [buy me a coffee](https://buymeacoffee.com/satnaing) as well. Don’t worry, every penny helps. Thank you! 🙏
+## API contract
 
-For questions or sponsorship inquiries, feel free to reach out at [satnaingdev@gmail.com](mailto:satnaingdev@gmail.com).
+The dashboard API contract is available at [`docs/api-contract.yaml`](./docs/api-contract.yaml).
 
-### Current Sponsors
+## Credits
 
-<table>
-  <tr>
-    <td align="center" width="140">
-      <a href="https://www.shadcnblocks.com/admin-dashboard">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset=".github/assets/sponsors/shadcnblocks-white.svg">
-          <img src=".github/assets/sponsors/shadcnblocks.svg" alt="" height="64">
-        </picture>
-        <br>
-        <b>Shadcnblocks</b>
-      </a>
-    </td>
-    <td align="center" width="140">
-      <a href="mailto:satnaingdev@gmail.com?subject=shadcn-admin%20sponsorship">Your logo here</a>
-    </td>
-  </tr>
-</table>
-
-## Author
-
-Crafted with 🤍 by [@satnaing](https://github.com/satnaing)
-
-## License
-
-Licensed under the [MIT License](https://choosealicense.com/licenses/mit/)
+This dashboard includes components based on [shadcn-admin](https://github.com/satnaing/shadcn-admin), an open-source project distributed under the MIT License. Some UI components have been adapted for this project, including right-to-left layout support.
