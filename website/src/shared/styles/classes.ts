@@ -46,14 +46,14 @@ export const buttonVariantContinue = `${figmaButtonBase} h-14 min-w-[256px] bg-e
 const registerButtonBase =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent font-sans transition-colors duration-150 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60'
 
-export const buttonVariantRegister = `${registerButtonBase} h-[62px] w-full bg-register-heading px-6 text-[17px] font-bold leading-none text-register-on-dark shadow-[0_6px_14px_rgba(21,91,101,0.15)] hover:bg-brand-deep focus-visible:outline-register-heading`
+export const buttonVariantRegister = `${registerButtonBase} h-[43px] w-full bg-register-heading px-4 text-[12px] font-bold leading-none text-register-on-dark shadow-[0_4px_10px_rgba(21,91,101,0.15)] hover:bg-brand-deep focus-visible:outline-register-heading`
 
-export const buttonVariantRegisterSocial = `${registerButtonBase} h-[58px] w-[238px] max-w-full bg-white px-3 text-[12px] font-medium leading-tight text-brand hover:bg-register-canvas focus-visible:outline-brand`
+export const buttonVariantRegisterSocial = `${registerButtonBase} h-[41px] w-[167px] max-w-full bg-white px-2 text-[10px] font-medium leading-tight text-brand hover:bg-register-canvas focus-visible:outline-brand`
 
 /* Figma login frame (node 318:609). */
 export const buttonVariantLogin = buttonVariantRegister
 
-export const buttonVariantLoginSocial = `${registerButtonBase} h-[58px] w-[238px] max-w-full border-transparent bg-login-social px-3 text-[12px] font-medium leading-tight text-brand hover:bg-register-canvas focus-visible:outline-brand`
+export const buttonVariantLoginSocial = `${registerButtonBase} h-[41px] w-[167px] max-w-full border-transparent bg-login-social px-2 text-[10px] font-medium leading-tight text-brand hover:bg-register-canvas focus-visible:outline-brand`
 
 /* Figma contact frame (node 398:1326). */
 const contactButtonBase =

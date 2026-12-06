@@ -202,7 +202,7 @@ export async function confirmBooking(
 ): Promise<ApiBooking> {
   const { data } = await apiClient.patch<ApiBooking>(
     `/admin/bookings/${encodeURIComponent(bookingId)}/status`,
-    { status: 'confirmed' },
+    { status: 'awaiting_deposit' },
     { signal },
   )
   return data

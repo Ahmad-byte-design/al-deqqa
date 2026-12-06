@@ -17,20 +17,20 @@ export function LoginOptions({
   const { t } = useTranslation('auth')
 
   return (
-    <div className="flex min-h-11 items-center justify-between gap-3 px-1">
+    <div className="flex min-h-8 items-center justify-between gap-2 px-1">
       <label
-        className="flex cursor-pointer items-center gap-3 text-[14px] leading-[150%] text-[#2A5764]"
+        className="flex cursor-pointer items-center gap-2 text-[10px] leading-[150%] text-[#2A5764]"
         htmlFor={LOGIN_REMEMBER_INPUT_ID}
       >
         <span>{t('login.rememberMe')}</span>
         <Checkbox
-          className="peer size-[22px] cursor-pointer appearance-none rounded-[6px] border border-register-icon bg-white checked:border-register-heading checked:bg-register-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-heading"
-          containerClassName="size-[22px]"
+          className="peer size-[15px] cursor-pointer appearance-none rounded-[4px] border border-register-icon bg-white checked:border-register-heading checked:bg-register-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-heading"
+          containerClassName="size-[15px]"
           id={LOGIN_REMEMBER_INPUT_ID}
           indicator={
             <Check
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 m-auto size-4 text-register-on-dark opacity-0 peer-checked:opacity-100"
+              className="pointer-events-none absolute inset-0 m-auto size-3 text-register-on-dark opacity-0 peer-checked:opacity-100"
               strokeWidth={3}
             />
           }
@@ -38,7 +38,7 @@ export function LoginOptions({
         />
       </label>
       <button
-        className={`${loginFocusClass} inline-flex min-h-11 items-center text-[14px] font-bold leading-[150%] text-register-link hover:underline hover:underline-offset-4`}
+        className={`${loginFocusClass} inline-flex min-h-8 items-center text-[10px] font-bold leading-[150%] text-register-link hover:underline hover:underline-offset-4`}
         onClick={onForgotPassword}
         type="button"
       >
