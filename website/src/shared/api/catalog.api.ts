@@ -121,6 +121,7 @@ const ABSOLUTE_URL_PATTERN = /^https?:\/\//i
  */
 export function resolveApiMediaUrl(mediaUrl: string): string {
   if (!mediaUrl || ABSOLUTE_URL_PATTERN.test(mediaUrl)) return mediaUrl
+  if (mediaUrl.startsWith('/images/')) return mediaUrl
 
   if (ABSOLUTE_URL_PATTERN.test(env.VITE_API_BASE_URL)) {
     return new URL(mediaUrl, new URL(env.VITE_API_BASE_URL).origin).toString()
