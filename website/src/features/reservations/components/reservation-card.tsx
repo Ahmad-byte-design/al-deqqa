@@ -9,7 +9,7 @@ import {
   type ReservationStatus,
 } from '../data/reservations-content'
 
-export type ReservationAction = 'cancel' | 'confirm'
+export type ReservationAction = 'cancel' | 'confirm' | 'pay'
 
 interface ReservationCardProps {
   actionNotice?: string
@@ -20,22 +20,28 @@ interface ReservationCardProps {
 const statusStyles: Record<ReservationStatus, string> = {
   awaitingConfirmation: 'bg-[#E4F7F5] text-[#137F7D]',
   processing: 'bg-[#FFF4DC] text-[#A97418]',
+  awaitingDeposit: 'bg-[#E8F2FF] text-[#2F6FD6]',
   confirmed: 'bg-[#1FB3AE] text-white',
   cancelled: 'bg-[#F5EDEF] text-[#8B6670]',
+  expired: 'bg-[#F3F4F6] text-[#7B8794]',
 }
 
 const statusDotStyles: Record<ReservationStatus, string> = {
   awaitingConfirmation: 'bg-[#137F7D]',
   processing: 'bg-[#A97418]',
+  awaitingDeposit: 'bg-[#4A8DFF]',
   confirmed: 'bg-white',
   cancelled: 'bg-[#8B6670]',
+  expired: 'bg-[#9AA6B2]',
 }
 
 const statusLabelKeys: Record<ReservationStatus, string> = {
   awaitingConfirmation: 'reservations.statuses.awaitingConfirmation',
   processing: 'reservations.statuses.processing',
+  awaitingDeposit: 'reservations.statuses.awaitingDeposit',
   confirmed: 'reservations.statuses.confirmed',
   cancelled: 'reservations.statuses.cancelled',
+  expired: 'reservations.statuses.expired',
 }
 
 function formatPrice(value: number) {
@@ -61,9 +67,13 @@ export function ReservationCard({
   const displayPrice = formatPrice(reservation.price)
   const detailsId = `reservation-details-${reservation.id}`
 
-  const canCancel = status === 'awaitingConfirmation' || status === 'processing'
+  const canCancel =
+    status === 'awaitingConfirmation' ||
+    status === 'processing' ||
+    status === 'awaitingDeposit'
   const canConfirm = status === 'awaitingConfirmation' || status === 'processing'
   const confirmDisabled = status === 'processing'
+  const canPay = reservation.payable ?? status === 'awaitingDeposit'
 
   return (
     <article className="overflow-hidden rounded-[20px] border border-[#E4EBE9] bg-white/[0.92] shadow-[0_8px_24px_rgba(24,63,73,0.043)] lg:flex lg:min-h-[220px]">
@@ -154,6 +164,14 @@ export function ReservationCard({
                   </button>
                 ) : null}
               </div>
+            ) : canPay ? (
+              <button
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[12px] bg-[#1FB3AE] px-4 py-2 text-[12px] font-bold leading-[18px] text-white shadow-[0_9px_20px_rgba(31,179,174,0.18)] transition-colors hover:bg-[#1aa39f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1FB3AE] lg:min-h-[37px]"
+                onClick={() => onAction('pay')}
+                type="button"
+              >
+                {t('reservations.actions.pay')}
+              </button>
             ) : (
               <span aria-hidden="true" />
             )}

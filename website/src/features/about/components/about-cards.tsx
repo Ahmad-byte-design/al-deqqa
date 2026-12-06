@@ -21,10 +21,10 @@ export function AboutCards({ className = '' }: { className?: string }) {
   return (
     <section
       aria-label={t('about.figma.labels.cards')}
-      className={`mx-auto w-full max-w-[1200px] px-4 pt-4 sm:px-0 ${className}`}
+      className={`mx-auto w-full max-w-[1200px] px-4 pt-4 sm:px-6 xl:px-0 ${className}`}
     >
       <div className="grid gap-5 lg:grid-cols-3">
-        <article className="flex min-h-[168px] flex-col items-center rounded-[24px] bg-card-mint p-7 shadow-[0_4px_2px_rgba(0,0,0,0.05)]">
+        <article className="flex min-h-[168px] min-w-0 flex-col items-center rounded-[24px] bg-card-mint p-7 shadow-[0_4px_2px_rgba(0,0,0,0.05)]">
           <div className="flex items-center gap-3 pb-4">
             <span className="flex size-10 items-center justify-center rounded-full border-2 border-brand">
               <img
@@ -45,7 +45,7 @@ export function AboutCards({ className = '' }: { className?: string }) {
           </div>
         </article>
 
-        <article className="relative flex min-h-[168px] flex-col items-center rounded-[24px] bg-brand p-7 text-white shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)]">
+        <article className="relative flex min-h-[168px] min-w-0 flex-col items-center rounded-[24px] bg-brand p-7 text-white shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)]">
           <div className="flex items-center gap-3 pb-4">
             <span className="flex size-10 items-center justify-center rounded-full border-2 border-white">
               <img
@@ -66,7 +66,7 @@ export function AboutCards({ className = '' }: { className?: string }) {
           </div>
         </article>
 
-        <article className="flex min-h-[168px] flex-col items-center rounded-[24px] bg-card-mint px-7 pb-8 pt-7 shadow-[0_4px_2px_rgba(0,0,0,0.05)]">
+        <article className="flex min-h-[168px] min-w-0 flex-col items-center rounded-[24px] bg-card-mint px-7 pb-8 pt-7 shadow-[0_4px_2px_rgba(0,0,0,0.05)]">
           <div className="flex items-center gap-3 pb-4">
             <img
               alt=""
@@ -82,13 +82,13 @@ export function AboutCards({ className = '' }: { className?: string }) {
           <div className="flex w-full justify-center pt-1">
             {coreValues.map((value, index) => (
               <div
-                className={`flex flex-1 flex-col items-center px-1 text-center ${
+                className={`flex min-w-0 flex-1 flex-col items-center px-1 text-center ${
                   index > 0 ? 'border-s border-line-mint' : ''
                 }`}
                 key={value.id}
               >
                 <ValueIcon parts={value.iconParts} />
-                <span className="text-[16px] font-normal leading-[24px] text-brand">
+                <span className="break-words text-[16px] font-normal leading-[24px] text-brand">
                   {t(value.labelKey)}
                 </span>
               </div>

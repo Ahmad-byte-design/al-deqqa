@@ -13,7 +13,7 @@ describe('filterPackageBands', () => {
   it('treats anyone as a gender wildcard', () => {
     expect(filterPackageBands(packageBands, ['anyone'])).toHaveLength(6)
     expect(filterPackageBands(packageBands, ['anyone', 'men', 'women'])).toHaveLength(6)
-    expect(filterPackageBands(packageBands, ['anyone', 'dabkeDance'])).toHaveLength(4)
+    expect(filterPackageBands(packageBands, ['anyone', 'arada-dabke'])).toHaveLength(4)
   })
 
   it('filters each gender separately', () => {
@@ -31,12 +31,18 @@ describe('filterPackageBands', () => {
     ])
   })
 
-  it('combines type alternatives and other facets with AND', () => {
+  it('combines options from the same group with OR and different groups with AND', () => {
     expect(filterPackageBands(packageBands, ['shami', 'indian'])).toHaveLength(6)
-    expect(filterPackageBands(packageBands, ['korean', 'dabkeDance'])).toEqual([])
+    expect(filterPackageBands(packageBands, ['korean', 'arada-dabke'])).toEqual([])
     expect(
-      filterPackageBands(packageBands, ['men', 'dabkeDance']).map((band) => band.id),
+      filterPackageBands(packageBands, ['men', 'arada-dabke']).map((band) => band.id),
     ).toEqual(['aldqa', 'leiali-al-sham'])
+  })
+
+  it('filters by type and theme', () => {
+    expect(filterPackageBands(packageBands, ['arabic-middle-east'])).toHaveLength(6)
+    expect(filterPackageBands(packageBands, ['asian'])).toHaveLength(0)
+    expect(filterPackageBands(packageBands, ['arabic-middle-east', 'shami'])).toHaveLength(6)
   })
 })
 
@@ -50,7 +56,31 @@ describe('selectPackageFilter', () => {
   })
 
   it('keeps other facets and rejects a value from another facet', () => {
-    expect(selectPackageFilter(['men'], 'type', 'shami')).toEqual(['men', 'shami'])
-    expect(selectPackageFilter(['men'], 'type', 'women')).toEqual(['men'])
+    expect(selectPackageFilter(['men'], 'theme', 'shami')).toEqual([
+      'men',
+      'shami',
+      'arabic-middle-east',
+    ])
+    expect(selectPackageFilter(['men'], 'theme', 'women')).toEqual(['men'])
+  })
+
+  it('clears dependent theme and performance when type changes', () => {
+    expect(
+      selectPackageFilter(
+        ['arabic-middle-east', 'shami', 'arada-dabke', 'men'],
+        'type',
+        'asian',
+      ),
+    ).toEqual(['men', 'asian'])
+  })
+
+  it('clears dependent performance when theme changes', () => {
+    expect(
+      selectPackageFilter(
+        ['arabic-middle-east', 'shami', 'arada-dabke'],
+        'theme',
+        'lebanese',
+      ).sort(),
+    ).toEqual(['arabic-middle-east', 'lebanese'].sort())
   })
 })

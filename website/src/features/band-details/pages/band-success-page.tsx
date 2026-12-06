@@ -1,5 +1,6 @@
-import { useLocation, useParams } from 'react-router'
+import { Navigate, useLocation, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import { getBandDetailsRoute } from '@/app/router/routes'
 import { apiNumber } from '@/shared/api'
 import { NotFoundPage } from '@/shared/components/feedback/not-found-page'
 import { BookingSuccessContent } from '@/shared/components/feedback/booking-success-content'
@@ -18,7 +19,12 @@ export function BandSuccessPage() {
   const location = useLocation()
   const { i18n, t } = useTranslation('common')
   const { detail, isError, isLoading, refetch } = useBandDetailResult(bandId)
-  const bookingId = (location.state as SuccessLocationState | null)?.bookingId
+  const stateBookingId = (location.state as SuccessLocationState | null)?.bookingId
+  const storedBookingId =
+    typeof window !== 'undefined' && bandId
+      ? sessionStorage.getItem(`lastBookingId:${bandId}`) ?? undefined
+      : undefined
+  const bookingId = stateBookingId ?? storedBookingId
   const { data: booking } = useBookingDetail(bookingId)
   const locale = i18n.language?.toLowerCase().startsWith('ar') ? 'ar-EG' : 'en-US'
   const totalPrice = apiNumber(booking?.totalPrice)
@@ -33,6 +39,10 @@ export function BandSuccessPage() {
 
   if (!detail) {
     return <NotFoundPage />
+  }
+
+  if (!bookingId) {
+    return <Navigate to={getBandDetailsRoute(detail.id)} replace />
   }
 
   const reference = booking

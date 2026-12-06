@@ -9,6 +9,8 @@ export const bandKeys = {
   list: () => [...bandKeys.lists()] as const,
   details: () => [...bandKeys.all, 'detail'] as const,
   detail: (bandId: string) => [...bandKeys.details(), bandId] as const,
+  availability: (bandId: string) =>
+    [...bandKeys.detail(bandId), 'availability'] as const,
 }
 
 /**
@@ -20,8 +22,8 @@ export const bookingKeys = {
   lists: () => [...bookingKeys.all, 'list'] as const,
   list: (query: object = {}) => [...bookingKeys.lists(), query] as const,
   details: () => [...bookingKeys.all, 'detail'] as const,
-  detail: (bookingId: string) =>
-    [...bookingKeys.details(), bookingId] as const,
+  detail: (bookingId: string) => [...bookingKeys.details(), bookingId] as const,
+  payments: (bookingId: string) => [...bookingKeys.detail(bookingId), 'payments'] as const,
 }
 
 export const catalogKeys = {
@@ -29,4 +31,18 @@ export const catalogKeys = {
   themes: ['catalog', 'themes'] as const,
   performances: ['catalog', 'performances'] as const,
   bookingStatuses: ['catalog', 'booking-statuses'] as const,
+}
+
+export const reviewKeys = {
+  all: ['reviews'] as const,
+  band: (bandId: string) => [...reviewKeys.all, 'band', bandId] as const,
+}
+
+export const favoriteKeys = {
+  all: ['favorites'] as const,
+  list: () => [...favoriteKeys.all, 'list'] as const,
+}
+
+export const statisticsKeys = {
+  home: ['statistics', 'home'] as const,
 }

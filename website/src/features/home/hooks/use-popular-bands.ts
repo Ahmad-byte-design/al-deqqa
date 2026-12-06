@@ -1,7 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useAuthStore } from '@/features/auth/store/auth-store'
 import { bandKeys } from '@/shared/api'
 import {
   fetchBands,
@@ -33,21 +32,15 @@ function formatPrice(value: string | number | null | undefined): string | null {
 }
 
 /**
- * `GET /api/v1/bands` currently requires a bearer token, so anonymous visitors
- * keep the local fallback content. Once the endpoint is public (or the visitor
- * is signed in) the same cards render live backend data.
+ * Loads bands from the public API and falls back to the local home content
+ * when the request fails or returns no data.
  */
 export function usePopularBands(): PopularBandItem[] {
   const { t } = useTranslation('common')
-  const isAuthenticated = useAuthStore((state) => Boolean(state.accessToken))
 
   const { data } = useQuery({
     queryKey: bandKeys.list(),
     queryFn: ({ signal }) => fetchBands(signal),
-    // The endpoint is bearer-protected today; do not fire a doomed anonymous
-    // request from the public home page. Remove this guard once `/bands` is
-    // exposed publicly (or point this at a public home endpoint).
-    enabled: isAuthenticated,
     staleTime: 5 * 60_000,
   })
 

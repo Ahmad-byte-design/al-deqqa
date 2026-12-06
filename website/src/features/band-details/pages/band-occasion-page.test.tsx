@@ -68,29 +68,26 @@ describe('BandOccasionPage', () => {
     expect(screen.queryByText('التصاريح')).not.toBeInTheDocument()
   })
 
-  it('opens the confirm details dialog from the final step', async () => {
+  it('redirects unauthenticated users to login when continuing', async () => {
     const user = userEvent.setup()
-    renderPage()
+    const queryClient = new QueryClient({
+      defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+    })
+
+    render(
+      <QueryClientProvider client={queryClient}>
+        <MemoryRouter initialEntries={['/packages/leiali-al-sham/occasion']}>
+          <Routes>
+            <Route path="/packages/:bandId/occasion" element={<BandOccasionPage />} />
+            <Route path="/auth/login" element={<div>login-page</div>} />
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>,
+    )
 
     await user.click(screen.getByRole('button', { name: /متابعة التأكيد/ }))
 
-    expect(await screen.findByRole('dialog')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'معلوماتك' })).toBeInTheDocument()
-  })
-
-  it('navigates to the success page after confirming the booking', async () => {
-    const user = userEvent.setup()
-    renderPage()
-
-    await user.click(screen.getByRole('button', { name: /متابعة التأكيد/ }))
-    await user.click(screen.getByRole('button', { name: 'تأكيد الحجز' }))
-
-    expect(
-      await screen.findByRole('heading', {
-        name: 'تم إرسال طلبك بنجاح!',
-      }),
-    ).toBeInTheDocument()
-    expect(screen.getByText('شو الخطوة الجاية؟')).toBeInTheDocument()
+    expect(await screen.findByText('login-page')).toBeInTheDocument()
   })
 
   it('supports the English translation', async () => {

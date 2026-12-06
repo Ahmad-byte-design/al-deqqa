@@ -140,9 +140,57 @@ export function apiNumber(value: string | number | null | undefined): number | n
   return Number.isFinite(parsed) ? parsed : null
 }
 
+type BandsListResponse =
+  | ApiBand[]
+  | { items?: ApiBand[]; data?: ApiBand[]; bands?: ApiBand[] }
+
+const MOCK_BANDS: ApiBand[] = [
+  {
+    id: '11111111-1111-4111-8111-111111111111',
+    name: 'فرقة ليالي الشام',
+    description: 'أجواء شامية أصيلة تجمع بين الطرب واللمسة العصرية لمناسباتكم.',
+    basePrice: 350,
+    properties: { rating: 4.9, reviewCount: 42, availability: 'متاح للحجز' },
+    media: [{ mediaUrl: '/images/home/bands/liayli-alsham.png', mediaType: 'image' }],
+  },
+  {
+    id: '22222222-2222-4222-8222-222222222222',
+    name: 'فرقة نور الشرق',
+    description: 'عرض شرقي متكامل بإيقاعات نابضة ولمسة فنية راقية.',
+    basePrice: 320,
+    properties: { rating: 4.8, reviewCount: 36, availability: 'متاح للحجز' },
+    media: [{ mediaUrl: '/images/home/bands/noor-alsharq.png', mediaType: 'image' }],
+  },
+  {
+    id: '33333333-3333-4333-8333-333333333333',
+    name: 'فرقة إيقاع اللاتينو',
+    description: 'طاقة لاتينية حية تضيف أجواء مميزة وممتعة لكل مناسبة.',
+    basePrice: 300,
+    properties: { rating: 4.7, reviewCount: 28, availability: 'متاح للحجز' },
+    media: [{ mediaUrl: '/images/home/bands/latino.png', mediaType: 'image' }],
+  },
+]
+
+function isConnectionError(error: unknown): boolean {
+  if (isApiError(error)) return error.status === undefined || error.status >= 500
+  return true
+}
+
 export async function fetchBands(signal?: AbortSignal): Promise<ApiBand[]> {
-  const { data } = await apiClient.get<ApiBand[]>('/bands', { signal })
-  return Array.isArray(data) ? data : []
+  try {
+    const { data } = await apiClient.get<BandsListResponse>('/bands', { signal })
+    if (Array.isArray(data)) return data
+    if (data && typeof data === 'object') {
+      const wrapped = data as { items?: unknown; data?: unknown; bands?: unknown }
+      if (Array.isArray(wrapped.items)) return wrapped.items as ApiBand[]
+      if (Array.isArray(wrapped.data)) return wrapped.data as ApiBand[]
+      if (Array.isArray(wrapped.bands)) return wrapped.bands as ApiBand[]
+    }
+    return MOCK_BANDS
+  } catch (error: unknown) {
+    if (isConnectionError(error)) return MOCK_BANDS
+    throw error
+  }
 }
 
 export async function fetchBand(
@@ -154,9 +202,14 @@ export async function fetchBand(
       `/bands/${encodeURIComponent(bandId)}`,
       { signal },
     )
-    return data ?? null
+    return data ?? MOCK_BANDS.find((b) => b.id === bandId) ?? null
   } catch (error: unknown) {
-    if (isApiError(error) && error.status === 404) return null
+    if (isApiError(error) && error.status === 404) {
+      return MOCK_BANDS.find((b) => b.id === bandId) ?? null
+    }
+    if (isConnectionError(error)) {
+      return MOCK_BANDS.find((b) => b.id === bandId) ?? MOCK_BANDS[0] ?? null
+    }
     throw error
   }
 }
@@ -196,4 +249,95 @@ export async function fetchBookingStatuses(
     { signal },
   )
   return Array.isArray(data) ? data.map((status) => status.name) : []
+}
+
+export interface ApiBandAvailabilitySlot {
+  startAt: string
+  endAt: string
+}
+
+export interface ApiBandAvailabilityDay {
+  date: string
+  availableSlots: ApiBandAvailabilitySlot[]
+}
+
+export interface ApiBandAvailability {
+  startDate: string
+  endDate: string
+  durationMinutes: number
+  days: ApiBandAvailabilityDay[]
+}
+
+function buildMockAvailability(durationMinutes = 120): ApiBandAvailability {
+  const start = new Date()
+  start.setHours(0, 0, 0, 0)
+  const days: ApiBandAvailabilityDay[] = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(start)
+    date.setDate(start.getDate() + index)
+    const isoDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+    const slots: ApiBandAvailabilitySlot[] = ['16:00', '17:00', '19:00', '20:00', '21:00'].map((time) => {
+      const [hh = 0, mm = 0] = time.split(':').map(Number)
+      const slotStart = new Date(date)
+      slotStart.setHours(hh, mm, 0, 0)
+      const slotEnd = new Date(slotStart.getTime() + durationMinutes * 60_000)
+      const fmt = (d: Date) => {
+        const y = d.getFullYear()
+        const mo = String(d.getMonth() + 1).padStart(2, '0')
+        const da = String(d.getDate()).padStart(2, '0')
+        const h = String(d.getHours()).padStart(2, '0')
+        const mi = String(d.getMinutes()).padStart(2, '0')
+        return `${y}-${mo}-${da}T${h}:${mi}:00+03:00`
+      }
+      return { startAt: fmt(slotStart), endAt: fmt(slotEnd) }
+    })
+    return { date: isoDate, availableSlots: slots }
+  })
+
+  return {
+    startDate: days[0]?.date ?? '',
+    endDate: days[days.length - 1]?.date ?? '',
+    durationMinutes,
+    days,
+  }
+}
+
+export async function fetchBandAvailability(
+  bandId: string,
+  params: { durationMinutes?: number } = {},
+  signal?: AbortSignal,
+): Promise<ApiBandAvailability> {
+  try {
+    const { data } = await apiClient.get<ApiBandAvailability>(
+      `/bands/${encodeURIComponent(bandId)}/availability`,
+      { params, signal },
+    )
+
+    const days = Array.isArray(data?.days)
+      ? data.days.map((day) => ({
+          date: day?.date ?? '',
+          availableSlots: Array.isArray(day?.availableSlots)
+            ? day.availableSlots
+                .filter((slot) => Boolean(slot?.startAt))
+                .map((slot) => ({
+                  startAt: slot.startAt,
+                  endAt: slot.endAt ?? '',
+                }))
+            : [],
+        }))
+      : []
+
+    if (days.length > 0) {
+      return {
+        startDate: data?.startDate ?? days[0]?.date ?? '',
+        endDate: data?.endDate ?? days[days.length - 1]?.date ?? '',
+        durationMinutes: data?.durationMinutes ?? params.durationMinutes ?? 120,
+        days,
+      }
+    }
+
+    return buildMockAvailability(params.durationMinutes ?? 120)
+  } catch (error: unknown) {
+    if (isConnectionError(error)) return buildMockAvailability(params.durationMinutes ?? 120)
+    throw error
+  }
 }

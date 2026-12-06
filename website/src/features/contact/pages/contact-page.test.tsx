@@ -45,7 +45,7 @@ describe('ContactPage', () => {
     ).toBeInTheDocument()
   })
 
-  it('validates required fields and reports the real integration boundary', async () => {
+  it('validates required fields and shows a success popup after submit', async () => {
     const user = userEvent.setup()
     renderPage()
 
@@ -57,9 +57,9 @@ describe('ContactPage', () => {
     await user.selectOptions(screen.getByLabelText('نوع الاستفسار *'), 'customer')
     await user.click(screen.getByRole('button', { name: 'إرسال' }))
 
-    expect(await screen.findByRole('status')).toHaveTextContent(
-      'إرسال الرسالة غير متصل بخدمة الخلفية بعد.',
-    )
+    expect(
+      await screen.findByRole('heading', { name: 'تم إرسال رسالتك' }),
+    ).toBeInTheDocument()
   })
 
   it('does not fake a WhatsApp handoff', async () => {

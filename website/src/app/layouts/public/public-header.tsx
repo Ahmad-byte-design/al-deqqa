@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Menu, X } from "lucide-react";
@@ -11,9 +11,8 @@ import {
   publicMenuButtonClass,
   publicNavClass,
 } from "@/shared/styles/classes";
-import { DesignEventAction } from "./components/design-event-action";
+import { HeaderUserActions } from "./components/header-user-actions";
 import { MobileNavigation } from "./components/mobile-navigation";
-import { ReservationsAction } from "./components/reservations-action";
 
 const MOBILE_NAV_ID = "public-mobile-nav";
 const navLinkBase =
@@ -22,13 +21,24 @@ const navLinkBase =
 export function PublicHeader() {
   const { t } = useTranslation("common");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <header className={publicHeaderClass}>
       <div className={publicHeaderInnerClass}>
-        <nav aria-label={t("navigation.primary")} className={publicNavClass}>
+        <nav
+          aria-label={t("navigation.primary")}
+          className={`${publicNavClass} ${scrolled ? "bg-cream shadow-[0_10px_30px_-18px_rgba(42,87,100,0.45)]" : ""}`}
+        >
           <div className="flex w-full flex-1 flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
             <div className="flex w-full items-center justify-between gap-3 lg:contents">
               <Link
@@ -90,8 +100,7 @@ export function PublicHeader() {
             </div>
 
             <div className={publicHeaderActionsClass}>
-              <DesignEventAction />
-              <ReservationsAction />
+              <HeaderUserActions />
             </div>
           </div>
         </nav>

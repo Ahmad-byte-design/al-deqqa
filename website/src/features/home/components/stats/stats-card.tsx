@@ -3,7 +3,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AppImage } from '@/shared/components/app-image'
 import { SectionTitle } from '@/shared/components/section-title'
-import { stats } from '../../data/home-content'
+import { stats as fallbackStats } from '../../data/home-content'
+import { useHomeStatistics } from '../../hooks/use-home-statistics'
 
 interface ParsedStatValue {
   prefix: string
@@ -163,13 +164,40 @@ function CountUp({ value, className, delay = 0 }: CountUpProps) {
 }
 
 /** Floating proof card that overlaps the hero on the Figma frame. */
+function formatCount(value: number): string {
+  return `+${new Intl.NumberFormat('en-US').format(value)}`
+}
+
 export function StatsCard() {
   const { t } = useTranslation('common')
+  const { data } = useHomeStatistics()
+
+  const items = fallbackStats.map((stat) => {
+    if (!data) return stat
+    switch (stat.id) {
+      case 'clients':
+        return { ...stat, value: formatCount(data.totalCustomers) }
+      case 'events':
+        return { ...stat, value: formatCount(data.totalBookings) }
+      case 'bands':
+        return { ...stat, value: formatCount(data.totalBands) }
+      case 'rating':
+        return {
+          ...stat,
+          value: new Intl.NumberFormat('en-US', {
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1,
+          }).format(data.averageRating),
+        }
+      default:
+        return stat
+    }
+  })
 
   return (
     <section
       aria-labelledby="home-stats-title"
-      className="relative z-10 mx-auto mt-10 w-full max-w-[1274px] px-3 sm:mt-12 sm:px-6"
+      className="relative z-10 mx-auto mt-10 w-full max-w-[1200px] px-3 sm:mt-12 sm:px-6"
     >
       <SectionTitle className="sr-only" id="home-stats-title">
         {t('home.stats.title')}
@@ -189,7 +217,7 @@ export function StatsCard() {
         />
 
         <dl className="relative grid grid-cols-2 gap-y-8 sm:grid-cols-4">
-          {stats.map((stat, index) => (
+          {items.map((stat, index) => (
             <div
               className={`flex flex-col items-center gap-2 px-2 text-center ${index > 0 ? 'sm:border-s sm:border-[#e2ddd6]' : ''}`}
               key={stat.id}

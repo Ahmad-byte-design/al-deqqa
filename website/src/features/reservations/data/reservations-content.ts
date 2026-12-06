@@ -1,8 +1,10 @@
 export type ReservationStatus =
   | 'awaitingConfirmation'
   | 'processing'
+  | 'awaitingDeposit'
   | 'confirmed'
   | 'cancelled'
+  | 'expired'
 
 export type ReservationFilter = 'all' | ReservationStatus
 
@@ -23,6 +25,8 @@ export interface Reservation {
   location?: string
   /** Backend bookings provide the deposit; local fallback derives it from price. */
   deposit?: number
+  /** True only when the backend booking is confirmed and the deposit is payable. */
+  payable?: boolean
   /** Design price is already the final total, so the deposit is derived from it. */
   price: number
   reasonKey?: string
@@ -40,6 +44,7 @@ export const reservationFilters: readonly {
   { id: 'all', labelKey: 'reservations.tabs.all' },
   { id: 'processing', labelKey: 'reservations.tabs.processing' },
   { id: 'awaitingConfirmation', labelKey: 'reservations.tabs.awaitingConfirmation' },
+  { id: 'awaitingDeposit', labelKey: 'reservations.tabs.awaitingDeposit' },
   { id: 'confirmed', labelKey: 'reservations.tabs.confirmed' },
   { id: 'cancelled', labelKey: 'reservations.tabs.cancelled' },
 ]

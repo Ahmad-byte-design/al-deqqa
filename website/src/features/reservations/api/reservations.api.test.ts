@@ -76,6 +76,7 @@ describe('mapBookingToReservation', () => {
     expect(reservation.id).toBe(BOOKING_ID)
     expect(reservation.price).toBe(1000)
     expect(reservation.deposit).toBe(300)
+    expect(reservation.payable).toBe(false)
     expect(reservation.reference).toBe('DL-6F0E9D')
     expect(reservation.date).toBe('2030-06-15')
     expect(reservation.time).toBe('20:00')

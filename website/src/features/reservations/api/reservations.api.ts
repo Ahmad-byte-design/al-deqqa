@@ -19,12 +19,16 @@ import { reservations as fallbackReservations } from '../data/reservations-conte
 
 export function mapBookingStatus(status: ApiBookingStatus): ReservationStatus {
   switch (status) {
+    case 'awaiting_deposit':
+      return 'awaitingDeposit'
     case 'confirmed':
     case 'completed':
       return 'confirmed'
     case 'cancelled':
     case 'rejected':
       return 'cancelled'
+    case 'expired':
+      return 'expired'
     case 'pending':
     default:
       return 'processing'
@@ -61,6 +65,7 @@ export function mapBookingToReservation(
     date: booking.eventDate,
     deposit: apiNumber(booking.depositAmount) ?? undefined,
     id: booking.id,
+    payable: booking.status === 'awaiting_deposit',
     image: {
       altKey: fallback?.image.altKey ?? 'reservations.images.leiali',
       alt: band?.name?.trim() || undefined,

@@ -22,3 +22,18 @@ export function formatBookingDate(value: string, locale: string): string {
     year: 'numeric',
   }).format(date)
 }
+
+/** Localized clock label from the backend's "HH:MM:SS" start time. */
+export function formatBookingClockTime(value: string, locale: string): string {
+  const [hours, minutes] = value.split(':').map(Number)
+  if (hours === undefined || minutes === undefined) return value
+  if (!Number.isFinite(hours) || !Number.isFinite(minutes)) return value
+
+  const date = new Date()
+  date.setHours(hours, minutes, 0, 0)
+
+  return new Intl.DateTimeFormat(`${locale}-u-nu-latn`, {
+    hour: 'numeric',
+    minute: '2-digit',
+  }).format(date)
+}

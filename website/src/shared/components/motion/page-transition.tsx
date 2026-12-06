@@ -35,7 +35,7 @@ export function PageTransition({ children, compact = false }: PageTransitionProp
         className="relative min-h-[inherit] w-full"
         exit={{ opacity: 0, y: compact ? -6 : -12, filter: 'blur(3px)' }}
         initial={{ opacity: 0, y: compact ? 8 : 16, filter: 'blur(5px)' }}
-        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        animate={{ opacity: 1, y: 0, filter: 'none' }}
         key={pathname}
         transition={{ duration: compact ? 0.28 : 0.34, ease: [0.22, 1, 0.36, 1] }}
       >

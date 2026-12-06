@@ -19,10 +19,18 @@ export function PublicLayout() {
       </a>
       <PublicHeader />
       <main
-        className={`flex-1${isHome ? '' : ' pt-[86px] lg:pt-[82px]'}`}
+        className={`flex-1 bg-[#F4F6F6]${isHome ? '' : ' pt-[86px] lg:pt-[82px]'}`}
         id="main-content"
       >
-        <PageTransition>{outlet}</PageTransition>
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+          <div className="absolute -right-20 -top-16 h-[290px] w-[290px] rounded-full border-[30px] border-[#2BBDB8]/20" />
+          <div className="absolute right-24 top-44 h-[290px] w-[290px] rounded-full border-[30px] border-[#2BBDB8]/20" />
+          <div className="absolute -bottom-20 -left-16 h-[290px] w-[290px] rounded-full border-[30px] border-[#2BBDB8]/20" />
+        </div>
+
+        <div className="relative z-10">
+          <PageTransition>{outlet}</PageTransition>
+        </div>
       </main>
       <PublicFooter />
     </div>

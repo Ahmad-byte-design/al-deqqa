@@ -34,7 +34,7 @@ export function HomeHero() {
         width={1680}
       />
 
-      <div className="relative mx-auto flex min-h-[560px] w-full max-w-[1440px] items-center justify-center px-4 pb-16 pt-28 sm:min-h-[640px] sm:px-6 lg:min-h-[662px] lg:px-8 lg:pb-20 lg:pt-32 xl:items-start xl:justify-start xl:px-[105px] xl:pb-0 xl:pt-[177px]">
+      <div className="relative mx-auto flex min-h-[520px] w-full max-w-[1200px] items-center justify-center px-4 pb-14 pt-28 sm:min-h-[600px] sm:px-6 lg:min-h-[620px] lg:px-8 lg:pb-16 lg:pt-32 xl:items-start xl:justify-start xl:px-0 xl:pb-0 xl:pt-[160px]">
         <motion.div
           className="flex w-full max-w-[440px] flex-col items-start gap-9 text-start xl:gap-[52px]"
           transition={{ duration: 0.7, ease: smoothEase }}
@@ -44,7 +44,7 @@ export function HomeHero() {
           <div className="flex w-full flex-col items-start gap-6 xl:gap-[24px]">
             <div className="flex w-full flex-col items-start gap-5 sm:gap-7 xl:gap-[28px]">
               <h1
-                className="relative w-full text-[32px] leading-[1.25] font-bold tracking-[0.03em] text-white sm:text-[40px] sm:leading-[1.3] lg:text-[45px] lg:leading-[59px]"
+                className="relative w-full text-[clamp(2rem,4.2vw,2.8rem)] leading-[1.25] font-bold tracking-[0.03em] text-white"
                 id="home-hero-title"
               >
                 {t("home.hero.titleFirst")} {t("home.hero.titleSecondLead")}
@@ -74,7 +74,7 @@ export function HomeHero() {
                 </span>
               </h1>
 
-              <p className="w-full text-[18px] leading-7 tracking-[0.03em] text-white sm:text-[20px] sm:leading-[32px]">
+              <p className="hero-subtitle-wipe w-full text-[18px] leading-7 tracking-[0.03em] text-white sm:text-[20px] sm:leading-[32px]">
                 {t("home.hero.subtitle")}
               </p>
             </div>
@@ -92,7 +92,7 @@ export function HomeHero() {
                       className="hidden h-[23px] w-px shrink-0 bg-white/70 sm:block"
                     />
                   )}
-                  <span className="flex w-8 shrink-0 flex-col items-center gap-[9px]">
+                  <span className="flex min-w-8 shrink-0 flex-col items-center gap-[9px]">
                     <AppImage
                       alt=""
                       aria-hidden="true"

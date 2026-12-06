@@ -17,23 +17,26 @@ export function BandCustomizeHero() {
 
       <div className="relative flex flex-col items-center gap-8 lg:flex-row lg:justify-between lg:gap-10">
         <div className="relative order-2 flex shrink-0 items-center justify-center lg:order-2">
-          <div className="relative h-[180px] w-[240px] sm:h-[220px] sm:w-[300px]">
+          <div className="relative h-[180px] min-w-[240px] sm:h-[220px] sm:min-w-[300px]  ">
             <AppImage
               alt=""
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 mx-auto w-full"
-              height={40}
+              className="pointer-events-none absolute  bottom-0 left-0 mx-auto z-2  "
+              height={100}
               src="/images/packages/waves-music.svg"
-              width={40}
+              width={100}
             />
-            <AppImage
-              alt=""
-              aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-[28%] w-[56%] -translate-x-1/2 animate-[spin_6s_linear_infinite]"
-              height={328}
-              src="/images/packages/vinyl-record.png"
-              width={328}
-            />
+            <div className="pointer-events-none absolute left-1/2 top-2/3 z-1 -translate-x-1/2 -translate-y-1/2">
+              <AppImage
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none h-[400px] w-[400px] max-w-none origin-[50%_41%] animate-[spin_6s_linear_infinite]"
+                height={600}
+                src="/images/packages/vinyl-record.png"
+                width={600}
+              />
+              
+            </div>
           </div>
         </div>
 

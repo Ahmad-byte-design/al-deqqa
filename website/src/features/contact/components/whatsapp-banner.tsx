@@ -12,7 +12,7 @@ export function WhatsappBanner() {
   return (
     <section
       aria-labelledby="contact-whatsapp-title"
-      className="relative overflow-hidden rounded-[clamp(20px,2.5vw,30px)] bg-[linear-gradient(90deg,var(--color-event-gradient-start),var(--color-event-gradient-end))] px-5 py-9 sm:min-h-[170px] sm:px-8 sm:py-6 sm:ps-[clamp(150px,13vw,190px)] sm:pe-[clamp(70px,8vw,110px)]"
+      className="relative overflow-  rounded-[clamp(20px,2.5vw,30px)] bg-[linear-gradient(90deg,var(--color-event-gradient-start),var(--color-event-gradient-end))] px-5 py-9  sm:px-8 sm:py-6 sm:ps-[clamp(150px,13vw,190px)] sm:pe-[clamp(70px,8vw,110px)]"
     >
       <div className="relative z-10 mx-auto flex max-w-[790px] flex-col items-center gap-4 text-center sm:flex-row sm:justify-center sm:gap-8">
         <div className="order-2 min-w-0 sm:order-1">
@@ -42,7 +42,7 @@ export function WhatsappBanner() {
       <AppImage
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 start-0 h-[clamp(112px,12vw,170px)] w-auto"
+        className="pointer-events-none absolute -top-1/3 start-0 h-[clamp(112px,12vw,170px)] w-auto"
         height={170}
         loading="lazy"
         src={CONTACT_ASSETS.whatsappPhone}
@@ -51,7 +51,7 @@ export function WhatsappBanner() {
       <AppImage
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-3 end-3 hidden h-[98px] w-[98px] sm:block"
+        className="pointer-events-none absolute top-1/3 -translate-y-1/2 end-3 hidden h-[55px] w-[55px] sm:block"
         height={98}
         loading="lazy"
         src={CONTACT_ASSETS.whatsappIcon}

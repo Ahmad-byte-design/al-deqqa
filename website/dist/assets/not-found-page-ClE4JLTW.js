@@ -1,1 +1,0 @@
-import{C as e,i as t,y as n}from"./index-BwN3ayE-.js";import{a as r,t as i}from"./useTranslation-LFiJW8E0.js";var a=r();function o(){let{t:r}=i(`common`);return(0,a.jsxs)(`section`,{className:n,children:[(0,a.jsx)(`h1`,{className:`text-2xl`,children:r(`app.notFound`)}),(0,a.jsx)(e,{className:t,to:`/`,children:r(`navigation.home`)})]})}export{o as NotFoundPage};
