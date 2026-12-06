@@ -84,7 +84,9 @@ function pickFallback(index: number): PackageBand {
 
 export function mapBandToPackage(band: ApiBand, index: number): PackageBand {
   const fallback = pickFallback(index)
-  const image = band.media?.find((item) => item.mediaUrl)?.mediaUrl
+  const image = band.media?.find(
+    (item) => item.mediaUrl && item.mediaType !== 'video',
+  )?.mediaUrl
   const filters = inferFilters(band)
 
   return {

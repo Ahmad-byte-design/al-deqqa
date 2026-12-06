@@ -29,7 +29,10 @@ export function FavoritesPage() {
         id: fav.band.id,
         name: fav.band.name,
         description: fav.band.description ?? '',
-        imageSrc: resolveApiMediaUrl(fav.band.media?.[0]?.mediaUrl ?? ''),
+        imageSrc: resolveApiMediaUrl(
+          fav.band.media?.find((item) => item.mediaUrl && item.mediaType !== 'video')?.mediaUrl ??
+            '',
+        ),
         imageAlt: fav.band.name,
         rating: '0.0',
         price:

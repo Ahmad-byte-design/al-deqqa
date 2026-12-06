@@ -88,7 +88,9 @@ function mapApiBand(
   t: (key: string, options?: Record<string, unknown>) => string,
 ): PopularBandItem {
   const fallback = pickFallback(fallbackItems, index)
-  const mediaUrl = band.media?.find((item) => Boolean(item.mediaUrl))?.mediaUrl
+  const mediaUrl = band.media?.find(
+    (item) => Boolean(item.mediaUrl) && item.mediaType !== 'video',
+  )?.mediaUrl
   const name = band.name?.trim() || fallback.name
   const price = formatPrice(band.basePrice)
 
