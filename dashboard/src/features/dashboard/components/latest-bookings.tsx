@@ -18,6 +18,7 @@ interface LatestBookingsProps {
 
 const statusLabels: Record<BookingStatus, string> = {
   pending: 'قيد الانتظار',
+  awaiting_deposit: 'بانتظار الدفعة',
   confirmed: 'مؤكد',
   cancelled: 'ملغي',
   completed: 'مكتمل',
@@ -28,6 +29,7 @@ const statusVariants: Record<
   'default' | 'secondary' | 'destructive' | 'outline'
 > = {
   pending: 'secondary',
+  awaiting_deposit: 'secondary',
   confirmed: 'default',
   cancelled: 'destructive',
   completed: 'outline',

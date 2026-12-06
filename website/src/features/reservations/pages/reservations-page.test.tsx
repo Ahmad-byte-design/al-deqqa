@@ -267,6 +267,36 @@ describe('ReservationsPage', () => {
     ).not.toBeInTheDocument()
   })
 
+  it('shows the deposit payment action while a booking awaits the deposit', () => {
+    reservationsState.data = [
+      {
+        id: 'awaiting-deposit',
+        bandName: 'فرقة الدفعة',
+        bandNameKey: 'reservations.bands.leiali',
+        status: 'awaitingDeposit',
+        payable: true,
+        locationKey: 'reservations.locations.rifDimashq',
+        timeKey: 'reservations.times.730pm',
+        dateKey: 'reservations.dates.tueFeb17',
+        price: 320,
+        reference: 'DL-2042',
+        image: {
+          src: '/images/home/bands/leiali-al-sham.png',
+          altKey: 'reservations.images.leiali',
+          width: 1672,
+          height: 941,
+        },
+      },
+    ]
+
+    renderPage()
+
+    const card = getCard('فرقة الدفعة')
+    expect(
+      within(card).getByRole('button', { name: 'دفع العربون' }),
+    ).toBeInTheDocument()
+  })
+
   it('supports the English translation', async () => {
     await i18n.changeLanguage('en')
     renderPage()

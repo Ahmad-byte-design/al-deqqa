@@ -12,19 +12,19 @@ import { useUpdateBookingStatusMutation } from '../api/hooks'
 
 interface UpdateStatusDialogProps {
   bookingId: string
-  newStatus: 'confirmed' | 'rejected' | 'completed'
+  newStatus: 'awaiting_deposit' | 'rejected' | 'completed'
   open: boolean
   onOpenChange: (open: boolean) => void
 }
 
 const statusLabels: Record<string, string> = {
-  confirmed: 'تأكيد',
+  awaiting_deposit: 'طلب الدفعة',
   rejected: 'رفض',
   completed: 'إكمال',
 }
 
 const statusDescriptions: Record<string, string> = {
-  confirmed: 'سيتم تأكيد الحجز.',
+  awaiting_deposit: 'سيتم تحويل حالة الحجز إلى بانتظار الدفعة.',
   rejected: 'سيتم رفض الحجز.',
   completed: 'سيتم وضع علامة على الحجز كمكتمل.',
 }

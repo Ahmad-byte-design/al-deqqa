@@ -3,6 +3,7 @@ import type { Paginated } from '@/types'
 // Booking status enum - matches backend
 export enum BookingStatus {
   PENDING = 'pending',
+  AWAITING_DEPOSIT = 'awaiting_deposit',
   CONFIRMED = 'confirmed',
   REJECTED = 'rejected',
   CANCELLED = 'cancelled',
@@ -49,7 +50,7 @@ export type PaginatedBookings = Paginated<Booking>
 
 // Status update request
 export interface UpdateBookingStatusRequest {
-  status: 'confirmed' | 'rejected' | 'completed'
+  status: 'awaiting_deposit' | 'rejected' | 'completed'
 }
 
 // Quote request for custom bookings
