@@ -41,10 +41,10 @@ export function LoginPhoneField({
           alt=""
           aria-hidden="true"
           className={loginPhoneIconClass}
-          height={22}
+          height={15}
           loading="eager"
           src={REGISTER_ASSETS.phoneIcon}
-          width={22}
+          width={15}
         />
       </div>
       <FormError

@@ -12,7 +12,7 @@ export function StartHereSection() {
   return (
     <section
       aria-labelledby="home-start-title"
-      className="mx-auto w-full max-w-[1289px] px-4 pt-20 sm:px-6"
+      className="mx-auto w-full max-w-[1200px] px-4 pt-20 sm:px-6"
     >
       <SectionHeading id="home-start-title">
         {t('home.start.title')}

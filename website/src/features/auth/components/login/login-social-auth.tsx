@@ -10,16 +10,16 @@ export function LoginSocialAuth() {
     <>
       <div
         aria-hidden="true"
-        className="mx-auto flex w-full max-w-[500px] items-center gap-2"
+        className="mx-auto flex w-full max-w-[350px] items-center gap-2"
       >
         <span className="h-px flex-1 bg-register-divider" />
-        <span className="font-cairo text-[14px] font-bold leading-[150%] text-register-heading">
+        <span className="font-cairo text-[10px] font-bold leading-[150%] text-register-heading">
           {t('login.divider')}
         </span>
         <span className="h-px flex-1 bg-register-divider" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-[500px] flex-row justify-center gap-6 rtl:flex-row-reverse">
+      <div className="mx-auto flex w-full max-w-[350px] flex-row justify-center gap-4 rtl:flex-row-reverse">
         <Button
           aria-describedby="login-integration"
           className="transition-colors hover:bg-register-canvas disabled:opacity-100 rtl:flex-row-reverse"
@@ -29,10 +29,10 @@ export function LoginSocialAuth() {
           <AppImage
             alt=""
             aria-hidden="true"
-            height={22}
+            height={15}
             loading="eager"
             src={LOGIN_ASSETS.googleIcon}
-            width={22}
+            width={15}
           />
           <span>{t('login.social.google')}</span>
         </Button>
@@ -45,10 +45,10 @@ export function LoginSocialAuth() {
           <AppImage
             alt=""
             aria-hidden="true"
-            height={21}
+            height={15}
             loading="eager"
             src={LOGIN_ASSETS.appleIcon}
-            width={21}
+            width={15}
           />
           <span>{t('login.social.apple')}</span>
         </Button>

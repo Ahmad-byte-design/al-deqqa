@@ -1,7 +1,10 @@
 import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { AppImage } from '@/shared/components/app-image'
-import { packageFilters } from '../data/packages-content'
+import {
+  getSelectedFilter,
+  getVisibleFilterOptions,
+} from '../data/packages-content'
 import type { PackageFilterGroup, PackageFilterId } from '../types/packages.types'
 
 const FILTER_ICON = '/images/packages/filter-icon.svg'
@@ -11,9 +14,10 @@ const filterGroups: readonly {
   group: PackageFilterGroup
   labelKey: string
 }[] = [
-  { group: 'gender', labelKey: 'packages.filterGroups.gender' },
   { group: 'type', labelKey: 'packages.filterGroups.type' },
+  { group: 'theme', labelKey: 'packages.filterGroups.theme' },
   { group: 'performance', labelKey: 'packages.filterGroups.performance' },
+  { group: 'gender', labelKey: 'packages.filterGroups.gender' },
 ]
 
 interface PackageFilterBarProps {
@@ -34,30 +38,28 @@ export function PackageFilterBar({
   const locale = i18n.language?.toLowerCase().startsWith('ar') ? 'ar-EG' : 'en-US'
   const formattedCount = new Intl.NumberFormat(locale).format(count)
 
-  const selectedId = (group: PackageFilterGroup) =>
-    activeFilters.find(
-      (id) => packageFilters.find((filter) => filter.id === id)?.group === group,
-    )
-
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 rounded-[20px] border border-filter-border/80  p-4 shadow-[0_18px_45px_-34px_rgba(21,91,101,0.55)] sm:p-5">
+    <div className="flex flex-wrap items-end justify-between gap-4 rounded-[20px] border border-filter-border/80 p-4 shadow-[0_18px_45px_-34px_rgba(21,91,101,0.55)] sm:p-5">
       <div
-        className="order-2 grid w-full gap-3 sm:grid-cols-3 lg:order-1 lg:w-auto"
+        className="order-2 grid w-full gap-3 sm:grid-cols-2 xl:grid-cols-4 lg:order-1 lg:w-auto"
         id="package-filter-selects"
       >
-        {filterGroups.map(({ group, labelKey }) => {
+        {filterGroups.map(({ group }) => {
           const selectId = `package-filter-${group}`
-          const options = packageFilters.filter((filter) => filter.group === group)
-          const value = group === 'gender' ? selectedId(group) ?? 'anyone' : selectedId(group) ?? ''
+          const options = getVisibleFilterOptions(group, activeFilters)
+          const value =
+            group === 'gender'
+              ? (getSelectedFilter(activeFilters, group) ?? 'anyone')
+              : (getSelectedFilter(activeFilters, group) ?? '')
 
           return (
             <div className="flex min-w-0 flex-col gap-1.5" key={group}>
-              <label
+              {/* <label
                 className="text-xs font-bold tracking-wide text-muted-copy"
                 htmlFor={selectId}
               >
                 {t(labelKey)}
-              </label>
+              </label> */}
               <div className="relative">
                 <select
                   className="h-11 w-full min-w-[150px] appearance-none rounded-xl border border-filter-border bg-filter-field px-3 pe-9 text-sm font-semibold text-ink shadow-inner transition-colors hover:border-mint/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint"
@@ -65,9 +67,7 @@ export function PackageFilterBar({
                   onChange={(event) =>
                     onSelectFilter(
                       group,
-                      event.target.value === ''
-                        ? null
-                        : (event.target.value as PackageFilterId),
+                      event.target.value === '' ? null : (event.target.value as PackageFilterId),
                     )
                   }
                   value={value}

@@ -19,6 +19,9 @@ interface BookingDraftState {
   occasion: BookingOccasionDraft | null
   selectedAddonIds: string[]
   selectedSongIds: string[]
+  selectedDateIso: string | null
+  selectedSlotStartIso: string | null
+  selectedSlotEndIso: string | null
   setCustomize: (draft: {
     bandId: string | null
     customAudioName: string | null
@@ -27,6 +30,11 @@ interface BookingDraftState {
     selectedSongIds: readonly string[]
   }) => void
   setOccasion: (occasion: BookingOccasionDraft) => void
+  setAvailability: (draft: {
+    dateIso: string
+    slotStartIso: string | null
+    slotEndIso: string | null
+  }) => void
   reset: () => void
 }
 
@@ -37,6 +45,9 @@ const EMPTY_DRAFT = {
   occasion: null,
   selectedAddonIds: [] as string[],
   selectedSongIds: [] as string[],
+  selectedDateIso: null as string | null,
+  selectedSlotStartIso: null as string | null,
+  selectedSlotEndIso: null as string | null,
 }
 
 export const useBookingDraftStore = create<BookingDraftState>()(
@@ -54,6 +65,13 @@ export const useBookingDraftStore = create<BookingDraftState>()(
         }),
 
       setOccasion: (occasion) => set({ occasion: { ...occasion } }),
+
+      setAvailability: (draft) =>
+        set({
+          selectedDateIso: draft.dateIso,
+          selectedSlotStartIso: draft.slotStartIso,
+          selectedSlotEndIso: draft.slotEndIso,
+        }),
 
       reset: () => set({ ...EMPTY_DRAFT }),
     }),

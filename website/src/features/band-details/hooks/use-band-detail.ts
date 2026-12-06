@@ -1,6 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
 import { useMemo } from 'react'
-import { useAuthStore } from '@/features/auth/store/auth-store'
 import { bandKeys, fetchBand } from '@/shared/api'
 import {
   createBandDetailShell,
@@ -19,15 +18,13 @@ export interface BandDetailResult {
 }
 
 /**
- * `GET /bands/:id` is bearer-protected, so only signed-in visitors with a
- * backend UUID issue a request. Local design ids keep rendering their fallback
- * content without touching the network.
+ * Fetches backend band details for real backend IDs. Local design ids keep
+ * rendering their fallback content without touching the network.
  */
 export function useBandDetailResult(
   bandId: string | undefined,
 ): BandDetailResult {
-  const isAuthenticated = useAuthStore((state) => Boolean(state.accessToken))
-  const canFetch = Boolean(bandId && isBackendBandId(bandId) && isAuthenticated)
+  const canFetch = Boolean(bandId && isBackendBandId(bandId))
 
   const query = useQuery({
     queryKey: bandKeys.detail(bandId ?? ''),

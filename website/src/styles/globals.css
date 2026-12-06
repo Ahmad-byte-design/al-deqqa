@@ -213,7 +213,7 @@
     left: var(--left, 50%);
     width: 300px;
     height: 300px;
-    background-color: black;
+    background-color: #3e918b;
     transform: translate(-50%, -50%) scale(0);
     border-radius: 100%;
     z-index: -1;
@@ -226,6 +226,47 @@
   }
 }
 
+/* Hero subtitle: mask-based loop that preserves Arabic letter shaping. The
+   clip wipes along the reading direction in small steps, so glyphs appear and
+   disappear one after another without splitting the text into spans. */
+@keyframes hero-subtitle-wipe-ltr {
+  0%,
+  8% {
+    clip-path: inset(0 0 0 0);
+  }
+  45%,
+  55% {
+    clip-path: inset(0 0 0 100%);
+  }
+  92%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes hero-subtitle-wipe-rtl {
+  0%,
+  8% {
+    clip-path: inset(0 0 0 0);
+  }
+  45%,
+  55% {
+    clip-path: inset(0 100% 0 0);
+  }
+  92%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.hero-subtitle-wipe {
+  animation: hero-subtitle-wipe-ltr 12s steps(48, end) infinite;
+}
+
+[dir='rtl'] .hero-subtitle-wipe {
+  animation-name: hero-subtitle-wipe-rtl;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -234,5 +275,10 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .hero-subtitle-wipe {
+    animation: none !important;
+    clip-path: none !important;
   }
 }

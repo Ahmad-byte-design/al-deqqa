@@ -23,7 +23,10 @@
     "usefulLinks": "روابط مفيدة",
     "account": "حسابك",
     "openMenu": "فتح القائمة",
-    "closeMenu": "إغلاق القائمة"
+    "closeMenu": "إغلاق القائمة",
+    "favorites": "المفضلة",
+    "notifications": "الإشعارات",
+    "loginOrRegister": "تسجيل الدخول أو إنشاء حساب"
   },
   "actions": {
     "save": "حفظ",
@@ -41,7 +44,7 @@
   },
   "home": {
     "hero": {
-      "title": "صمم مناسبتك على طابعك الخاص",
+      "title": "صمم مناسبتك  على طابعك الخاص",
       "titleFirst": "صمم مناسبتك",
       "titleSecond": "على طابعك الخاص",
       "titleSecondLead": "على",
@@ -136,6 +139,10 @@
     },
     "moments": {
       "label": "معرض لحظات الفرح",
+      "previous": "الصورة السابقة",
+      "next": "الصورة التالية",
+      "pause": "إيقاف تشغيل المعرض تلقائياً",
+      "play": "تشغيل المعرض تلقائياً",
       "alts": {
         "graduation": "احتفال تخرج مع فرقة موسيقية",
         "engagement": "احتفال خطوبة وسط المحتفلين",
@@ -223,6 +230,7 @@
       "quality": "ضمان جودة الأداء",
       "payment": "دفع مؤمّن بالكامل",
       "contract": "عقود حفظ الحقوق",
+      "guarantee": "تعويض في حال الضرر",
       "contactTitle": "تواصل معنا",
       "linksTitle": "روابط سريعة",
       "phone": "+966 11 450 8920",
@@ -463,7 +471,13 @@
         "phoneInvalid": "أدخل رقم هاتف صحيحًا",
         "inquiryRequired": "حدد نوع الاستفسار"
       },
-      "integrationNotice": "إرسال الرسالة غير متصل بخدمة الخلفية بعد."
+      "integrationNotice": "إرسال الرسالة غير متصل بخدمة الخلفية بعد.",
+      "success": {
+        "title": "تم إرسال رسالتك",
+        "message": "شكراً لتواصلك معنا! سنرد عليك في أقرب وقت.",
+        "ok": "حسناً",
+        "close": "إغلاق"
+      }
     },
     "whatsapp": {
       "title": "تواصل معنا مباشرة عبر واتساب",
@@ -482,20 +496,75 @@
     "noMatches": "لا توجد باقات مطابقة لهذه التصفية. جرّب إزالة أحد الخيارات.",
     "help": "تحتاج مساعدة؟",
     "filterGroups": {
-      "gender": "الجنس",
       "type": "النوع",
-      "performance": "الأداء"
+      "theme": "الثيم",
+      "performance": "الأداء",
+      "gender": "الجنس"
     },
     "filters": {
       "all": "الكل",
-      "men": "رجال",
-      "women": "نساء",
-      "mixed": "مختلط",
-      "anyone": "الكل",
-      "shami": "شامي",
-      "indian": "هندي",
-      "korean": "كوري",
-      "dabkeDance": "رقص دبك"
+      "gender": {
+        "men": "رجال",
+        "women": "نساء",
+        "mixed": "مختلط",
+        "anyone": "الكل"
+      },
+      "type": {
+        "arabicMiddleEast": "عربي وشرق أوسطي",
+        "asian": "آسيوي",
+        "latin": "لاتيني",
+        "europeanMediterranean": "أوروبي ومتوسطي",
+        "african": "أفريقي"
+      },
+      "theme": {
+        "shami": "شامي",
+        "mawlawiya": "مولوية",
+        "lebanese": "لبناني",
+        "egyptian": "مصري",
+        "gulf": "خليجي",
+        "iraqi": "عراقي",
+        "moroccan": "مغربي",
+        "kurdish": "كردي",
+        "turkish": "تركي",
+        "indian": "هندي",
+        "pakistani": "باكستاني",
+        "korean": "كوري",
+        "chinese": "صيني",
+        "salsa": "سالسا",
+        "bachata": "باتشاتا",
+        "brazilianSamba": "سامبا برازيلية",
+        "argentineTango": "تانغو أرجنتيني",
+        "reggaeton": "ريغيتون",
+        "greek": "يوناني",
+        "spanish": "إسباني",
+        "italian": "إيطالي",
+        "balkan": "بلقاني",
+        "irish": "إيرلندي",
+        "caucasian": "قوقازي",
+        "africanDrums": "طبول أفريقية",
+        "afrobeat": "أفروبيت",
+        "nubian": "نوبي",
+        "amapiano": "أمابيانو"
+      },
+      "performance": {
+        "aradaDabke": "عراضة ودبكة",
+        "inshaad": "انشاد",
+        "zaffaTabla": "زفة وطبل",
+        "amaria": "عمّارية",
+        "bollywood": "بوليوود",
+        "bhangra": "بهانغرا",
+        "mehndi": "مهندي",
+        "qawwali": "قوالي",
+        "kpop": "K-pop",
+        "fansDragon": "مراوح وتنين",
+        "zorba": "زوربا",
+        "flamenco": "فلامنكو",
+        "tarantella": "تارانتيلا",
+        "hora": "هورا",
+        "circassian": "شركسي",
+        "armenian": "أرمني",
+        "georgian": "جورجي"
+      }
     },
     "bands": {
       "names": {
@@ -584,7 +653,7 @@
         "title": "صمّم مناسبتك",
         "line1": "اختر من بين مجموعة متنوعة من الفرق والعروض الفنية",
         "line2": "واجعل مناسبتك تجربة لا تُنسى.",
-        "cta": "اختيار الفرقة والمتابعة"
+        "cta": "ابدا الان"
       }
     }
   },
@@ -595,12 +664,26 @@
     "contact": "أرسل استفسارك"
   },
   "profile": {
-    "title": "ملفي الشخصي",
-    "subtitle": "معلومات حسابك وتفضيلاتك.",
-    "fullName": "الاسم",
+    "title": "حسابي الشخصي",
+    "subtitle": "أهلاً فيك بعالدقة.",
+    "fullName": "الاسم الكامل",
     "phone": "رقم الجوال",
+    "email": "البريد الإلكتروني",
+    "emailPlaceholder": "لا يوجد بريد إلكتروني",
     "logout": "تسجيل الخروج",
-    "loggingOut": "جارٍ تسجيل الخروج..."
+    "loggingOut": "جارٍ تسجيل الخروج...",
+    "edit": "تعديل البيانات",
+    "save": "حفظ التغييرات",
+    "saved": "تم حفظ التغييرات",
+    "memberBadge": "حساب عالدقّة",
+    "registeredVia": "مسجّل عبر",
+    "personalInfo": "معلوماتي الشخصية",
+    "personalInfoEyebrow": "البيانات الأساسية",
+    "personalInfoHint": "حدّث بياناتك حتى نقدر نخدمك ونتواصل معك بشكل أفضل.",
+    "password": "كلمة المرور",
+    "passwordHint": "آخر تحديث منذ فترة",
+    "changePassword": "تغيير كلمة المرور",
+    "changePasswordSoon": "تغيير كلمة المرور سيكون متاحاً قريباً."
   },
   "reservations": {
     "title": "حجوزاتي",
@@ -616,13 +699,17 @@
       "processing": "قيد المعالجة",
       "awaitingConfirmation": "بانتظار تأكيدك",
       "confirmed": "تم التأكيد",
-      "cancelled": "ملغى"
+      "cancelled": "ملغى",
+      "awaitingDeposit": "بانتظار الدفعة",
+      "expired": "منتهي"
     },
     "statuses": {
       "awaitingConfirmation": "بانتظار تأكيدك",
       "processing": "قيد المعالجة",
       "confirmed": "تم التأكيد",
-      "cancelled": "ملغاة"
+      "cancelled": "ملغاة",
+      "awaitingDeposit": "بانتظار الدفعة",
+      "expired": "منتهي الصلاحية"
     },
     "notices": {
       "awaitingConfirmation": "تمت الموافقة على طلبك، أكمل دفع العربون لتثبيت حجزك",
@@ -632,9 +719,85 @@
     "actions": {
       "cancel": "إلغاء الطلب",
       "confirm": "تأكيد الحجز",
+      "pay": "دفع العربون",
       "confirmNotice": "تأكيد الحجز غير متصل بخدمة الحجوزات بعد.",
       "cancelNotice": "إلغاء الطلب غير متصل بخدمة الحجوزات بعد.",
       "cancelSuccess": "تم إلغاء طلبك."
+    },
+    "cancelConfirm": {
+      "title": "إلغاء الحجز؟",
+      "description": "هل أنت متأكد أنك تريد إلغاء حجز {{bandName}}؟ لا يمكن التراجع عن هذا الإجراء بعد التأكيد.",
+      "keep": "تراجع",
+      "confirm": "تأكيد الإلغاء",
+      "close": "إغلاق نافذة تأكيد الإلغاء"
+    },
+    "payment": {
+      "title": "تأكيد الحجز والدفع",
+      "subtitle": "اختر طريقة الدفع المناسبة لإتمام دفع العربون",
+      "methodTitle": "طريقة الدفع",
+      "methodSubtitle": "اختر المحفظة التي تفضل الدفع من خلالها",
+      "amountDue": "المبلغ المطلوب الآن",
+      "depositNote": "عربون بنسبة 20% من قيمة الحجز",
+      "cancellation": "الالغاء مجاني قبل دفع العربون بعد دفع العربون يرجى تواصل مع الادارة لطلب الالغاء",
+      "terms": "اوافق على شروط الحجز و الالغاء",
+      "submit": "متابعة الدفع",
+      "submitting": "جارٍ معالجة الدفع...",
+      "successTitle": "تم دفع العربون بنجاح",
+      "successMessage": "تم تأكيد استلام العربون وتثبيت حجزك مع الفرقة.",
+      "backToReservations": "العودة إلى حجوزاتي",
+      "loading": "جارٍ تحميل تفاصيل الدفع...",
+      "loadErrorTitle": "تعذّر تحميل الحجز",
+      "loadError": "لم نتمكن من تحميل تفاصيل هذا الحجز. حاول مرة أخرى لاحقاً.",
+      "notConfirmedTitle": "الدفع غير متاح لهذا الحجز",
+      "notConfirmedMessage": "يمكنك دفع العربون بعد أن تؤكد الإدارة الحجز. إن كان الحجز مكتملاً أو ملغى فلا يمكن دفع العربون.",
+      "bandFallback": "الفرقة الموسيقية",
+      "secureNote": "دفعك محمي ومشفّر، ولن يتم خصم أي مبلغ إضافي.",
+      "methods": {
+        "sham": {
+          "name": "شام كاش",
+          "latin": "Sham Cash",
+          "letter": "ش"
+        },
+        "syriatel": {
+          "name": "سيرياتيل كاش",
+          "latin": "Syriatel Cash",
+          "letter": "SC"
+        }
+      },
+      "summary": {
+        "bandLabel": "الفرقة",
+        "date": "التاريخ",
+        "time": "الوقت",
+        "location": "المكان",
+        "total": "السعر الإجمالي",
+        "deposit": "العربون المطلوب",
+        "depositRate": "20%",
+        "remaining": "المبلغ المتبقي",
+        "footerNote": "يتم دفع المبلغ المتبقي للفرقة يوم المناسبة."
+      },
+      "errors": {
+        "generic": "تعذّر إتمام الدفع. حاول مرة أخرى.",
+        "conflict": "تعذّر إتمام الدفع: قد يكون العربون مدفوعاً مسبقاً أو أن الحجز لم يعد مؤكداً."
+      }
+    },
+    "paymentSuccess": {
+      "title": "فرحتك صارت عالدقة!",
+      "subtitle": "تم تأكيد حجزك بنجاح",
+      "tagline": "خلّي التحضيرات علينا، وعيش تفاصيل فرحتك.",
+      "reference": "رقم الحجز",
+      "confirmedBadge": "تم التأكيد",
+      "bandEyebrow": "زفّة بتكمل فرحتك",
+      "depositPaid": "العربون المدفوع بنجاح",
+      "paidVia": "عبر {{method}}",
+      "remainingNote": "المبلغ المتبقي يوم المناسبة",
+      "currency": "USD",
+      "loading": "جارٍ تحميل تفاصيل الحجز...",
+      "loadErrorTitle": "تعذّر تحميل الحجز",
+      "loadError": "لم نتمكن من تحميل تفاصيل هذا الحجز. حاول مرة أخرى لاحقاً.",
+      "actions": {
+        "reservations": "حجوزاتي",
+        "home": "الرئيسية"
+      }
     },
     "details": {
       "open": "فتح تفاصيل الحجز",
@@ -791,7 +954,42 @@
         "initials": "ل أ",
         "date": "١٩ أبريل ٢٠٢٤",
         "quote": "الدبكة والتفاعل مع الحضور كانا رائعين. أنصح بهم لكل من يريد أجواء شامية حقيقية بمستوى احترافي."
-      }
+      },
+      "anonymous": "مستخدم"
+    },
+    "reviewActions": {
+      "add": "أضف رأيك",
+      "all": "جميع الآراء"
+    },
+    "addReview": {
+      "title": "كيف كانت تجربتك؟",
+      "subtitle": "يسعدنا أن نسمع رأيك عن تجربتك مع {{bandName}}.",
+      "ratingLegend": "كيف تقيّم تجربتك؟",
+      "ratingLabel": "تقييم {{count}} من 5 نجوم",
+      "reviewLabel": "شاركنا رأيك",
+      "placeholder": "شاركنا رأيك وتجربتك مع الفرقة...",
+      "charCount": "{{count}} / {{max}}",
+      "cancel": "إلغاء",
+      "submit": "نشر الرأي",
+      "close": "إغلاق",
+      "asideEyebrow": "رأيك يصنع الفرق",
+      "asideDescription": "شارك تجربتك الصادقة وساعد أصحاب المناسبات في اختيار الفرقة الأنسب لفرحتهم.",
+      "basedOnCount": "بناءً على {{count}} رأيًا",
+      "loginRequired": "سجّل الدخول أولاً لتتمكن من إضافة تقييم.",
+      "bookingIdLabel": "رقم الحجز",
+      "bookingIdPlaceholder": "أدخل رقم الحجز المكتمل",
+      "success": "تم إرسال تقييمك بنجاح."
+    },
+    "allReviews": {
+      "title": "آراء",
+      "titleEmphasis": "العملاء",
+      "subtitle": "تجارب حقيقية من عملاء عاشوا أجواء {{bandName}}.",
+      "outOfFive": "من أصل ٥",
+      "basedOnCount": "بناءً على {{count}} تقييمًا",
+      "reviewsFor": "آراء عملاء",
+      "backToBand": "العودة لتفاصيل الفرقة",
+      "verified": "تجربة موثّقة",
+      "close": "إغلاق"
     },
     "genericPriceNote": "يتم احتساب النقل والتخصيصات الإضافية بشكل منفصل بعد تحديد تفاصيل المناسبة.",
     "customize": {
@@ -976,5 +1174,39 @@
         "home": "العودة الى الرئيسية"
       }
     }
+  },
+  "favorites": {
+    "title": "المفضلة",
+    "subtitle": "كل الفرق اللي عجبتك بمكان واحد.",
+    "emptyTitle": "لسّا ما حفظت ولا فرقة",
+    "emptyBody": "استكشف الباقات واحفظ الفرق اللي لامست ذوقك لتلاقيها هون بسرعة.",
+    "browse": "تصفح الباقات",
+    "add": "أضف إلى المفضلة",
+    "remove": "إزالة من المفضلة"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "subtitle": "خلّيك عاطّلاع على كل جديد بخصوص حجوزاتك.",
+    "all": "الكل",
+    "unread": "غير المقروءة",
+    "markAllRead": "تحديد الكل كمقروء",
+    "empty": "ما في إشعارات حالياً.",
+    "items": {
+      "approvedTitle": "تمت الموافقة على طلب حجزك!",
+      "approvedBody": "عندك 24 ساعة لدفع العربون وتأكيد حجزك.",
+      "approvedTime": "منذ 10 دقائق",
+      "reminderTitle": "تذكير بدفع العربون",
+      "reminderBody": "متبقي ساعتان لتأكيد حجزك.",
+      "reminderTime": "منذ ساعتين",
+      "confirmedTitle": "تم تأكيد حجزك بنجاح",
+      "confirmedBody": "تم استلام العربون وتثبيت موعد مناسبتك.",
+      "confirmedTime": "أمس، 8:35 م",
+      "expiredTitle": "انتهت مهلة تأكيد الحجز",
+      "expiredBody": "تم إلغاء طلبك لعدم دفع العربون.",
+      "expiredTime": "12 أبريل، 4:05 م"
+    }
+  },
+  "common": {
+    "loading": "جاري الإرسال..."
   }
 }

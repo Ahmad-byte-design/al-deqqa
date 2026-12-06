@@ -21,7 +21,7 @@ export function useUpdateBookingStatusMutation() {
       status,
     }: {
       bookingId: string
-      status: 'confirmed' | 'rejected' | 'completed'
+      status: 'awaiting_deposit' | 'rejected' | 'completed'
     }) => updateBookingStatus(bookingId, { status }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: bookingsKeys.lists() })

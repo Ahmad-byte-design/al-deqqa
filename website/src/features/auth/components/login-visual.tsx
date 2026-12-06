@@ -11,22 +11,22 @@ export function LoginVisual({ className = '' }: LoginVisualProps) {
   return (
     <aside aria-hidden="true" className={`relative ${className}`.trim()}>
       <Reveal className="h-full" distance={12} duration={0.85} scaleFrom={0.94}>
-        <div className="relative h-44 w-full overflow-hidden sm:h-52 xl:h-[1064px] xl:overflow-visible">
+        <div className="relative h-[123px] w-full overflow-hidden sm:h-[146px] xl:h-[745px] xl:overflow-visible">
           <AppImage
             alt=""
-            className="absolute inset-0 h-full w-full object-cover object-[center_38%] xl:inset-auto xl:left-0 xl:top-0 xl:h-[826px] xl:w-[484px] xl:max-w-none"
-            height={1518}
+            className="absolute inset-0 h-full w-full object-cover object-[center_38%] xl:inset-auto xl:left-0 xl:top-0 xl:h-[578px] xl:w-[339px] xl:max-w-none"
+            height={1063}
             loading="eager"
             src={LOGIN_ASSETS.hero}
-            width={888}
+            width={622}
           />
           <AppImage
             alt=""
-            className="absolute left-0 top-[845px] hidden w-[657px] max-w-none xl:block"
-            height={219}
+            className="absolute left-0 top-[592px] hidden w-[460px] max-w-none xl:block"
+            height={153}
             loading="eager"
             src={LOGIN_ASSETS.ribbons}
-            width={657}
+            width={460}
           />
         </div>
       </Reveal>

@@ -31,36 +31,36 @@ export function LoginForm({ returnTo = null }: LoginFormProps) {
 
   return (
     <RevealGroup
-      className="mx-auto flex w-full max-w-[707px] flex-col gap-1.5 px-4 py-3 sm:px-8 sm:py-3 xl:max-w-[1000px] xl:gap-[10px] xl:px-[55px] xl:py-0"
+      className="mx-auto flex w-full max-w-[495px] flex-col gap-1 px-3 py-2 sm:px-6 sm:py-2 xl:max-w-[700px] xl:gap-[7px] xl:px-[38px] xl:py-0"
       stagger={0.08}
     >
       <RevealItem>
         <AppImage
           alt=""
           aria-hidden="true"
-          className="mx-auto h-24 w-auto rounded-[20px] drop-shadow-[0_12px_24px_rgba(21,91,101,0.18)] xl:h-[160px]"
-          height={160}
+          className="mx-auto h-[67px] w-auto rounded-[14px] drop-shadow-[0_8px_17px_rgba(21,91,101,0.18)] xl:h-[112px]"
+          height={112}
           loading="eager"
           src={LOGIN_ASSETS.logo}
-          width={127}
+          width={89}
         />
       </RevealItem>
 
       <RevealItem>
-        <h1 className="text-center text-[clamp(30px,3vw,38px)] font-bold leading-[150%] text-register-heading">
+        <h1 className="text-center text-[clamp(21px,2.1vw,27px)] font-bold leading-[150%] text-register-heading">
           {t('login.title')}
         </h1>
       </RevealItem>
 
       <RevealItem>
-        <p className="text-center text-[17px] leading-[150%] text-register-muted">
+        <p className="text-center text-[12px] leading-[150%] text-register-muted">
           {t('login.subtitle')}
         </p>
       </RevealItem>
 
       <RevealItem>
         <form
-          className="flex w-full flex-col gap-[10px] px-[10px]"
+          className="flex w-full flex-col gap-[7px] px-[7px]"
           noValidate
           onSubmit={submitForm}
         >
@@ -90,10 +90,10 @@ export function LoginForm({ returnTo = null }: LoginFormProps) {
                 alt=""
                 aria-hidden="true"
                 className="shrink-0"
-                height={22}
+                height={15}
                 loading="eager"
                 src={LOGIN_ASSETS.arrowIcon}
-                width={22}
+                width={15}
               />
             </Button>
           </div>

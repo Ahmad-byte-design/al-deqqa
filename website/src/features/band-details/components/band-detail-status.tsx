@@ -8,7 +8,7 @@ export function BandDetailLoading() {
     <div
       aria-busy="true"
       aria-label={t('bandDetails.loading')}
-      className="min-h-full bg-[#F4F6F6]"
+      className="min-h-full"
       role="status"
     >
       <div className="mx-auto w-full max-w-[1440px] px-4 pb-16 sm:px-6 lg:px-8 xl:px-[105px]">
@@ -29,7 +29,7 @@ export function BandDetailError({ onRetry }: BandDetailErrorProps) {
   const { t } = useTranslation('common')
 
   return (
-    <div className="min-h-full bg-[#F4F6F6]">
+    <div className="min-h-full">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col items-center px-4 py-24 text-center sm:px-6">
         <p className="text-lg text-[#18343E]">{t('bandDetails.loadError')}</p>
         <button

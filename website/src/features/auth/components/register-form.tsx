@@ -60,12 +60,12 @@ const TEXT_FIELDS = [
 ] as const
 
 const fieldClass =
-  'h-[60px] w-full rounded-[30px] border bg-register-field ps-12 pe-5 text-[15px] leading-[150%] text-brand shadow-[0_3px_9px_rgba(89,56,41,0.035)] placeholder:text-register-placeholder transition-all duration-200 hover:border-mint/60 focus:border-mint focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint/20'
+  'h-[42px] w-full rounded-[21px] border bg-register-field ps-[34px] pe-4 text-[11px] leading-[150%] text-brand shadow-[0_2px_6px_rgba(89,56,41,0.035)] placeholder:text-register-placeholder transition-all duration-200 hover:border-mint/60 focus:border-mint focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-mint/20'
 const inputClass = `${fieldClass} border-transparent`
-const passwordInputClass = `${fieldClass} border-register-border pe-12`
-const errorClass = 'mt-1 px-3 text-xs font-medium text-price'
+const passwordInputClass = `${fieldClass} border-register-border pe-[34px]`
+const errorClass = 'mt-1 px-2 text-[10px] font-medium text-price'
 const iconClass =
-  'pointer-events-none absolute start-6 top-1/2 -translate-y-1/2 text-register-icon'
+  'pointer-events-none absolute start-4 top-1/2 -translate-y-1/2 text-register-icon'
 
 function FieldError({ id, message }: { id: string; message?: ReactNode }) {
   if (!message) return null
@@ -139,10 +139,10 @@ export function RegisterForm() {
             alt=""
             aria-hidden="true"
             className={iconClass}
-            height={22}
+            height={15}
             loading="eager"
             src={REGISTER_ASSETS.lockIcon}
-            width={22}
+            width={15}
           />
           <button
             aria-label={t(
@@ -155,14 +155,14 @@ export function RegisterForm() {
                   : 'register.fields.showConfirmPassword',
             )}
             aria-pressed={visible}
-            className="absolute end-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full text-register-placeholder transition-colors hover:bg-card-mint/40 hover:text-register-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-heading"
+            className="absolute end-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-register-placeholder transition-colors hover:bg-card-mint/40 hover:text-register-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-heading"
             onClick={onToggle}
             type="button"
           >
             {visible ? (
-              <EyeOff aria-hidden="true" className="size-[22px]" />
+              <EyeOff aria-hidden="true" className="size-[15px]" />
             ) : (
-              <Eye aria-hidden="true" className="size-[22px]" />
+              <Eye aria-hidden="true" className="size-[15px]" />
             )}
           </button>
         </div>
@@ -173,36 +173,36 @@ export function RegisterForm() {
 
   return (
     <RevealGroup
-      className="mx-auto flex w-full max-w-[707px] flex-col gap-1.5 px-4 py-3 sm:px-8 sm:py-3 xl:max-w-[1000px] xl:gap-[10px] xl:px-[55px] xl:py-0"
+      className="mx-auto flex w-full max-w-[495px] flex-col gap-1 px-3 py-2 sm:px-6 sm:py-2 xl:max-w-[700px] xl:gap-[7px] xl:px-[38px] xl:py-0"
       stagger={0.07}
     >
       <RevealItem>
         <AppImage
           alt=""
           aria-hidden="true"
-          className="mx-auto h-24 w-auto rounded-[20px] drop-shadow-[0_12px_24px_rgba(21,91,101,0.18)] [@media(max-height:850px)]:hidden xl:h-[160px]"
-          height={160}
+          className="mx-auto h-[67px] w-auto rounded-[14px] drop-shadow-[0_8px_17px_rgba(21,91,101,0.18)] [@media(max-height:850px)]:hidden xl:h-[112px]"
+          height={112}
           loading="eager"
           src={REGISTER_ASSETS.logo}
-          width={127}
+          width={89}
         />
       </RevealItem>
 
       <RevealItem>
-        <h1 className="text-center text-[clamp(30px,3vw,38px)] font-bold leading-[150%] text-register-heading">
+        <h1 className="text-center text-[clamp(21px,2.1vw,27px)] font-bold leading-[150%] text-register-heading">
           {t('register.title')}
         </h1>
       </RevealItem>
 
       <RevealItem>
-        <p className="text-center text-[17px] leading-[150%] text-register-muted">
+        <p className="text-center text-[12px] leading-[150%] text-register-muted">
           {t('register.subtitle')}
         </p>
       </RevealItem>
 
       <RevealItem>
         <form
-          className="flex w-full flex-col gap-[10px] px-[10px]"
+          className="flex w-full flex-col gap-[7px] px-[7px]"
           noValidate
           onSubmit={submitForm}
         >
@@ -230,10 +230,10 @@ export function RegisterForm() {
                     alt=""
                     aria-hidden="true"
                     className={iconClass}
-                    height={22}
+                    height={15}
                     loading="eager"
                     src={icon}
-                    width={22}
+                    width={15}
                   />
                 </div>
                 <FieldError id={errorId} message={error?.message} />
@@ -250,14 +250,14 @@ export function RegisterForm() {
 
           <div className="flex items-center justify-start gap-4 px-1">
             <label
-              className="flex min-h-11 cursor-pointer items-center gap-4 text-[14px] leading-[150%] text-[#2A5764]"
+              className="flex min-h-8 cursor-pointer items-center gap-3 text-[10px] leading-[150%] text-[#2A5764]"
               htmlFor="register-terms"
             >
               <span>{t('register.terms')}</span>
               <input
                 aria-describedby={errors.terms ? 'register-terms-error' : undefined}
                 aria-invalid={Boolean(errors.terms)}
-                className="size-[22px] shrink-0 cursor-pointer rounded-[6px] border-register-icon accent-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-heading"
+                className="size-[15px] shrink-0 cursor-pointer rounded-[4px] border-register-icon accent-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-heading"
                 id="register-terms"
                 type="checkbox"
                 {...register('terms')}
@@ -280,16 +280,16 @@ export function RegisterForm() {
               alt=""
               aria-hidden="true"
               className="shrink-0"
-              height={22}
+              height={15}
               loading="eager"
               src={REGISTER_ASSETS.arrowIcon}
-              width={22}
+              width={15}
             />
           </Button>
 
           {errorMessage && (
             <p
-              className="rounded-xl border border-mint/25 bg-card-mint/60 px-3 py-2 text-center text-xs leading-relaxed text-register-muted"
+              className="rounded-xl border border-mint/25 bg-card-mint/60 px-2 py-1.5 text-center text-[10px] leading-relaxed text-register-muted"
               role="alert"
             >
               {errorMessage}
@@ -301,10 +301,10 @@ export function RegisterForm() {
       <RevealItem>
         <div
           aria-hidden="true"
-          className="mx-auto flex w-full max-w-[500px] items-center gap-2"
+          className="mx-auto flex w-full max-w-[350px] items-center gap-2"
         >
           <span className="h-px flex-1 bg-register-divider" />
-          <span className="text-[14px] font-bold leading-[150%] text-register-heading">
+          <span className="text-[10px] font-bold leading-[150%] text-register-heading">
             {t('register.divider')}
           </span>
           <span className="h-px flex-1 bg-register-divider" />
@@ -312,7 +312,7 @@ export function RegisterForm() {
       </RevealItem>
 
       <RevealItem>
-        <div className="mx-auto flex w-full max-w-[500px] flex-row justify-center gap-6 rtl:flex-row-reverse">
+        <div className="mx-auto flex w-full max-w-[350px] flex-row justify-center gap-4 rtl:flex-row-reverse">
           <Button
             aria-describedby="register-integration"
             className="transition-colors hover:bg-register-canvas disabled:opacity-100 rtl:flex-row-reverse"
@@ -322,10 +322,10 @@ export function RegisterForm() {
             <AppImage
               alt=""
               aria-hidden="true"
-              height={22}
+              height={15}
               loading="eager"
               src={REGISTER_ASSETS.googleIcon}
-              width={22}
+              width={15}
             />
             <span>{t('register.social.google')}</span>
           </Button>
@@ -338,10 +338,10 @@ export function RegisterForm() {
             <AppImage
               alt=""
               aria-hidden="true"
-              height={21}
+              height={15}
               loading="eager"
               src={REGISTER_ASSETS.appleIcon}
-              width={21}
+              width={15}
             />
             <span>{t('register.social.apple')}</span>
           </Button>
@@ -349,12 +349,12 @@ export function RegisterForm() {
       </RevealItem>
 
       <RevealItem>
-        <div className="mx-auto mt-1 flex w-full max-w-[250px] items-center justify-center gap-2 text-[15px] leading-[150%]">
+        <div className="mx-auto mt-1 flex w-full max-w-[175px] items-center justify-center gap-2 text-[11px] leading-[150%]">
           <span className="text-register-placeholder">
             {t('register.loginQuestion')}
           </span>
           <Link
-            className="inline-flex min-h-11 items-center rounded-sm font-bold text-register-link underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-link"
+            className="inline-flex min-h-8 items-center rounded-sm font-bold text-register-link underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-link"
             to={AUTH_ROUTES.login}
           >
             {t('register.loginLink')}

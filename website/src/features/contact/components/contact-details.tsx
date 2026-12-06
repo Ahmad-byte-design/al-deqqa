@@ -26,16 +26,11 @@ export function ContactDetails() {
       <ul className="flex flex-col gap-4">
         {contactDetails.map((detail) => (
           <li
-            className="flex min-h-[74px] items-center justify-between gap-4"
+            className="flex min-h-[74px] items-center   gap-4"
             key={detail.id}
           >
-            <span
-              className="min-w-0 text-[clamp(1.0625rem,1.8vw,1.5625rem)] leading-[1.5] text-brand"
-              dir={detail.direction}
-            >
-              {t(detail.valueKey)}
-            </span>
-            <AppImage
+
+                <AppImage
               alt=""
               aria-hidden="true"
               className="shrink-0"
@@ -44,6 +39,14 @@ export function ContactDetails() {
               src={detail.iconSrc}
               width={detail.iconWidth}
             />
+
+            <span
+              className="min-w-0 text-[clamp(1.0625rem,1.8vw,1.5625rem)] leading-[1.5] text-brand"
+              dir={detail.direction}
+            >
+              {t(detail.valueKey)}
+            </span>
+        
           </li>
         ))}
       </ul>

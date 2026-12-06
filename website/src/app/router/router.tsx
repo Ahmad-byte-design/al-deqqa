@@ -64,10 +64,34 @@ const ProfilePage = lazy(() =>
     default: module.ProfilePage,
   })),
 )
+const FavoritesPage = lazy(() =>
+  import('@/features/favorites/pages/favorites-page').then((module) => ({
+    default: module.FavoritesPage,
+  })),
+)
+const NotificationsPage = lazy(() =>
+  import('@/features/notifications/pages/notifications-page').then((module) => ({
+    default: module.NotificationsPage,
+  })),
+)
 const ReservationsPage = lazy(() =>
   import('@/features/reservations/pages/reservations-page').then((module) => ({
     default: module.ReservationsPage,
   })),
+)
+const ReservationPaymentPage = lazy(() =>
+  import('@/features/reservations/pages/reservation-payment-page').then(
+    (module) => ({
+      default: module.ReservationPaymentPage,
+    }),
+  ),
+)
+const ReservationPaymentSuccessPage = lazy(() =>
+  import('@/features/reservations/pages/reservation-payment-success-page').then(
+    (module) => ({
+      default: module.ReservationPaymentSuccessPage,
+    }),
+  ),
 )
 const EventDesignPage = lazy(() =>
   import('@/features/events/pages/event-design-page').then((module) => ({
@@ -104,12 +128,32 @@ export const router = createBrowserRouter([
       {
         path: 'reservations',
         element: <ProtectedRoute />,
-        children: [{ index: true, element: <ReservationsPage /> }],
+        children: [
+          { index: true, element: <ReservationsPage /> },
+          {
+            path: ':bookingId/payment',
+            element: <ReservationPaymentPage />,
+          },
+          {
+            path: ':bookingId/payment/success',
+            element: <ReservationPaymentSuccessPage />,
+          },
+        ],
       },
       {
         path: 'profile',
         element: <ProtectedRoute />,
         children: [{ index: true, element: <ProfilePage /> }],
+      },
+      {
+        path: 'favorites',
+        element: <ProtectedRoute />,
+        children: [{ index: true, element: <FavoritesPage /> }],
+      },
+      {
+        path: 'notifications',
+        element: <ProtectedRoute />,
+        children: [{ index: true, element: <NotificationsPage /> }],
       },
       { path: '*', element: <NotFoundPage /> },
     ],

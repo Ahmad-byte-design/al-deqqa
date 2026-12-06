@@ -11,7 +11,7 @@ export function AssistanceBanner() {
   return (
     <section
       aria-labelledby="home-assistance-title"
-      className="mx-auto mt-10 w-full max-w-[1289px] px-4 sm:px-6"
+      className="mx-auto mt-10 w-full max-w-[1200px] px-4 sm:px-6"
     >
       <div
         className="relative isolate flex min-h-[220px] w-full flex-col items-start justify-center gap-5 overflow-hidden rounded-[15px] bg-cover bg-center bg-no-repeat px-6 py-8 sm:min-h-[280px] sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-20 lg:min-h-[340px]"

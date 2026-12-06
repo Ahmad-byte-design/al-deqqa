@@ -3,6 +3,7 @@ import type { AdminUser, Paginated } from '@/types'
 // Booking types for dashboard
 export enum BookingStatus {
   PENDING = 'pending',
+  AWAITING_DEPOSIT = 'awaiting_deposit',
   CONFIRMED = 'confirmed',
   CANCELLED = 'cancelled',
   COMPLETED = 'completed',

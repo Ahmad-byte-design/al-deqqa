@@ -8,9 +8,19 @@ export function AboutStory({ className = '' }: { className?: string }) {
   return (
     <section
       aria-labelledby="about-story-heading"
-      className={`mx-auto w-full max-w-[1200px] px-4 sm:px-0 ${className}`}
+      className={`mx-auto w-full max-w-[1200px] px-4 sm:px-6 xl:px-0 ${className}`}
     >
-      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,443px)_minmax(0,674px)] lg:gap-[83px]">
+      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,674px)_minmax(0,443px)] lg:gap-[83px]">
+          <div className="h-[220px] w-full overflow-hidden rounded-[15px] bg-white sm:h-[280px]">
+          <img
+            alt={t('about.figma.alts.takht')}
+            className="size-full object-cover"
+            height={279}
+            src={aboutAssets.takhtEnsemble}
+            width={512}
+          />
+        </div>
+        
         <div className="flex flex-col items-start gap-9">
           <div className="flex flex-col gap-6">
             <h2
@@ -47,15 +57,7 @@ export function AboutStory({ className = '' }: { className?: string }) {
           </div>
         </div>
 
-        <div className="h-[220px] w-full overflow-hidden rounded-[15px] bg-white sm:h-[280px]">
-          <img
-            alt={t('about.figma.alts.takht')}
-            className="size-full object-cover"
-            height={279}
-            src={aboutAssets.takhtEnsemble}
-            width={512}
-          />
-        </div>
+      
       </div>
     </section>
   )

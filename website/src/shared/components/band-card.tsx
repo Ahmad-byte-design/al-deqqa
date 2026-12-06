@@ -1,6 +1,13 @@
+import { Heart } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
+import { addFavorite, removeFavorite } from '@/shared/api'
+import { useAuthStore } from '@/features/auth/store/auth-store'
+import { useFavoritesStore, type FavoriteBand } from '@/features/favorites/store/favorites-store'
 import { AppImage } from './app-image'
 
 const DEFAULT_RATING_ICON = '/images/home/bands/star.svg'
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
 interface BandCardProps {
   imageSrc: string
@@ -15,9 +22,13 @@ interface BandCardProps {
   className?: string
   /** Label shown on the image-only hover state. */
   detailsLabel?: string
+  /** When provided, shows a favorite toggle button on the card. */
+  bandId?: string
+  /** Link used when saving this card to favorites. */
+  favoriteHref?: string
 }
 
-/** Reusable, semantic band summary used by the home band grid. */
+/** Reusable band summary card used across band listing sections. */
 export function BandCard({
   imageSrc,
   imageAlt,
@@ -30,11 +41,57 @@ export function BandCard({
   ratingIconSrc = DEFAULT_RATING_ICON,
   className = '',
   detailsLabel,
+  bandId,
+  favoriteHref = '#',
 }: BandCardProps) {
+  const { t } = useTranslation('common')
+  const toggleFavorite = useFavoritesStore((s) => s.toggle)
+  const isFavorite = useFavoritesStore((s) => (bandId ? s.items.some((i) => i.id === bandId) : false))
+
+  function handleFavoriteClick(e: React.MouseEvent<HTMLButtonElement>) {
+    e.preventDefault()
+    e.stopPropagation()
+    if (!bandId) return
+    const payload: FavoriteBand = {
+      id: bandId,
+      name,
+      description,
+      imageSrc,
+      imageAlt,
+      rating,
+      price,
+      href: favoriteHref,
+    }
+    const wasFavorite = isFavorite
+    toggleFavorite(payload)
+
+    const accessToken = useAuthStore.getState().accessToken
+    if (accessToken && UUID_PATTERN.test(bandId)) {
+      const request = wasFavorite ? removeFavorite(bandId) : addFavorite(bandId)
+      void request.catch(() => {
+        // Keep local state as the UI fallback; server will resync on next load.
+      })
+    }
+  }
   return (
     <article
       className={`group relative flex h-full flex-col overflow-hidden rounded-[10px] border border-[#dadada] bg-card-cream shadow-[0_4px_8px_rgba(36,83,97,0.25)] transition-shadow hover:shadow-[0_10px_20px_rgba(36,83,97,0.2)] ${className}`.trim()}
     >
+      {bandId ? (
+        <button
+          type="button"
+          aria-label={isFavorite ? t('favorites.remove') : t('favorites.add')}
+          aria-pressed={isFavorite}
+          onClick={handleFavoriteClick}
+          className="absolute left-3 top-3 z-20 inline-flex size-10 items-center justify-center rounded-full bg-white/60 text-[#D94A5A] shadow-[0_6px_16px_rgba(18,63,73,0.14)] ring-1 ring-black/5 transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#119B98]"
+        >
+          <Heart
+            className="size-5"
+            aria-hidden="true"
+            fill={isFavorite ? 'currentColor' : 'none'}
+          />
+        </button>
+      ) : null}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-10 overflow-hidden opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100"

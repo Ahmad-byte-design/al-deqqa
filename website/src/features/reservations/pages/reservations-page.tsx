@@ -1,15 +1,22 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { CalendarCheck2 } from 'lucide-react'
-import { PUBLIC_ROUTES } from '@/app/router/routes'
+import {
+  getReservationPaymentRoute,
+  PUBLIC_ROUTES,
+} from '@/app/router/routes'
 import { Reveal } from '@/shared/components/motion'
 import { buttonSecondary } from '@/shared/styles/classes'
 import { isApiError } from '@/shared/api'
+import { CancelReservationModal } from '../components/cancel-reservation-modal'
 import { ReservationCard } from '../components/reservation-card'
 import type { ReservationAction } from '../components/reservation-card'
 import { ReservationTabs } from '../components/reservation-tabs'
-import type { ReservationFilter } from '../data/reservations-content'
+import type {
+  Reservation,
+  ReservationFilter,
+} from '../data/reservations-content'
 import { useCancelReservationMutation, useReservations } from '../hooks/use-reservations'
 
 interface ActionNotice {
@@ -20,8 +27,11 @@ interface ActionNotice {
 
 export function ReservationsPage() {
   const { t } = useTranslation('common')
+  const navigate = useNavigate()
   const [activeFilter, setActiveFilter] = useState<ReservationFilter>('all')
   const [notice, setNotice] = useState<ActionNotice | null>(null)
+  const [cancelTarget, setCancelTarget] = useState<Reservation | null>(null)
+  const [cancelError, setCancelError] = useState<string | null>(null)
   const {
     data: reservations = [],
     isError,
@@ -40,35 +50,55 @@ export function ReservationsPage() {
     setNotice(null)
   }
 
-  const handleAction = async (reservationId: string, action: ReservationAction) => {
+  const handleAction = async (
+    reservation: Reservation,
+    action: ReservationAction,
+  ) => {
+    if (action === 'pay') {
+      setNotice(null)
+      navigate(getReservationPaymentRoute(reservation.id))
+      return
+    }
+
     if (action === 'cancel') {
-      try {
-        await cancelReservation.mutateAsync(reservationId)
-        setNotice({
-          action,
-          reservationId,
-          message: t('reservations.actions.cancelSuccess', {
-            defaultValue: t('reservations.actions.cancelNotice'),
-          }),
-        })
-      } catch (error: unknown) {
-        const message = isApiError(error)
-          ? error.message
-          : t('errors.generic')
-        setNotice({ action, reservationId, message })
-      }
+      setNotice(null)
+      setCancelError(null)
+      setCancelTarget(reservation)
       return
     }
 
     setNotice({
       action,
-      reservationId,
+      reservationId: reservation.id,
       message: t('reservations.actions.confirmNotice'),
     })
   }
 
+  const closeCancelModal = () => {
+    if (cancelReservation.isPending) return
+    setCancelTarget(null)
+    setCancelError(null)
+  }
+
+  const handleConfirmCancel = async () => {
+    if (!cancelTarget) return
+
+    setCancelError(null)
+    try {
+      await cancelReservation.mutateAsync(cancelTarget.id)
+      setNotice({
+        action: 'cancel',
+        reservationId: cancelTarget.id,
+        message: t('reservations.actions.cancelSuccess'),
+      })
+      setCancelTarget(null)
+    } catch (error: unknown) {
+      setCancelError(isApiError(error) ? error.message : t('errors.generic'))
+    }
+  }
+
   return (
-    <div className="min-h-full bg-[#F4F6F6]">
+    <div className="min-h-full">
       <div className="mx-auto w-full max-w-[1085px] px-4 pb-20 pt-10 sm:px-6 lg:pt-14">
         <Reveal distance={16}>
           <header className="flex items-center justify-start gap-4">
@@ -134,7 +164,7 @@ export function ReservationsPage() {
                       : undefined
                   }
                   onAction={(action) => {
-                    void handleAction(reservation.id, action)
+                    void handleAction(reservation, action)
                   }}
                   reservation={reservation}
                 />
@@ -143,6 +173,17 @@ export function ReservationsPage() {
           )}
         </div>
       </div>
+
+      <CancelReservationModal
+        error={cancelError}
+        isPending={cancelReservation.isPending}
+        onClose={closeCancelModal}
+        onConfirm={() => {
+          void handleConfirmCancel()
+        }}
+        open={cancelTarget !== null}
+        reservation={cancelTarget}
+      />
     </div>
   )
 }

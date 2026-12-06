@@ -1,10 +1,13 @@
 import { useMemo, useState } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { useLocation, useNavigate, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { getBandSuccessRoute } from '@/app/router/routes'
+import { CalendarDays, CheckCircle2, Clock3, Home, MapPin, Music2, ShieldCheck, Sun, Truck } from 'lucide-react'
+import { Modal } from '@/shared/components/ui/modal'
+import { buildLoginUrl, getBandSuccessRoute } from '@/app/router/routes'
 import { Reveal } from '@/shared/components/motion'
 import { NotFoundPage } from '@/shared/components/feedback/not-found-page'
 import { isApiError } from '@/shared/api'
+import { localizedBackendText } from '@/shared/lib/localized-text'
 import { useAuthStore } from '@/features/auth/store/auth-store'
 import { useEventTypes } from '@/shared/hooks/use-event-types'
 import {
@@ -22,9 +25,9 @@ import {
   type OccasionOutdoorPlaceId,
   type OccasionPlaceType,
 } from '../data/occasion-content'
-import { BandConfirmDialog } from '../components/band-confirm-dialog'
 import { BandDetailError, BandDetailLoading } from '../components/band-detail-status'
 import { BandStepper } from '../components/band-stepper'
+import { BandNextCta } from '../components/band-next-cta'
 import { useBandCustomizeData } from '../hooks/use-band-customize-data'
 import { useBandDetailResult } from '../hooks/use-band-detail'
 import { useCreateBookingMutation } from '../hooks/use-create-booking-mutation'
@@ -45,6 +48,7 @@ const DATE_TO_ISO: Record<string, string> = {
 
 export function BandOccasionPage() {
   const { bandId } = useParams<{ bandId: string }>()
+  const location = useLocation()
   const navigate = useNavigate()
   const { i18n, t } = useTranslation('common')
   const { detail, isError, isLoading, refetch } = useBandDetailResult(bandId)
@@ -59,17 +63,30 @@ export function BandOccasionPage() {
   )
   const [address, setAddress] = useState(t('bandDetails.occasion.defaults.address'))
   const [area, setArea] = useState(t('bandDetails.occasion.defaults.area'))
-  const [guestCount, setGuestCount] = useState('100')
-  const [confirmOpen, setConfirmOpen] = useState(false)
+  const [guestCount] = useState('100')
+  const [confirmedOpen, setConfirmedOpen] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
+  const [createdBookingId, setCreatedBookingId] = useState<string | null>(null)
 
   const isAuthenticated = useAuthStore((state) => Boolean(state.accessToken))
   const eventTypes = useEventTypes()
   const createBooking = useCreateBookingMutation()
   const draft = useBookingDraftStore()
   const setOccasionDraft = useBookingDraftStore((state) => state.setOccasion)
+  const selectedDateIso = useBookingDraftStore((state) => state.selectedDateIso)
+  const selectedSlotStartIso = useBookingDraftStore((state) => state.selectedSlotStartIso)
 
   const totals = useMemo(() => getOccasionTotal(detail?.price ?? 0), [detail?.price])
+  const selectedDateLabel = selectedDateIso
+    ? new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(
+        new Date(`${selectedDateIso}T00:00:00`),
+      )
+    : t(occasionDateOptions.find((o) => o.id === dateId)?.labelKey ?? '')
+  const selectedTimeLabel = selectedSlotStartIso
+    ? new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit' }).format(
+        new Date(selectedSlotStartIso),
+      )
+    : t(occasionTimeOptions.find((o) => o.id === timeId)?.labelKey ?? '')
 
   if (isLoading) {
     return <BandDetailLoading />
@@ -94,16 +111,21 @@ export function BandOccasionPage() {
     setSubmitError(null)
     setOccasionDraft({ address, area, dateId, dayId, outdoorPlace, placeType, timeId })
 
-    // Signed-in visitors booking a live backend band go through the API.
-    // Local fallback content stays a demo and keeps its original success flow.
-    if (!isAuthenticated || !detail.backendId) {
-      setConfirmOpen(false)
-      navigate(getBandSuccessRoute(detail.id))
+    if (!isAuthenticated) {
+      navigate(buildLoginUrl(`${location.pathname}${location.search}`))
+      return
+    }
+
+    if (!detail.backendId) {
+      setSubmitError(
+        t('bandDetails.occasion.demoBookingUnavailable', {
+          defaultValue: 'لا يمكن إرسال هذا الحجز حالياً لأن الفرقة غير مرتبطة بالخادم.',
+        }),
+      )
       return
     }
 
     if (!selectedEventType) {
-      setConfirmOpen(false)
       setSubmitError(t('bandDetails.occasion.eventTypeError'))
       return
     }
@@ -120,13 +142,23 @@ export function BandOccasionPage() {
     const guestCountValue =
       Number.isFinite(parsedGuests) && parsedGuests > 0 ? parsedGuests : 1
 
+    const slotTime = selectedSlotStartIso
+      ? (() => {
+          const d = new Date(selectedSlotStartIso)
+          if (Number.isNaN(d.getTime())) return null
+          const hh = String(d.getHours()).padStart(2, '0')
+          const mm = String(d.getMinutes()).padStart(2, '0')
+          return `${hh}:${mm}`
+        })()
+      : null
+
     try {
       const booking = await createBooking.mutateAsync({
         bookingType: 'custom',
         bandId: detail.backendId,
         eventTypeId: selectedEventType.id,
-        eventDate: DATE_TO_ISO[dateId] ?? '2027-02-15',
-        startTime: TIME_TO_24H[timeId] ?? '20:00',
+        eventDate: selectedDateIso ?? DATE_TO_ISO[dateId] ?? '2027-02-15',
+        startTime: slotTime ?? TIME_TO_24H[timeId] ?? '20:00',
         guestCount: guestCountValue,
         durationMinutes: 120,
         venueType: placeType,
@@ -137,224 +169,282 @@ export function BandOccasionPage() {
         addons: selectedAddons.length > 0 ? selectedAddons : undefined,
       })
 
+      sessionStorage.setItem(`lastBookingId:${detail.id}`, booking.id)
+      sessionStorage.setItem('lastBookingId', booking.id)
+      setCreatedBookingId(booking.id)
       draft.reset()
-      setConfirmOpen(false)
-      navigate(getBandSuccessRoute(detail.id), {
-        state: { bookingId: booking.id },
-      })
+      setConfirmedOpen(true)
     } catch (error: unknown) {
       setSubmitError(isApiError(error) ? error.message : t('errors.generic'))
     }
   }
 
   return (
-    <div className="min-h-full bg-[#F4F6F6]" dir="rtl">
-      <div className="mx-auto w-full max-w-[1440px] px-4 pb-16 sm:px-6 lg:px-8 xl:px-[105px]">
+    <div className="min-h-full" dir="rtl">
+      <div className="mx-auto w-full max-w-[1440px] px-4 pb-20 sm:px-6 lg:px-8 xl:px-[105px]">
         <Reveal className="pt-10 sm:pt-14" distance={16}>
           <BandStepper currentStep="occasion" />
         </Reveal>
 
-        <div className="mt-10 grid gap-6 xl:mt-12 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start">
-          <Reveal className="xl:order-2" distance={20}>
-            <aside className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-start shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-7">
-              <p className="text-[10px] font-bold tracking-[0.3px] text-[#1AA7A1]">
-                {t('bandDetails.occasion.summary.eyebrow')}
-              </p>
-              <h2 className="mt-2 text-xl font-normal text-[#153844]">
-                {t('bandDetails.occasion.summary.title')}
-              </h2>
-              <dl className="mt-6 space-y-3 text-sm text-[#4E6A75]">
+        <div className="mt-10 grid gap-6 xl:mt-14 xl:grid-cols-[356px_minmax(0,1fr)] xl:items-start">
+          <Reveal className="xl:order-1" distance={20}>
+            <aside className="overflow-hidden rounded-[21px] bg-[#1F4C5B] p-6 text-white shadow-[0_14px_28px_rgba(18,54,67,0.09)] sm:p-7">
+              <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
+                <div className="flex size-10 items-center justify-center rounded-[12px] bg-white/[0.05] text-[#F7B23B]">
+                  <Music2 className="size-5" aria-hidden="true" />
+                </div>
+                <div className="text-end">
+                  <p className="text-[11px] text-[#80B2B7]">{t('bandDetails.occasion.summary.eyebrow')}</p>
+                  <h2 className="mt-1 text-[20px] font-bold text-[#F2F7F9]">{t('bandDetails.occasion.summary.title')}</h2>
+                </div>
+              </div>
+
+              <div className="mt-5 rounded-[11px] border border-white/[0.06] bg-white/[0.035] p-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="size-[47px] shrink-0 overflow-hidden rounded-[10px] bg-white/10">
+                    <img
+                      src={detail.gallery.main.src}
+                      alt={localizedBackendText(i18n.language, t(detail.gallery.main.altKey), detail.gallery.main.alt)}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0 text-end">
+                    <p className="truncate text-[15px] font-medium text-white">
+                      {localizedBackendText(i18n.language, t(detail.nameKey), detail.name)}
+                    </p>
+                    <p className="mt-1 text-[10px] text-[#90AFB9]">{t('bandDetails.occasion.summary.bandSubtitle', { defaultValue: 'العرض الأساسي والرقص الشامي' })}</p>
+                  </div>
+                </div>
+              </div>
+
+              <dl className="mt-5 space-y-3 border-b border-white/10 pb-5 text-[13px] text-[#C5D7DC]">
                 <div className="flex items-center justify-between gap-4">
-                  <dd className="font-semibold text-[#153844]">{formatPrice(detail.price)}</dd>
-                  <dt>{t('bandDetails.occasion.summary.base')}</dt>
+                  <dd className="flex items-center gap-2"><CalendarDays className="size-4 text-[#72B6B7]" aria-hidden="true" /><span>{selectedDateLabel}</span></dd>
+                  <dt className="sr-only">{t('bandDetails.occasion.schedule.date')}</dt>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <dd>{formatPrice(50)}</dd>
-                  <dt>{t('bandDetails.occasion.summary.customization')}</dt>
+                  <dd className="flex items-center gap-2"><Clock3 className="size-4 text-[#72B6B7]" aria-hidden="true" /><span>{selectedTimeLabel}</span></dd>
+                  <dt className="sr-only">{t('bandDetails.occasion.schedule.time')}</dt>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <dd>{formatPrice(25)}</dd>
-                  <dt>{t('bandDetails.occasion.summary.services')}</dt>
-                </div>
-                <div className="flex items-center justify-between gap-4">
-                  <dd>{formatPrice(10)}</dd>
-                  <dt>{t('bandDetails.occasion.summary.transport')}</dt>
-                </div>
-                <div className="flex items-center justify-between gap-4 border-t border-[#E4ECEE] pt-4 text-[#153844]">
-                  <dd className="font-bold text-[#1AA7A1]">{formatPrice(totals.total)}</dd>
-                  <dt className="font-semibold">{t('bandDetails.occasion.summary.total')}</dt>
-                </div>
-                <div className="flex items-center justify-between gap-4">
-                  <dd className="font-semibold text-[#153844]">{formatPrice(totals.deposit)}</dd>
-                  <dt>{t('bandDetails.occasion.summary.deposit')}</dt>
+                  <dd className="flex items-center gap-2 text-end"><MapPin className="size-4 shrink-0 text-[#72B6B7]" aria-hidden="true" /><span className="line-clamp-1">{address} · {area}</span></dd>
+                  <dt className="sr-only">{t('bandDetails.occasion.place.address')}</dt>
                 </div>
               </dl>
+
+              <dl className="mt-5 space-y-3 text-[13px]">
+                <div className="flex items-center justify-between gap-4 text-[#D1E2E6]">
+                  <dd>{formatPrice(detail.price)}</dd>
+                  <dt className="text-[#B1C9D0]">{t('bandDetails.occasion.summary.base')}</dt>
+                </div>
+                <div className="flex items-center justify-between gap-4 text-[#D1E2E6]">
+                  <dd>{formatPrice(50)}</dd>
+                  <dt className="text-[#B1C9D0]">{t('bandDetails.occasion.summary.customization')}</dt>
+                </div>
+                <div className="flex items-center justify-between gap-4 text-[#D1E2E6]">
+                  <dd>{formatPrice(25)}</dd>
+                  <dt className="text-[#B1C9D0]">{t('bandDetails.occasion.summary.services')}</dt>
+                </div>
+                <div className="flex items-center justify-between gap-4 text-[#D1E2E6]">
+                  <dd>{formatPrice(10)}</dd>
+                  <dt className="text-[#B1C9D0]">{t('bandDetails.occasion.summary.transport')}</dt>
+                </div>
+              </dl>
+
+              <div className="mt-5 border-t border-white/10 pt-5">
+                <div className="flex items-end justify-between gap-4">
+                  <p className="text-[34px] font-medium leading-none text-[#FFB526]">{formatPrice(totals.total)}</p>
+                  <p className="text-[16px] text-white">{t('bandDetails.occasion.summary.total')}</p>
+                </div>
+              </div>
+
+              <div className="mt-5 rounded-[10px] border border-white/[0.047] bg-white/[0.03] p-4">
+                <div className="flex items-center justify-between gap-4">
+                  <p className="text-[20px] font-bold text-[#FFBD3C]">{formatPrice(totals.deposit)}</p>
+                  <p className="text-[13px] text-[#DDEBED]">{t('bandDetails.occasion.summary.deposit')} <span className="text-[10px] text-[#91B4BE]">(20%)</span></p>
+                </div>
+                <div className="mt-2 flex items-center justify-between gap-4 text-[11px] text-[#91B2BC]">
+                  <span>{formatPrice(Math.max(totals.total - totals.deposit, 0))}</span>
+                  <span>{t('bandDetails.occasion.summary.remaining', { defaultValue: 'المبلغ المتبقي' })}</span>
+                </div>
+              </div>
             </aside>
           </Reveal>
 
-          <div className="space-y-6 xl:order-1">
+          <div className="space-y-6 xl:order-2">
             <Reveal distance={24}>
-              <section className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-start shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-8">
-                <p className="text-[10px] font-bold tracking-[0.3px] text-[#1AA7A1]">
-                  {t('bandDetails.occasion.eyebrow')}
-                </p>
-                <h1 className="mt-2 text-[clamp(1.75rem,4vw,2.5rem)] font-normal tracking-[-0.02em] text-[#153844]">
-                  {t('bandDetails.occasion.title')}
-                </h1>
-                <p className="mt-3 text-sm leading-7 text-[#6D858E]">
-                  {t('bandDetails.occasion.description')}
-                </p>
-              </section>
+              <div className="flex items-start justify-end gap-4 text-end">
+                <div>
+                  <p className="text-[10px] font-bold tracking-[0.3px] text-[#1AA7A1]">{t('bandDetails.occasion.eyebrow')}</p>
+                  <h1 className="mt-2 text-[clamp(2rem,4vw,2.6rem)] font-semibold leading-tight tracking-[-0.02em] text-[#244B59]">
+                    {t('bandDetails.occasion.title')}
+                  </h1>
+                  <p className="mt-2 text-[14px] leading-7 text-[#8B9DA5]">{t('bandDetails.occasion.description')}</p>
+                </div>
+                <span className="mt-1 flex size-[65px] shrink-0 items-center justify-center rounded-[20px] bg-[#E6F3F1] text-[#24AAA3]">
+                  <CalendarDays className="size-[30px]" aria-hidden="true" />
+                </span>
+              </div>
             </Reveal>
 
             <Reveal distance={24}>
-              <section className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-start shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-8">
-                <h3 className="text-lg font-medium text-[#153844]">{t('bandDetails.occasion.schedule.title')}</h3>
-                <p className="mt-1 text-sm text-[#6D858E]">{t('bandDetails.occasion.schedule.description')}</p>
-                <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                  <label className="block">
-                    <span className="mb-2 block text-sm text-[#52717F]">{t('bandDetails.occasion.schedule.time')}</span>
-                    <select
-                      aria-label={t('bandDetails.occasion.schedule.time')}
-                      className="h-11 w-full rounded-[10px] border border-[#DFE7E9] bg-white px-3 text-sm text-[#153844] outline-none focus:border-[#1AA7A1]"
-                      onChange={(e) => setTimeId(e.target.value)}
-                      value={timeId}
-                    >
-                      {occasionTimeOptions.map((option) => (
-                        <option key={option.id} value={option.id}>{t(option.labelKey)}</option>
-                      ))}
+              <section className="rounded-[22px] border border-[#EDF1F2] bg-white p-6 text-start shadow-[0_10px_35px_rgba(22,62,76,0.016)] sm:p-7">
+                <div className="flex items-start justify-between gap-4">
+                  <button type="button" className="text-[13px] text-[#399E9C] underline decoration-[#bfe3e2] underline-offset-4">
+                    {t('bandDetails.occasion.usePrevious', { defaultValue: 'استخدام التوقيت السابق' })}
+                  </button>
+                  <div className="flex items-start gap-3 text-end">
+                    <div>
+                      <h3 className="text-[18px] font-medium text-[#284E5B]">{t('bandDetails.occasion.schedule.title')}</h3>
+                      <p className="mt-1 text-[13px] text-[#96A5AB]">{t('bandDetails.occasion.schedule.description', { defaultValue: 'الوقت الحلو بيبدأ بموعد' })}</p>
+                    </div>
+                    <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[12px] bg-[#EAF7F5] text-[#1AABA3]">
+                      <CalendarDays className="size-5" aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-6 grid gap-4 md:grid-cols-3">
+                  <label className="block text-end">
+                    <span className="mb-2 block text-[13px] font-medium text-[#5A737E]">{t('bandDetails.occasion.schedule.time')}</span>
+                    <div className="relative">
+                      <select aria-label={t('bandDetails.occasion.schedule.time')} className="h-11 w-full appearance-none rounded-[10px] border border-[#E3EAEC] bg-[#FCFDFD] px-4 pe-10 text-[13px] text-[#244B59] outline-none focus:border-[#2AB4AA]" onChange={(e) => setTimeId(e.target.value)} value={timeId}>
+                        {occasionTimeOptions.map((option) => (<option key={option.id} value={option.id}>{t(option.labelKey)}</option>))}
+                      </select>
+                      <Clock3 className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-[#8AA7B1]" aria-hidden="true" />
+                    </div>
+                  </label>
+                  <label className="block text-end">
+                    <span className="mb-2 block text-[13px] font-medium text-[#5A737E]">{t('bandDetails.occasion.schedule.day')}</span>
+                    <select aria-label={t('bandDetails.occasion.schedule.day')} className="h-11 w-full rounded-[10px] border border-[#E3EAEC] bg-[#FCFDFD] px-4 text-[13px] text-[#244B59] outline-none focus:border-[#2AB4AA]" onChange={(e) => setDayId(e.target.value)} value={dayId}>
+                      {occasionDayOptions.map((option) => (<option key={option.id} value={option.id}>{t(option.labelKey)}</option>))}
                     </select>
                   </label>
-                  <label className="block">
-                    <span className="mb-2 block text-sm text-[#52717F]">{t('bandDetails.occasion.schedule.day')}</span>
-                    <select
-                      aria-label={t('bandDetails.occasion.schedule.day')}
-                      className="h-11 w-full rounded-[10px] border border-[#DFE7E9] bg-white px-3 text-sm text-[#153844] outline-none focus:border-[#1AA7A1]"
-                      onChange={(e) => setDayId(e.target.value)}
-                      value={dayId}
-                    >
-                      {occasionDayOptions.map((option) => (
-                        <option key={option.id} value={option.id}>{t(option.labelKey)}</option>
-                      ))}
-                    </select>
-                  </label>
-                  <label className="block">
-                    <span className="mb-2 block text-sm text-[#52717F]">{t('bandDetails.occasion.schedule.date')}</span>
-                    <select
-                      aria-label={t('bandDetails.occasion.schedule.date')}
-                      className="h-11 w-full rounded-[10px] border border-[#DFE7E9] bg-white px-3 text-sm text-[#153844] outline-none focus:border-[#1AA7A1]"
-                      onChange={(e) => setDateId(e.target.value)}
-                      value={dateId}
-                    >
-                      {occasionDateOptions.map((option) => (
-                        <option key={option.id} value={option.id}>{t(option.labelKey)}</option>
-                      ))}
-                    </select>
-                  </label>
-                  <label className="block">
-                    <span className="mb-2 block text-sm text-[#52717F]">{t('bandDetails.occasion.schedule.guests')}</span>
-                    <input
-                      aria-label={t('bandDetails.occasion.schedule.guests')}
-                      className="h-11 w-full rounded-[10px] border border-[#DFE7E9] bg-white px-3 text-sm text-[#153844] outline-none focus:border-[#1AA7A1]"
-                      inputMode="numeric"
-                      min={1}
-                      onChange={(e) => setGuestCount(e.target.value)}
-                      step={1}
-                      type="number"
-                      value={guestCount}
-                    />
+                  <label className="block text-end">
+                    <span className="mb-2 block text-[13px] font-medium text-[#5A737E]">{t('bandDetails.occasion.schedule.date')}</span>
+                    <div className="relative">
+                      <select aria-label={t('bandDetails.occasion.schedule.date')} className="h-11 w-full appearance-none rounded-[10px] border border-[#E3EAEC] bg-[#FCFDFD] px-4 pe-10 text-[13px] text-[#244B59] outline-none focus:border-[#2AB4AA]" onChange={(e) => setDateId(e.target.value)} value={dateId}>
+                        {occasionDateOptions.map((option) => (<option key={option.id} value={option.id}>{t(option.labelKey)}</option>))}
+                      </select>
+                      <CalendarDays className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-[#8AA7B1]" aria-hidden="true" />
+                    </div>
                   </label>
                 </div>
-              </section>
-            </Reveal>
 
-            <Reveal distance={24}>
-              <section className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-start shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-8">
-                <h3 className="text-lg font-medium text-[#153844]">{t('bandDetails.occasion.place.title')}</h3>
-                <p className="mt-1 text-sm text-[#6D858E]">{t('bandDetails.occasion.place.description')}</p>
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  <label className="block">
-                    <span className="mb-2 block text-sm text-[#52717F]">{t('bandDetails.occasion.place.address')}</span>
-                    <input
-                      aria-label={t('bandDetails.occasion.place.address')}
-                      className="h-11 w-full rounded-[10px] border border-[#DFE7E9] bg-white px-3 text-sm text-[#153844] outline-none focus:border-[#1AA7A1]"
-                      onChange={(e) => setAddress(e.target.value)}
-                      value={address}
-                    />
-                  </label>
-                  <label className="block">
-                    <span className="mb-2 block text-sm text-[#52717F]">{t('bandDetails.occasion.place.area')}</span>
-                    <input
-                      aria-label={t('bandDetails.occasion.place.area')}
-                      className="h-11 w-full rounded-[10px] border border-[#DFE7E9] bg-white px-3 text-sm text-[#153844] outline-none focus:border-[#1AA7A1]"
-                      onChange={(e) => setArea(e.target.value)}
-                      value={area}
-                    />
-                  </label>
-                </div>
-              </section>
-            </Reveal>
+                <div className="mt-6 border-t border-[#EDF1F2] pt-6">
+                  <div className="flex items-start justify-end gap-3 text-end">
+                    <div>
+                      <h3 className="text-[18px] font-medium text-[#284E5B]">{t('bandDetails.occasion.place.title')}</h3>
+                      <p className="mt-1 text-[13px] text-[#96A5AB]">{t('bandDetails.occasion.place.description', { defaultValue: 'وين رح نشارككم الفرحة؟' })}</p>
+                    </div>
+                    <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[12px] bg-[#EAF7F5] text-[#1AABA3]">
+                      <MapPin className="size-5" aria-hidden="true" />
+                    </span>
+                  </div>
 
-            <Reveal distance={24}>
-              <section className="rounded-[24px] border border-white/90 bg-white/72 p-6 text-start shadow-[0_14px_38px_rgba(45,70,79,0.06)] sm:p-8">
-                <h3 className="text-lg font-medium text-[#153844]">{t('bandDetails.occasion.type.title')}</h3>
-                <p className="mt-1 text-sm text-[#6D858E]">{t('bandDetails.occasion.type.description')}</p>
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {occasionPlaceTypes.map((type) => (
-                    <label
-                      className={[
-                        'flex cursor-pointer items-start justify-start gap-3 rounded-[14px] border p-4 text-start',
-                        placeType === type.id ? 'border-[#1AA7A1] bg-[#F2FBFA]' : 'border-[#DFE7E9] bg-white',
-                      ].join(' ')}
-                      key={type.id}
-                    >
-                      <div>
-                        <div className="text-sm font-medium text-[#153844]">{t(type.titleKey)}</div>
-                        <div className="mt-1 text-xs text-[#6D858E]">{t(type.descriptionKey)}</div>
-                      </div>
-                      <input
-                        checked={placeType === type.id}
-                        className="mt-1"
-                        name="placeType"
-                        onChange={() => setPlaceType(type.id)}
-                        type="radio"
-                        value={type.id}
-                      />
+                  <div className="mt-5 grid gap-4 md:grid-cols-[minmax(0,1fr)_240px]">
+                    <label className="block text-end">
+                      <span className="mb-2 block text-[13px] font-medium text-[#5A737E]">{t('bandDetails.occasion.place.address')}</span>
+                      <input aria-label={t('bandDetails.occasion.place.address')} className="h-11 w-full rounded-[10px] border border-[#DFE7E9] bg-white px-4 text-[13px] text-[#3C5964] outline-none focus:border-[#2AB4AA]" onChange={(e) => setAddress(e.target.value)} value={address} />
                     </label>
-                  ))}
+                    <label className="block text-end">
+                      <span className="mb-2 block text-[13px] font-medium text-[#5A737E]">{t('bandDetails.occasion.place.area')}</span>
+                      <input aria-label={t('bandDetails.occasion.place.area')} className="h-11 w-full rounded-[10px] border border-[#DFE7E9] bg-white px-4 text-[13px] text-[#3C5964] outline-none focus:border-[#2AB4AA]" onChange={(e) => setArea(e.target.value)} value={area} />
+                    </label>
+                  </div>
+
+                  <div className="mt-5 flex flex-col gap-3 rounded-[10px] border border-[#DFEEE9] bg-[#EDF8F5] px-4 py-3 sm:flex-row-reverse sm:items-center sm:justify-between">
+                    <div className="flex items-center justify-end gap-2 text-end">
+                      <div>
+                        <p className="text-[13px] font-medium text-[#48998E]">{t('bandDetails.occasion.transportCost', { defaultValue: 'تكلفة النقل' })}</p>
+                        <p className="text-[11px] text-[#89A39C]">{t('bandDetails.occasion.transportCostHint', { defaultValue: 'تُحدد تكلفة النقل حسب المنطقة المختارة.' })}</p>
+                      </div>
+                      <Truck className="size-5 text-[#48998E]" aria-hidden="true" />
+                    </div>
+                    <p className="text-[18px] font-bold text-[#1C9186]">{formatPrice(10)}</p>
+                  </div>
+                </div>
+              </section>
+            </Reveal>
+
+            <Reveal distance={24}>
+              <section className="rounded-[22px] border border-[#EDF1F2] bg-white p-6 text-start shadow-[0_10px_35px_rgba(22,62,76,0.016)] sm:p-7">
+                <div className="flex items-start justify-end gap-3 text-end">
+                  <div>
+                    <h3 className="text-[18px] font-medium text-[#284E5B]">{t('bandDetails.occasion.type.title')}</h3>
+                    <p className="mt-1 text-[13px] text-[#96A5AB]">{t('bandDetails.occasion.type.description')}</p>
+                  </div>
+                  <span className="flex size-[38px] shrink-0 items-center justify-center rounded-[12px] bg-[#EAF7F5] text-[#1AABA3]">
+                    <Home className="size-5" aria-hidden="true" />
+                  </span>
+                </div>
+
+                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {occasionPlaceTypes.map((type) => {
+                    const selected = placeType === type.id
+                    return (
+                      <label key={type.id} className={`flex cursor-pointer items-center justify-between gap-3 rounded-[13px] border px-4 py-4 text-end transition-colors ${selected ? 'border-[#2AB4AA] bg-[#F0FAF8] shadow-[inset_0_0_0_1.5px_#2AB4AA]' : 'border-[#E0E8EB] bg-white hover:border-[#b9dedd]'}`}>
+                        <span className={`flex size-[17px] shrink-0 items-center justify-center rounded-full border ${selected ? 'border-[#1BAAA2] bg-[#1BAAA2]' : 'border-[#C8D4D9] bg-white'}`}>
+                          {selected ? <span className="size-[7px] rounded-full bg-white" /> : null}
+                        </span>
+                        <div className="flex items-center gap-3">
+                          <div>
+                            <div className="text-[14px] font-bold text-[#244B59]">{t(type.titleKey)}</div>
+                            <div className="mt-1 text-[11px] text-[#9AADB4]">{t(type.descriptionKey)}</div>
+                          </div>
+                          {type.id === 'outdoor' ? <Sun className={`size-6 ${selected ? 'text-[#1AA29A]' : 'text-[#8BA4AE]'}`} aria-hidden="true" /> : <Home className={`size-6 ${selected ? 'text-[#1AA29A]' : 'text-[#8BA4AE]'}`} aria-hidden="true" />}
+                        </div>
+                        <input checked={selected} className="sr-only" name="placeType" onChange={() => setPlaceType(type.id)} type="radio" value={type.id} />
+                      </label>
+                    )
+                  })}
                 </div>
 
                 {placeType === 'outdoor' ? (
-                  <div className="mt-6 space-y-5 border-t border-[#E4ECEE] pt-6">
+                  <div className="mt-8 space-y-6 border-t border-[#EDF1F2] pt-6">
                     <div>
-                      <h4 className="text-sm font-medium text-[#153844]">{t('bandDetails.occasion.outdoorDetails.title')}</h4>
-                      <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                        {occasionOutdoorPlaces.map((place) => (
-                          <label className="flex min-h-11 cursor-pointer items-center justify-start gap-2 text-sm text-[#4E6A75] lg:min-h-5" key={place.id}>
-                            <span>{t(place.labelKey)}</span>
-                            <input
-                              checked={outdoorPlace === place.id}
-                              name="outdoorPlace"
-                              onChange={() => setOutdoorPlace(place.id)}
-                              type="radio"
-                              value={place.id}
-                            />
-                          </label>
-                        ))}
+                      <h4 className="text-end text-[14px] font-medium text-[#244B59]">{t('bandDetails.occasion.outdoorDetails.title', { defaultValue: 'تفاصيل المكان (خارجي)' })}</h4>
+                      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                        {occasionOutdoorPlaces.map((place) => {
+                          const selected = outdoorPlace === place.id
+                          return (
+                            <label key={place.id} className={`flex min-h-[46px] cursor-pointer items-center justify-end gap-3 rounded-[9px] border px-4 py-2 text-end ${selected ? 'border-[#79C9C2] bg-white shadow-[0_2px_7px_rgba(26,170,162,0.03)]' : 'border-[#E3E9EB] bg-white'}`}>
+                              <span className={`text-[14px] ${selected ? 'text-[#217C78]' : 'text-[#64808A]'}`}>{t(place.labelKey)}</span>
+                              <span className={`flex size-[15px] shrink-0 items-center justify-center rounded-full border ${selected ? 'border-[#21A99F]' : 'border-[#D0DADD]'}`}>
+                                {selected ? <span className="size-[7px] rounded-full bg-[#21A99F]" /> : null}
+                              </span>
+                              <input checked={selected} className="sr-only" name="outdoorPlace" onChange={() => setOutdoorPlace(place.id)} type="radio" value={place.id} />
+                            </label>
+                          )
+                        })}
                       </div>
                     </div>
-                    <div>
-                      <h4 className="text-sm font-medium text-[#153844]">{t('bandDetails.occasion.permits.title')}</h4>
-                      <p className="mt-1 text-xs text-[#6D858E]">{t('bandDetails.occasion.permits.description')}</p>
-                      <div className="mt-3 space-y-2 text-sm text-[#4E6A75]">
-                        <label className="flex min-h-11 cursor-pointer items-center justify-start gap-2 lg:min-h-5">
+
+                    <div className="rounded-[13px] border border-[#DBECE8] bg-[#FCFEFD] p-5">
+                      <div className="flex items-start justify-end gap-3 text-end">
+                        <div>
+                          <h4 className="text-[14px] font-bold text-[#244B59]">{t('bandDetails.occasion.permits.title')}</h4>
+                          <p className="mt-2 text-[11px] leading-6 text-[#879A9F]">{t('bandDetails.occasion.permits.description')}</p>
+                        </div>
+                        <span className="flex size-[31px] shrink-0 items-center justify-center rounded-[9px] bg-[#EAF7F5] text-[#1AABA3]">
+                          <ShieldCheck className="size-5" aria-hidden="true" />
+                        </span>
+                      </div>
+
+                      <div className="mt-4 space-y-0">
+                        <label className="flex cursor-pointer items-center justify-end gap-3 py-2 text-end text-[13px] text-[#59717A]">
                           <span>{t('bandDetails.occasion.permits.hasPermit')}</span>
-                          <input name="permit" type="radio" />
+                          <input className="size-4 accent-[#1AA7A1]" name="permit" type="radio" />
                         </label>
-                        <label className="flex min-h-11 cursor-pointer items-center justify-start gap-2 lg:min-h-5">
-                          <span>{t('bandDetails.occasion.permits.needHelp')}</span>
-                          <input name="permit" type="radio" />
-                        </label>
+                        <div className="border-t border-[#E6EFEC] pt-3">
+                          <label className="flex cursor-pointer items-center justify-end gap-3 py-2 text-end text-[13px] text-[#59717A]">
+                            <span>{t('bandDetails.occasion.permits.needHelp')}</span>
+                            <input className="size-4 accent-[#1AA7A1]" name="permit" type="radio" />
+                          </label>
+                          <p className="pe-7 text-end text-[11px] text-[#96A5AB]">
+                            {t('bandDetails.occasion.permits.helpHint', { defaultValue: 'فريق عالدقة بيتابع معك موضوع التصريح.' })}
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -364,22 +454,17 @@ export function BandOccasionPage() {
 
             <Reveal distance={16}>
               <div className="flex justify-start">
-                <button
-                  className="inline-flex min-h-[59px] min-w-[190px] items-center justify-center gap-8 rounded-full bg-[#1AA7A1] px-8 text-[13px] font-bold text-white shadow-[0_12px_25px_rgba(26,167,161,0.24)] transition-colors hover:bg-[#17938e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1AA7A1] disabled:opacity-60"
+                <BandNextCta
                   disabled={createBooking.isPending}
+                  label={t('bandDetails.occasion.submit')}
                   onClick={() => {
-                    setSubmitError(null)
-                    setConfirmOpen(true)
+                    if (!isAuthenticated) {
+                      navigate(buildLoginUrl(`${location.pathname}${location.search}`))
+                      return
+                    }
+                    void handleConfirm()
                   }}
-                  type="button"
-                >
-                  <span className="flex size-[41px] items-center justify-center rounded-full bg-white/16">
-                    <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 24 24" width="20">
-                      <path d="M15 6 9 12l6 6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" />
-                    </svg>
-                  </span>
-                  {t('bandDetails.occasion.submit')}
-                </button>
+                />
               </div>
               {submitError ? (
                 <p className="mt-3 text-start text-sm text-[#8E3448]" role="status">
@@ -391,13 +476,36 @@ export function BandOccasionPage() {
         </div>
       </div>
 
-      <BandConfirmDialog
-        onClose={() => setConfirmOpen(false)}
-        onConfirm={() => {
-          void handleConfirm()
-        }}
-        open={confirmOpen}
-      />
+      <Modal
+        open={confirmedOpen}
+        onClose={() => setConfirmedOpen(false)}
+        panelClassName="max-w-[420px] rounded-[24px]"
+        contentClassName="p-8 text-center"
+      >
+        <div dir="rtl">
+          <div className="mx-auto flex size-[72px] items-center justify-center rounded-full bg-[#EDF8F5] text-[#1AABA3]">
+            <CheckCircle2 className="size-10" aria-hidden="true" />
+          </div>
+          <h2 className="mt-5 text-[24px] font-bold text-[#244B59]">
+            {t('bandDetails.success.title', { defaultValue: 'تم تأكيد الحجز' })}
+          </h2>
+          <p className="mt-2 text-[14px] leading-7 text-[#7D9199]">
+            {t('bandDetails.success.message', { defaultValue: 'تم استلام طلبك بنجاح، وسنتواصل معك قريباً لتأكيد التفاصيل.' })}
+          </p>
+          <button
+            className="mt-6 inline-flex h-[46px] min-w-[160px] items-center justify-center rounded-[14px] bg-[#19AAA5] px-6 text-[14px] font-bold text-white transition hover:bg-[#159892] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#19AAA5]"
+            onClick={() => {
+              setConfirmedOpen(false)
+              navigate(getBandSuccessRoute(detail.id), {
+                state: createdBookingId ? { bookingId: createdBookingId } : undefined,
+              })
+            }}
+            type="button"
+          >
+            {t('bandDetails.success.action', { defaultValue: 'حسناً' })}
+          </button>
+        </div>
+      </Modal>
     </div>
   )
 }

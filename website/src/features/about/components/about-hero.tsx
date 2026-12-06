@@ -8,11 +8,11 @@ export function AboutHero() {
   return (
     <section
       aria-labelledby="about-intro-heading"
-      className="mx-auto mt-[22px] w-full max-w-[1201.75px] px-4 pt-[8px] sm:px-6 lg:px-0"
+      className="mx-auto mt-[22px] w-full max-w-[1201.75px] px-4 pt-[8px] sm:px-6 xl:px-0"
     >
-      <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,495px)_minmax(0,662.75px)] lg:gap-[44px]">
-        <div className="flex flex-col items-start gap-9">
-          <div className="flex w-full flex-col items-end gap-3">
+      <div className="grid items-center gap-10 xl:grid-cols-[minmax(0,495px)_minmax(0,662.75px)] xl:gap-[44px]">
+        <div className="flex flex-col items-start gap-10">
+          <div className="flex w-full flex-col  items-start gap-3">
             <h1
               className="text-[40px] font-bold leading-[60px] tracking-[-1.5px] text-brand max-sm:text-[32px] max-sm:leading-[44px]"
               id="about-intro-heading"
@@ -21,7 +21,7 @@ export function AboutHero() {
             </h1>
             <div
               aria-hidden="true"
-              className="flex h-4 w-full items-center justify-end gap-[5.1px]"
+              className="flex h-4 w-full items-center justify-start gap-[5.1px]"
             >
               <span className="h-[2.5px] w-16 rounded-full bg-mint-light" />
               <img
@@ -50,9 +50,9 @@ export function AboutHero() {
           </div>
 
           <p className="w-full text-justify text-[20px] font-normal leading-[28px] text-about-body max-sm:text-[18px]">
-            <span className="block">{t('about.figma.hero.intro1')}</span>
-            <span className="block">{t('about.figma.hero.intro2')}</span>
-            <span className="block">{t('about.figma.hero.intro3')}</span>
+            <span className="">{t('about.figma.hero.intro1')}</span>
+            <span className="">{' ' + t('about.figma.hero.intro2')}</span>
+            <span className="">{' ' + t('about.figma.hero.intro3')}</span>
           </p>
         </div>
 
@@ -66,11 +66,11 @@ export function AboutHero() {
                 paddingBottom: performer.wrapperPaddingBottom,
               }}
             >
-              <div className="h-full w-full overflow-hidden rounded-t-[9999px] rounded-b-[20px] border-[3px] border-white p-[3px] shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1),0_4px_6px_-4px_rgba(0,0,0,0.1)]">
-                <div className="relative h-full w-full overflow-hidden">
+              <div className="h-full w-full overflow-hidden rounded-t-full  rounded-b-[20px] border-[3px] border-white p-[3px] shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1),0_4px_6px_-4px_rgba(0,0,0,0.1)]">
+                <div className="relative h-full w-full overflow-hidden   rounded-t-full">
                   <img
                     alt={t(performer.altKey)}
-                    className="absolute top-0 h-full max-w-none"
+                    className="absolute top-0 h-full max-w-none rounded-t-full "
                     src={performer.src}
                     style={{ width: performer.cropWidth, left: performer.cropLeft }}
                   />
@@ -79,6 +79,8 @@ export function AboutHero() {
             </div>
           ))}
         </div>
+
+        
       </div>
     </section>
   )

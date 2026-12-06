@@ -1,8 +1,11 @@
 import { useMemo, useState } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
+import { getBandDetailsRoute } from '@/app/router/routes'
+import { BandCard } from '@/shared/components/band-card'
 import { Reveal } from '@/shared/components/motion'
-import { PackageBandCard } from '../components/package-band-card'
+import { localizedBackendText } from '@/shared/lib/localized-text'
 import { PackageFilterBar } from '../components/package-filter-bar'
 import {
   filterPackageBands,
@@ -14,10 +17,11 @@ import type { PackageFilterGroup, PackageFilterId } from '../types/packages.type
 const smoothEase: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
 export function PackagesPage() {
-  const { t } = useTranslation('common')
+  const { t, i18n } = useTranslation('common')
   const reduceMotion = useReducedMotion()
   const [activeFilters, setActiveFilters] = useState<PackageFilterId[]>([])
   const bands = usePackageBands()
+  const locale = i18n.language?.toLowerCase().startsWith('ar') ? 'ar-EG' : 'en-US'
 
   const visibleBands = useMemo(
     () => filterPackageBands(bands, activeFilters),
@@ -33,36 +37,12 @@ export function PackagesPage() {
   return (
     <section
       aria-labelledby="packages-title"
-      className="relative min-h-full w-full overflow-hidden bg-cream"
+      className="relative min-h-full w-full overflow-hidden"
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -start-40 -top-40 size-[30rem] rounded-full bg-mint/10 blur-3xl" />
-        <div className="absolute -end-32 top-1/3 size-[26rem] rounded-full bg-brand/5 blur-3xl" />
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-mint/70 to-transparent" />
-      </div>
+      
 
-      <div className="relative mx-auto w-full max-w-[1248px] px-3 pb-20 sm:px-6">
-        <Reveal distance={18}>
-          <header className="flex flex-col gap-3 pt-10 text-right">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full border border-mint/40 bg-card-mint/60 px-3 py-1 text-xs font-bold text-brand-deep">
-              <span aria-hidden="true" className="size-1.5 rounded-full bg-mint" />
-              {t('app.name')}
-            </span>
-            <h1
-              className="text-[clamp(2rem,4vw,2.75rem)] font-semibold leading-tight tracking-tight text-brand-deep"
-              id="packages-title"
-            >
-              {t('packages.title')}
-            </h1>
-            <span
-              aria-hidden="true"
-              className="block h-1 w-16 rounded-full bg-gradient-to-r from-mint to-brand"
-            />
-            <p className="max-w-[62ch] text-base leading-relaxed text-muted-copy">
-              {t('packages.subtitle')}
-            </p>
-          </header>
-        </Reveal>
+      <div className="relative mx-auto w-full max-w-[1200px] px-3 pb-20 sm:px-6">
+       
 
         <Reveal className="mt-8" distance={22}>
           <PackageFilterBar
@@ -75,22 +55,57 @@ export function PackagesPage() {
 
         {visibleBands.length > 0 ? (
           <ul className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-[26px]">
-            {visibleBands.map((band, index) => (
-              <motion.li
-                className="h-full"
-                initial={{ opacity: 0, y: reduceMotion ? 0 : 64 }}
-                key={band.id}
-                transition={{
-                  delay: index * 0.1,
-                  duration: 1.1,
-                  ease: smoothEase,
-                }}
-                viewport={{ amount: 0.2, once: true }}
-                whileInView={{ opacity: 1, y: 0 }}
-              >
-                <PackageBandCard band={band} />
-              </motion.li>
-            ))}
+            {visibleBands.map((band, index) => {
+              const formattedRating = new Intl.NumberFormat(locale, {
+                maximumFractionDigits: 1,
+                minimumFractionDigits: 1,
+              }).format(band.rating)
+              const formattedPrice = new Intl.NumberFormat(locale).format(
+                band.startingPrice,
+              )
+
+              return (
+                <motion.li
+                  className="h-full"
+                  initial={{ opacity: 0, y: reduceMotion ? 0 : 64 }}
+                  key={band.id}
+                  transition={{
+                    delay: index * 0.1,
+                    duration: 1.1,
+                    ease: smoothEase,
+                  }}
+                  viewport={{ amount: 0.2, once: true }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                >
+                  <Link
+                    className="group block h-full rounded-[10px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1aaba3]"
+                    to={getBandDetailsRoute(band.id)}
+                  >
+                    <BandCard
+                      bandId={band.id}
+                      favoriteHref={getBandDetailsRoute(band.id)}
+                      description={localizedBackendText(
+                        i18n.language,
+                        t(band.descriptionKey),
+                        band.description,
+                      )}
+                      detailsLabel={t('actions.showDetails')}
+                      imageAlt={localizedBackendText(
+                        i18n.language,
+                        t(band.image.altKey),
+                        band.image.alt,
+                      )}
+                      imageHeight={band.image.height}
+                      imageSrc={band.image.src}
+                      imageWidth={band.image.width}
+                      name={localizedBackendText(i18n.language, t(band.nameKey), band.name)}
+                      price={t('packages.fromPrice', { price: formattedPrice })}
+                      rating={formattedRating}
+                    />
+                  </Link>
+                </motion.li>
+              )
+            })}
           </ul>
         ) : (
           <Reveal className="mt-12" distance={20}>

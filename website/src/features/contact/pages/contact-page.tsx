@@ -12,15 +12,13 @@ export function ContactPage() {
   const { t } = useTranslation('common')
 
   return (
-    <section className="min-h-full w-full bg-contact-canvas">
+    <section className="min-h-full w-full">
       <div className="mx-auto w-full max-w-[1290px] px-3 pb-16 pt-6 sm:px-6 sm:pt-[30px] lg:pb-20">
         <div className="mx-auto flex w-full max-w-[1230px] flex-col gap-[clamp(48px,5vw,64px)]">
           <Reveal distance={18}>
             <ContactIntro />
           </Reveal>
-          <Reveal distance={24}>
-            <PlatformFeatures />
-          </Reveal>
+        
 
           <section aria-labelledby="contact-section-title">
             <Reveal distance={22}>
@@ -28,15 +26,20 @@ export function ContactPage() {
                 {t('contact.details.title')}
               </ContactSectionHeading>
             </Reveal>
-            <RevealGroup className="mt-7 grid gap-6 lg:grid-cols-[minmax(0,476fr)_minmax(0,730fr)]">
-              <RevealItem>
-                <ContactDetails />
-              </RevealItem>
+            <RevealGroup className="mt-7 grid gap-6 lg:grid-cols-[minmax(0,730fr)_minmax(0,476fr)]">
+              
               <RevealItem>
                 <ContactForm />
               </RevealItem>
+              <RevealItem>
+                <ContactDetails />
+              </RevealItem>
             </RevealGroup>
           </section>
+
+            <Reveal distance={24}>
+            <PlatformFeatures />
+          </Reveal>
 
           <Reveal distance={26}>
             <WhatsappBanner />

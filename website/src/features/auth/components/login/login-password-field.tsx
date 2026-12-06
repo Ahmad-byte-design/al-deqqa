@@ -48,24 +48,24 @@ export function LoginPasswordField({
           alt=""
           aria-hidden="true"
           className={loginPasswordIconClass}
-          height={22}
+          height={15}
           loading="eager"
           src={LOGIN_ASSETS.lockIcon}
-          width={22}
+          width={15}
         />
         <button
           aria-label={
             showPassword ? t('login.hidePassword') : t('login.showPassword')
           }
           aria-pressed={showPassword}
-          className="absolute end-3 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full text-register-placeholder transition-colors hover:bg-card-mint/40 hover:text-register-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-heading"
+          className="absolute end-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-register-placeholder transition-colors hover:bg-card-mint/40 hover:text-register-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-register-heading"
           onClick={() => setShowPassword((value) => !value)}
           type="button"
         >
           {showPassword ? (
-            <EyeOff aria-hidden="true" className="size-[22px]" />
+            <EyeOff aria-hidden="true" className="size-[15px]" />
           ) : (
-            <Eye aria-hidden="true" className="size-[22px]" />
+            <Eye aria-hidden="true" className="size-[15px]" />
           )}
         </button>
       </div>

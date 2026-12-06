@@ -1,25 +1,36 @@
+import { motion } from 'motion/react'
 import { useTranslation } from 'react-i18next'
 import { AppImage } from '@/shared/components/app-image'
+import { useStaggerReveal } from '@/shared/components/motion'
 import { bookingSteps } from '../../data/home-content'
 import { SectionHeading } from '../shared/section-heading'
 
 export function BookingStepsSection() {
   const { t } = useTranslation('common')
+  const { ref, state, containerVariants, itemVariants } =
+    useStaggerReveal<HTMLOListElement>({ stagger: 0.18 })
 
   return (
     <section
       aria-labelledby="home-booking-title"
-      className="relative mx-auto w-full max-w-[1268px] px-4 py-16 sm:px-6 sm:py-20"
+      className="relative mx-auto w-full max-w-[1200px] px-4 py-16 sm:px-6 sm:py-20"
     >
       <SectionHeading id="home-booking-title">
         {t('home.booking.title')}
       </SectionHeading>
 
-      <ol className="mx-auto grid w-full max-w-[1200px] grid-cols-1 justify-items-center gap-y-14 md:grid-cols-3 md:gap-x-10 md:gap-y-0 lg:gap-x-[100px] xl:gap-x-[142px]">
+      <motion.ol
+        animate={state}
+        className="mx-auto grid w-full max-w-[1200px] grid-cols-1 justify-items-center gap-y-14 md:grid-cols-3 md:gap-x-10 md:gap-y-0 lg:gap-x-[100px] xl:gap-x-[142px]"
+        initial={false}
+        ref={ref}
+        variants={containerVariants}
+      >
         {bookingSteps.map((step, index) => (
-          <li
+          <motion.li
             className="relative flex min-h-[388px] w-full max-w-[305px] flex-col items-center rounded-t-[200px] border border-[#94a9af] bg-card-cream pt-[13px]"
             key={step.id}
+            variants={itemVariants}
           >
             <div className="relative w-[282px] max-w-[calc(100%-16px)]">
               <div className="relative h-[236px] overflow-hidden rounded-t-[140px] sm:h-[279px]">
@@ -66,9 +77,9 @@ export function BookingStepsSection() {
                 src="/images/home/decorations/booking-swoosh.svg"
               />
             )}
-          </li>
+          </motion.li>
         ))}
-      </ol>
+      </motion.ol>
     </section>
   )
 }

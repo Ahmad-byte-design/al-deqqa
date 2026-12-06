@@ -56,6 +56,7 @@ const route = getRouteApi('/_authenticated/bookings/')
 
 const statusLabels: Record<BookingStatus, string> = {
   pending: 'قيد الانتظار',
+  awaiting_deposit: 'بانتظار الدفعة',
   confirmed: 'مؤكد',
   rejected: 'مرفوض',
   cancelled: 'ملغي',
@@ -67,6 +68,7 @@ const statusVariants: Record<
   'default' | 'secondary' | 'destructive' | 'outline'
 > = {
   pending: 'secondary',
+  awaiting_deposit: 'secondary',
   confirmed: 'default',
   rejected: 'destructive',
   cancelled: 'destructive',
@@ -115,7 +117,7 @@ export function BookingsList() {
   const [statusDialog, setStatusDialog] = useState<{
     open: boolean
     bookingId: string
-    newStatus: 'confirmed' | 'rejected' | 'completed'
+    newStatus: 'awaiting_deposit' | 'rejected' | 'completed'
   } | null>(null)
 
   // Fetch data
@@ -224,20 +226,20 @@ export function BookingsList() {
 
     // Status actions based on current status and booking type
     if (booking.status === 'pending') {
-      // Package bookings can be confirmed immediately
-      // Custom bookings need a quote before confirmation
-      const canConfirm =
+      // Package bookings can move to awaiting deposit immediately
+      // Custom bookings need a quote before requesting deposit
+      const canRequestDeposit =
         booking.bookingType === 'package' ||
         (booking.bookingType === 'custom' && hasValidQuote(booking))
 
-      if (canConfirm) {
+      if (canRequestDeposit) {
         actions.push({
-          label: 'تأكيد الحجز',
+          label: 'طلب الدفعة',
           action: () =>
             setStatusDialog({
               open: true,
               bookingId: booking.id,
-              newStatus: 'confirmed',
+              newStatus: 'awaiting_deposit',
             }),
           icon: CheckCircle,
         })
@@ -500,6 +502,7 @@ export function BookingsList() {
           <SelectContent>
             <SelectItem value='all'>الكل</SelectItem>
             <SelectItem value='pending'>قيد الانتظار</SelectItem>
+            <SelectItem value='awaiting_deposit'>بانتظار الدفعة</SelectItem>
             <SelectItem value='confirmed'>مؤكد</SelectItem>
             <SelectItem value='rejected'>مرفوض</SelectItem>
             <SelectItem value='cancelled'>ملغي</SelectItem>

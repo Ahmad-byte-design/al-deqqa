@@ -17,7 +17,7 @@ export const heroButtonSecondary = `${buttonBase} border-current text-primary-co
 
 /* Figma button styles: event wizard, home, header and shared calls to action. */
 const figmaButtonBase =
-  'inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl border border-transparent px-5 font-sans leading-normal transition-colors duration-150 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-2xl border border-transparent px-5 font-sans leading-normal transition-colors duration-150 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60 hover:text-white'
 
 export const buttonVariantPrimary = `${figmaButtonBase} h-14 min-w-[256px] bg-event-heading px-6 text-[18px] font-bold text-white hover:bg-brand-deep focus-visible:outline-event-heading`
 
@@ -46,14 +46,14 @@ export const buttonVariantContinue = `${figmaButtonBase} h-14 min-w-[256px] bg-e
 const registerButtonBase =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-transparent font-sans transition-colors duration-150 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60'
 
-export const buttonVariantRegister = `${registerButtonBase} h-[62px] w-full bg-register-heading px-6 text-[17px] font-bold leading-none text-register-on-dark shadow-[0_6px_14px_rgba(21,91,101,0.15)] hover:bg-brand-deep focus-visible:outline-register-heading`
+export const buttonVariantRegister = `${registerButtonBase} h-[43px] w-full bg-register-heading px-4 text-[12px] font-bold leading-none text-register-on-dark shadow-[0_4px_10px_rgba(21,91,101,0.15)] hover:bg-brand-deep focus-visible:outline-register-heading`
 
-export const buttonVariantRegisterSocial = `${registerButtonBase} h-[58px] w-[238px] max-w-full bg-white px-3 text-[12px] font-medium leading-tight text-brand hover:bg-register-canvas focus-visible:outline-brand`
+export const buttonVariantRegisterSocial = `${registerButtonBase} h-[41px] w-[167px] max-w-full bg-white px-2 text-[10px] font-medium leading-tight text-brand hover:bg-register-canvas focus-visible:outline-brand`
 
 /* Figma login frame (node 318:609). */
 export const buttonVariantLogin = buttonVariantRegister
 
-export const buttonVariantLoginSocial = `${registerButtonBase} h-[58px] w-[238px] max-w-full border-transparent bg-login-social px-3 text-[12px] font-medium leading-tight text-brand hover:bg-register-canvas focus-visible:outline-brand`
+export const buttonVariantLoginSocial = `${registerButtonBase} h-[41px] w-[167px] max-w-full border-transparent bg-login-social px-2 text-[10px] font-medium leading-tight text-brand hover:bg-register-canvas focus-visible:outline-brand`
 
 /* Figma contact frame (node 398:1326). */
 const contactButtonBase =
@@ -78,9 +78,9 @@ export const pageNote = 'max-w-[62ch] border-s-4 border-border bg-surface px-4 p
 export const sectionHeading = 'mb-5 text-2xl'
 
 export const navLinkClass =
-  'inline-flex min-h-11 items-center border-b-2 border-transparent py-1 text-text-muted hover:text-text'
+  'inline-flex min-h-11 items-center border-b-2 border-transparent py-1 text-brand/80 hover:text-event-heading'
 
-export const activeNavLinkClass = 'border-primary text-primary'
+export const activeNavLinkClass = 'border-brand text-brand font-semibold'
 
 export const carouselButtonClass =
   'inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-border bg-surface text-text hover:border-text'
@@ -103,10 +103,10 @@ export const dashboardHeaderClass = 'border-b border-border bg-surface px-6 py-4
 export const publicHeaderClass = 'fixed inset-x-0 top-0 z-50 w-full'
 
 export const publicHeaderInnerClass =
-  'mx-auto w-full max-w-[1230px] px-3 py-2 sm:px-6'
+  'mx-auto w-full max-w-[1200px] px-3 py-2 sm:px-6'
 
 export const publicNavClass =
-  'flex flex-col gap-3 rounded-[10px] border border-[#40bab2] bg-[#f9f3ed]/70 px-4 py-3 shadow-[0_10px_30px_-18px_rgba(42,87,100,0.35)] backdrop-blur-md lg:h-[66px] lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:py-0'
+  'relative z-10 flex flex-col gap-3 rounded-[10px] border border-[#40bab2] bg-[#f9f3ed]/95 px-4 py-3 shadow-[0_10px_30px_-18px_rgba(42,87,100,0.35)] backdrop-blur-md lg:h-[66px] lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:py-0'
 
 export const publicHeaderActionsClass = 'hidden items-center gap-[18px] lg:flex'
 
@@ -114,7 +114,7 @@ export const publicMenuButtonClass =
   'inline-flex size-11 items-center justify-center rounded-md border border-teal text-brand lg:hidden'
 
 export const publicMobileNavClass =
-  'mt-2 flex flex-col gap-3 rounded-[10px] border border-[#40bab2] bg-[#f9f3ed]/70 px-4 py-3 shadow-[0_10px_30px_-18px_rgba(42,87,100,0.35)] lg:hidden'
+  'relative z-10 mt-2 flex flex-col gap-3 rounded-[10px] border border-[#40bab2] bg-cream px-4 py-3 shadow-[0_10px_30px_-18px_rgba(42,87,100,0.35)] lg:hidden'
 
 export const publicMobileNavActionsClass = 'mt-2 flex flex-col gap-2 border-t border-border pt-3'
 
@@ -124,7 +124,7 @@ const footerFocusClass =
 export const footerClass = 'bg-footer-deep text-footer-ink '
 
 export const footerInnerClass =
-  'mx-auto w-full max-w-[1440px] px-5 pt-12 pb-6 sm:px-8 sm:pt-12 sm:pb-[23px]'
+  'mx-auto w-full max-w-[1200px] px-5 pt-12 pb-6 sm:px-8 sm:pt-12 sm:pb-[23px]'
 
 export const footerRowClass =
   'flex flex-col gap-10 xl:flex-row xl:items-center xl:justify-end xl:gap-[52px]'
@@ -148,7 +148,7 @@ export const footerBadgesClass = 'flex flex-wrap gap-1.5 pt-1.5'
 export const footerBadgeClass = `${footerFocusClass} inline-flex h-7 items-center gap-1.5 rounded-lg bg-footer-chip px-3 text-xs font-medium leading-4 text-footer-ink lg:text-[11px]`
 
 export const footerContactRowClass =
-  'flex w-full min-h-[22px] items-center justify-between gap-2 text-sm leading-[22px] text-footer-body'
+  'flex w-full min-h-[22px] items-center   gap-2 text-sm leading-[22px] text-footer-body'
 
 export const footerContactLinkClass = `${footerFocusClass} inline-flex min-h-11 min-w-0 items-center hover:text-footer-ink hover:underline hover:underline-offset-4 lg:min-h-[22px]`
 

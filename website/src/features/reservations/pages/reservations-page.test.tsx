@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -78,6 +78,7 @@ const sampleReservations: Reservation[] = [
     id: 'nagham',
     bandNameKey: 'reservations.bands.nagham',
     status: 'confirmed',
+    payable: true,
     locationKey: 'reservations.locations.rifDimashq',
     timeKey: 'reservations.times.730pm',
     dateKey: 'reservations.dates.tueFeb17',
@@ -194,6 +195,52 @@ describe('ReservationsPage', () => {
     expect(within(card).getByText('بانتظار تأكيدك')).toBeInTheDocument()
   })
 
+  it('asks for confirmation before cancelling a booking', async () => {
+    const user = userEvent.setup()
+    renderPage()
+
+    const card = getCard('فرقة ليالي الشام')
+    await user.click(within(card).getByRole('button', { name: 'إلغاء الطلب' }))
+
+    const dialog = screen.getByRole('dialog')
+    expect(
+      within(dialog).getByRole('heading', { name: 'إلغاء الحجز؟' }),
+    ).toBeInTheDocument()
+    expect(
+      within(dialog).getByText(/هل أنت متأكد أنك تريد إلغاء حجز فرقة ليالي الشام/),
+    ).toBeInTheDocument()
+    expect(cancelMutateAsync).not.toHaveBeenCalled()
+
+    await user.click(within(dialog).getByRole('button', { name: 'تراجع' }))
+
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(cancelMutateAsync).not.toHaveBeenCalled()
+  })
+
+  it('cancels the booking only after the confirmation is accepted', async () => {
+    const user = userEvent.setup()
+    cancelMutateAsync.mockResolvedValue(undefined)
+    renderPage()
+
+    const card = getCard('فرقة ليالي الشام')
+    await user.click(within(card).getByRole('button', { name: 'إلغاء الطلب' }))
+    await user.click(
+      within(screen.getByRole('dialog')).getByRole('button', {
+        name: 'تأكيد الإلغاء',
+      }),
+    )
+
+    await waitFor(() => {
+      expect(cancelMutateAsync).toHaveBeenCalledWith('leiali')
+    })
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    })
+    expect(within(card).getByRole('status')).toHaveTextContent(
+      'تم إلغاء طلبك.',
+    )
+  })
+
   it('expands booking details with the reference and deposit split', async () => {
     const user = userEvent.setup()
     renderPage()
@@ -206,6 +253,48 @@ describe('ReservationsPage', () => {
     expect(within(card).getByText('DL-2041')).toBeInTheDocument()
     expect(within(card).getByText('$64')).toBeInTheDocument()
     expect(within(card).getByText('$256')).toBeInTheDocument()
+  })
+
+  it('offers a deposit payment action for confirmed bookings', () => {
+    renderPage()
+
+    const card = getCard('فرقة نغم')
+    expect(
+      within(card).getByRole('button', { name: 'دفع العربون' }),
+    ).toBeInTheDocument()
+    expect(
+      within(card).queryByRole('button', { name: 'إلغاء الطلب' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('shows the deposit payment action while a booking awaits the deposit', () => {
+    reservationsState.data = [
+      {
+        id: 'awaiting-deposit',
+        bandName: 'فرقة الدفعة',
+        bandNameKey: 'reservations.bands.leiali',
+        status: 'awaitingDeposit',
+        payable: true,
+        locationKey: 'reservations.locations.rifDimashq',
+        timeKey: 'reservations.times.730pm',
+        dateKey: 'reservations.dates.tueFeb17',
+        price: 320,
+        reference: 'DL-2042',
+        image: {
+          src: '/images/home/bands/leiali-al-sham.png',
+          altKey: 'reservations.images.leiali',
+          width: 1672,
+          height: 941,
+        },
+      },
+    ]
+
+    renderPage()
+
+    const card = getCard('فرقة الدفعة')
+    expect(
+      within(card).getByRole('button', { name: 'دفع العربون' }),
+    ).toBeInTheDocument()
   })
 
   it('supports the English translation', async () => {

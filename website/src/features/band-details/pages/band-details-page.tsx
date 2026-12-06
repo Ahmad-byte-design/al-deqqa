@@ -34,7 +34,7 @@ export function BandDetailsPage() {
   }
 
   return (
-    <div className="min-h-full bg-[#F4F6F6]" dir="rtl">
+    <div className="min-h-full" dir="rtl">
       <div className="mx-auto w-full max-w-[1440px] px-4 pb-16 sm:px-6 lg:px-8 xl:px-[105px]">
         <Reveal className="pt-10 sm:pt-14" distance={16}>
           <BandStepper currentStep="preview" />

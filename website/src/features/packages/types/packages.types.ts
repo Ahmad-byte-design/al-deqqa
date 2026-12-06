@@ -1,22 +1,17 @@
-export type PackageFilterGroup = 'gender' | 'type' | 'performance'
+export type PackageFilterGroup = 'type' | 'theme' | 'performance' | 'gender'
 
 export type PackageBandId = string
 
-export type PackageFilterId =
-  | 'men'
-  | 'women'
-  | 'mixed'
-  | 'anyone'
-  | 'shami'
-  | 'indian'
-  | 'korean'
-  | 'dabkeDance'
+/** A filter option id (type, theme, performance, or gender). */
+export type PackageFilterId = string
 
 export interface PackageFilterOption {
-  /** Facet owner: selections combine with OR inside a group and AND across groups. */
+  /** Facet owner: selections combine with AND across groups. */
   group: PackageFilterGroup
   id: PackageFilterId
   labelKey: string
+  /** Parent option id for dependent filters (theme -> type, performance -> theme). */
+  parentId?: PackageFilterId
 }
 
 export interface PackageBandImage {

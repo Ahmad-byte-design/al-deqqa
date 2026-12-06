@@ -6,6 +6,8 @@ export const PUBLIC_ROUTES = {
   contact: '/contact',
   join: '/join',
   reservations: '/reservations',
+  favorites: '/favorites',
+  notifications: '/notifications',
   eventDesign: '/events/new',
   eventDesignSuccess: '/events/new/success',
 } as const
@@ -24,6 +26,16 @@ export function getBandOccasionRoute(bandId: string): string {
 
 export function getBandSuccessRoute(bandId: string): string {
   return `${PUBLIC_ROUTES.packages}/${bandId}/success`
+}
+
+/** Deposit payment page for one confirmed booking. */
+export function getReservationPaymentRoute(bookingId: string): string {
+  return `${PUBLIC_ROUTES.reservations}/${encodeURIComponent(bookingId)}/payment`
+}
+
+/** Post-payment confirmation shown after the deposit is collected. */
+export function getReservationPaymentSuccessRoute(bookingId: string): string {
+  return `${getReservationPaymentRoute(bookingId)}/success`
 }
 
 export const PROFILE_ROUTES = {

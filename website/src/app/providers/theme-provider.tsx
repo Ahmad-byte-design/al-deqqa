@@ -5,8 +5,9 @@ const THEME_STORAGE_KEY = 'al-daqqa-theme'
 
 function getInitialTheme(): Theme {
   const stored = localStorage.getItem(THEME_STORAGE_KEY)
-  if (stored === 'light' || stored === 'dark') return stored
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  if (stored === 'light') return stored
+  // Default to light: the public site currently ships a light-only visual system.
+  return 'light'
 }
 
 function applyTheme(theme: Theme): void {
