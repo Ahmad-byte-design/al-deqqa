@@ -42,16 +42,16 @@ export function WhatsappBanner() {
       <AppImage
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -top-1/3 start-0 h-[clamp(112px,12vw,170px)] w-auto"
-        height={170}
+        className="pointer-events-none absolute -top-1/3 start-0 h-[clamp(112px,15vw,175px)] hidden md:inline "
+        height={175}
         loading="lazy"
         src={CONTACT_ASSETS.whatsappPhone}
-        width={175}
+        width={180}
       />
       <AppImage
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -translate-y-1/2 end-3 hidden h-[55px] w-[55px] sm:block"
+        className="pointer-events-none absolute left-10 top-1/2 -translate-y-1/2 end-3 hidden h-[55px] w-[55px] sm:block"
         height={98}
         loading="lazy"
         src={CONTACT_ASSETS.whatsappIcon}

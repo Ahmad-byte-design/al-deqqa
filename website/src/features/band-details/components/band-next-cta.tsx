@@ -31,7 +31,7 @@ function BandNextCtaContent({ label }: { label: string }) {
 }
 
 export function BandNextCta({
-  className: wrapperClassName = 'justify-start',
+  className: wrapperClassName = 'justify-end' ,
   disabled = false,
   label,
   onClick,

@@ -9,6 +9,10 @@ const DEFAULT_RATING_ICON = '/images/home/bands/star.svg'
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
 
+function toEnglishDigits(value: string): string {
+  return value.replace(/[٠-٩]/g, (digit) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
+}
+
 interface BandCardProps {
   imageSrc: string
   imageAlt: string
@@ -140,13 +144,13 @@ export function BandCard({
             </span>
           </div>
 
-          <p className="text-[18px] leading-[22px] tracking-[0.03em] text-[#666]">
+          <p className="line-clamp-1 text-[18px] leading-[22px] tracking-[0.03em] text-[#666]">
             {description}
           </p>
         </div>
 
-        <p className="mt-auto text-[20px] leading-6 font-medium tracking-[0.03em] text-price">
-          {price}
+        <p className="mt-auto text-left text-[20px] leading-6 font-medium tracking-[0.03em] text-price" dir="rtl">
+          {toEnglishDigits(price)}
         </p>
       </div>
     </article>

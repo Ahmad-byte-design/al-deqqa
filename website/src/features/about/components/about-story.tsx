@@ -33,6 +33,7 @@ export function AboutStory({ className = '' }: { className?: string }) {
             <p className="w-full text-justify text-[20px] font-normal leading-[28px] text-about-body max-sm:text-[18px]">
               <span className="block">
                 {t('about.figma.story.beforeBrand')}
+                <br />
                 <strong className="font-extrabold text-price">
                   {t('about.figma.story.brand')}
                 </strong>

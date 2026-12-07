@@ -98,11 +98,14 @@ export function PublicHeader() {
                 </NavLink>
               ))}
             </div>
-
             <div className={publicHeaderActionsClass}>
               <HeaderUserActions />
             </div>
+
           </div>
+
+
+          
         </nav>
 
         <MobileNavigation

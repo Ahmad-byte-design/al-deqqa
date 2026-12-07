@@ -137,13 +137,13 @@ export const footerGridClass =
 
 export const footerColumnClass = 'flex min-w-0 flex-col gap-3 text-start'
 
-export const footerBrandColumnClass = 'flex min-w-0 flex-col gap-2 text-start'
+export const footerBrandColumnClass = 'flex min-w-0 flex-col gap-2 text-start '
 
 export const footerHeadingClass = 'text-[20px] font-bold leading-[30px] text-footer-ink'
 
 export const footerBodyClass = 'max-w-[282px] text-sm leading-[22px] text-footer-body'
 
-export const footerBadgesClass = 'flex flex-wrap gap-1.5 pt-1.5'
+export const footerBadgesClass = 'flex  flex-wrap  gap-1.5 pt-1.5'
 
 export const footerBadgeClass = `${footerFocusClass} inline-flex h-7 items-center gap-1.5 rounded-lg bg-footer-chip px-3 text-xs font-medium leading-4 text-footer-ink lg:text-[11px]`
 

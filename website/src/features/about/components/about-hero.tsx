@@ -50,9 +50,9 @@ export function AboutHero() {
           </div>
 
           <p className="w-full text-justify text-[20px] font-normal leading-[28px] text-about-body max-sm:text-[18px]">
-            <span className="">{t('about.figma.hero.intro1')}</span>
-            <span className="">{' ' + t('about.figma.hero.intro2')}</span>
-            <span className="">{' ' + t('about.figma.hero.intro3')}</span>
+            <span className="block">{t('about.figma.hero.intro1')}</span>
+            <span className="block">{ t('about.figma.hero.intro2')}</span>
+            <span className="block">{ t('about.figma.hero.intro3')}</span>
           </p>
         </div>
 

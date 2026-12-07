@@ -48,7 +48,7 @@ export function ProfilePage() {
   }
 
   return (
-    <section className="relative mx-auto w-full max-w-[1120px] px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
+    <section className="relative mx-auto w-full max-w-[1120px] px-4 pb-16 pt-8 sm:px-6 sm:pt-10" dir='ltr'>
       <div className="mx-auto flex w-full max-w-[1040px] flex-col gap-5">
         <header className="flex flex-col items-end gap-2 text-end">
           <p className="text-[13px] font-medium tracking-[0.02em] text-[#2BBDB8]">

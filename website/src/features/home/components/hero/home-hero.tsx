@@ -46,7 +46,8 @@ export function HomeHero() {
               <h1
                 className="relative w-full text-[clamp(2rem,4.2vw,2.8rem)] leading-[1.25] font-bold tracking-[0.03em] text-white"
                 id="home-hero-title"
-              >
+                >
+                <h1 className="text-sm font-light">{t("home.hero.title")}</h1>
                 {t("home.hero.titleFirst")} {t("home.hero.titleSecondLead")}
                 <span className="text-[#37BEB8]">
                   {t("home.hero.titleSecondAccent")}
@@ -74,7 +75,7 @@ export function HomeHero() {
                 </span>
               </h1>
 
-              <p className="hero-subtitle-wipe w-full text-[18px] leading-7 tracking-[0.03em] text-white sm:text-[20px] sm:leading-[32px]">
+              <p className="hero-subtitle-wip w-full text-[18px] leading-7 tracking-[0.03em] text-white sm:text-[20px] sm:leading-[32px]">
                 {t("home.hero.subtitle")}
               </p>
             </div>

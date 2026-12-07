@@ -93,7 +93,7 @@ export function NotificationsPage() {
   return (
     <section className="relative mx-auto w-full max-w-[1320px] px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
       <div className="mx-auto flex w-full max-w-[1230px] flex-col gap-8">
-        <header className="flex flex-col items-end gap-2 text-end">
+        <header className="flex flex-col items-start gap-2 text-end">
           <h1 className="font-sans text-[34px] font-semibold leading-[1.15] tracking-[-0.03em] text-[#123F49] sm:text-[42px]">
             {t('notifications.title')}
           </h1>
@@ -102,7 +102,7 @@ export function NotificationsPage() {
           </p>
         </header>
 
-        <div className="overflow-hidden rounded-[22px] border border-[#123F49]/10 bg-white shadow-[0_16px_42px_rgba(18,63,73,0.07)]">
+        <div className="overflow-hidden rounded-[22px] border border-[#123F49]/10 bg-white shadow-[0_16px_42px_rgba(18,63,73,0.07)]" dir='ltr'>
           <div className="flex flex-col gap-4 border-b border-[#edf1f1] px-5 py-5 sm:flex-row sm:items-end sm:justify-between sm:px-8">
             <button
               type="button"

@@ -180,7 +180,7 @@ export function BandOccasionPage() {
   }
 
   return (
-    <div className="min-h-full" dir="rtl">
+    <div className="min-h-full" dir="ltr">
       <div className="mx-auto w-full max-w-[1440px] px-4 pb-20 sm:px-6 lg:px-8 xl:px-[105px]">
         <Reveal className="pt-10 sm:pt-14" distance={16}>
           <BandStepper currentStep="occasion" />
@@ -452,7 +452,10 @@ export function BandOccasionPage() {
               </section>
             </Reveal>
 
-            <Reveal distance={16}>
+      
+          </div>
+        </div>
+              <Reveal distance={16}>
               <div className="flex justify-start">
                 <BandNextCta
                   disabled={createBooking.isPending}
@@ -472,8 +475,6 @@ export function BandOccasionPage() {
                 </p>
               ) : null}
             </Reveal>
-          </div>
-        </div>
       </div>
 
       <Modal

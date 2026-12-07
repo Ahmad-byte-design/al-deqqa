@@ -45,7 +45,7 @@ export function FavoritesPage() {
   }, [data, setItems])
 
   return (
-    <section className="relative mx-auto w-full max-w-[1320px] px-4 pb-16 pt-8 sm:px-6 sm:pt-10">
+    <section className="relative mx-auto w-full max-w-[1320px] px-4 pb-16 pt-8 sm:px-6 sm:pt-10" dir='ltr'>
       <div className="mx-auto flex w-full max-w-[1224px] flex-col gap-10">
         <header className="flex flex-col items-end gap-2 text-end">
           <h1 className="font-sans text-[34px] font-semibold leading-[1.15] tracking-[-0.03em] text-[#123F49] sm:text-[42px]">

@@ -15,10 +15,7 @@ export function ContactPage() {
     <section className="min-h-full w-full">
       <div className="mx-auto w-full max-w-[1290px] px-3 pb-16 pt-6 sm:px-6 sm:pt-[30px] lg:pb-20">
         <div className="mx-auto flex w-full max-w-[1230px] flex-col gap-[clamp(48px,5vw,64px)]">
-          <Reveal distance={18}>
-            <ContactIntro />
-          </Reveal>
-        
+       
 
           <section aria-labelledby="contact-section-title">
             <Reveal distance={22}>

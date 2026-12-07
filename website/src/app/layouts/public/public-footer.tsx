@@ -69,7 +69,7 @@ export function PublicFooter() {
                 width={383}
               />
             </Link>
-
+            <p className="text-md text-footer-mint">{t("home.footerHome.title")}</p>
             <p className={footerDescriptionClass}>
               {t("home.footerHome.description")}
             </p>

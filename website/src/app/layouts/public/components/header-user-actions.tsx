@@ -103,6 +103,17 @@ export function HeaderUserActions({
         isMobile ? 'flex-col items-stretch' : 'gap-[11px]',
       )}
     >
+        <Link
+        to={PUBLIC_ROUTES.reservations}
+        onClick={onNavigate}
+        className={cx(
+          'inline-flex min-h-11 items-center justify-center rounded-[13px] border border-[#119B98] px-5 text-sm text-[#123F49] transition-colors hover:bg-[#f3fbfa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#119B98]',
+          isMobile && 'w-full',
+        )}
+      >
+        {t('navigation.myReservations')}
+      </Link>
+      
       <div className={cx('flex items-center gap-3', isMobile && 'justify-start')}>
         {items.map(({ to, label, icon: Icon, badge }) => (
           <NavLink
@@ -126,16 +137,7 @@ export function HeaderUserActions({
         ))}
       </div>
 
-      <Link
-        to={PUBLIC_ROUTES.reservations}
-        onClick={onNavigate}
-        className={cx(
-          'inline-flex min-h-11 items-center justify-center rounded-[13px] border border-[#119B98] px-5 text-sm text-[#123F49] transition-colors hover:bg-[#f3fbfa] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#119B98]',
-          isMobile && 'w-full',
-        )}
-      >
-        {t('navigation.myReservations')}
-      </Link>
+    
     </div>
   )
 }
