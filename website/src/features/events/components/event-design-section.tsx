@@ -9,8 +9,7 @@ interface EventDesignSectionProps {
 }
 
 /**
- * White section card from the event-designer frame. The numbered gradient
- * badge sits beside the heading and the helper text moves under it on mobile.
+ * White section card for the event-designer wizard.
  */
 export function EventDesignSection({
   children,
@@ -22,22 +21,26 @@ export function EventDesignSection({
   return (
     <section
       aria-labelledby={headingId}
-      className="flex w-full flex-col gap-6 rounded-[28px] border border-event-border bg-white px-5 py-7 shadow-[0px_7px_25px_rgba(106,81,53,0.02)] sm:px-9 sm:py-8"
+      className="flex w-full flex-col gap-6 rounded-[20px] border border-[#E3E9EB] bg-white px-5 py-6 shadow-[0_8px_24px_rgba(27,62,73,0.03)] sm:px-[30px] sm:py-[30px]"
     >
-      <header className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-        <h2
-          className="flex items-center gap-3 text-xl leading-7 font-medium text-event-heading"
-          id={headingId}
-        >
-          {title}
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex items-center gap-3 sm:gap-4">
           <span
             aria-hidden="true"
-            className="flex size-9 items-center justify-center rounded-full bg-[linear-gradient(180deg,#285967_0%,#3C8496_50%,#51B2C7_100%)] text-xl leading-7 font-medium text-white"
+            className="flex size-[34px] shrink-0 items-center justify-center rounded-[11px] bg-[#EAF8F6] text-[13px] font-bold leading-5 text-[#229A97]"
           >
             {number}
           </span>
-        </h2>
-        <p className="text-sm leading-5 font-normal text-[#777F80]">{helper}</p>
+          <h2
+            className="text-[22px] font-medium leading-[33px] text-[#245563]"
+            id={headingId}
+          >
+            {title}
+          </h2>
+        </div>
+        <p className="inline-flex w-fit items-center self-start rounded-full bg-[#F2F6F6] px-3 py-1.5 text-[11px] leading-4 text-[#74878F] sm:self-center">
+          {helper}
+        </p>
       </header>
 
       {children}

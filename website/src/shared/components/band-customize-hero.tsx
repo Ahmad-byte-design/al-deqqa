@@ -1,9 +1,20 @@
-import { useTranslation } from 'react-i18next'
 import { AppImage } from '@/shared/components/app-image'
 
-export function BandCustomizeHero() {
-  const { t } = useTranslation('common')
+interface BandCustomizeHeroProps {
+  eyebrow: string
+  title: string
+  titleAccent: string
+  subtitle: string
+  titleId?: string
+}
 
+export function BandCustomizeHero({
+  eyebrow,
+  title,
+  titleAccent,
+  subtitle,
+  titleId,
+}: BandCustomizeHeroProps) {
   return (
     <section className="relative overflow-hidden rounded-[28px] bg-[linear-gradient(102.25deg,#133E4F_0%,#1D5F69_54%,#37BEB8_100%)] px-6 py-10 text-white shadow-[0_24px_55px_rgba(22,58,69,0.15)] sm:px-10 sm:py-14 lg:px-[72px] lg:py-14">
       <div
@@ -42,16 +53,19 @@ export function BandCustomizeHero() {
 
         <div className="order-1 flex max-w-[528px] flex-col items-start text-start lg:order-1">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/14 bg-white/6 px-3 py-2 text-[12px] font-bold tracking-[0.3px] text-[#A5E7E2]">
-            {t('bandDetails.customize.heroEyebrow')}
+            {eyebrow}
             <svg aria-hidden="true" fill="none" height="16" viewBox="0 0 24 24" width="16">
               <path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" strokeLinecap="round" strokeWidth="1.6" />
             </svg>
           </span>
-          <h1 className="mt-6 text-[clamp(2.5rem,7vw,3.8rem)] font-bold leading-[1.25] tracking-[-0.03em] text-white">
-            {t('bandDetails.customize.heroTitle')}
+          <h1
+            className="mt-6 text-[clamp(2.5rem,7vw,3.8rem)] font-bold leading-[1.25] tracking-[-0.03em] text-white"
+            id={titleId}
+          >
+            {title}
             <span className="mt-1 block text-[#F5A623]">
               <span className="relative inline-block">
-                {t('bandDetails.customize.heroTitleEmphasis')}
+                {titleAccent}
                 <span
                   aria-hidden="true"
                   className="absolute inset-x-1 -bottom-1 h-[6px] rounded-full border-t-[2px] border-[#F5A623]/70"
@@ -60,7 +74,7 @@ export function BandCustomizeHero() {
             </span>
           </h1>
           <p className="mt-5 max-w-[510px] text-sm font-light leading-7 text-[#C9D9DD] sm:text-[14px]">
-            {t('bandDetails.customize.heroDescription')}
+            {subtitle}
           </p>
         </div>
       </div>

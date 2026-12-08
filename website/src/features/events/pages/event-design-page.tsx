@@ -8,6 +8,7 @@ import { useCreateBookingMutation } from '@/features/band-details/hooks/use-crea
 import { AppImage } from '@/shared/components/app-image'
 import { Button } from '@/shared/components/button'
 import { getApiErrorMessage } from '@/shared/api'
+import { BandCustomizeHero } from '@/shared/components/band-customize-hero'
 import type { ApiBand } from '@/shared/api'
 import { EventDesignSection } from '../components/event-design-section'
 import { EventDesignStepper } from '../components/event-design-stepper'
@@ -298,49 +299,51 @@ export function EventDesignPage() {
   return (
     <section
       aria-labelledby="event-design-title"
-      className="relative min-h-screen overflow-hidden bg-event-canvas pb-12"
+      className="relative min-h-screen overflow-hidden pb-12"
       dir="rtl"
+      style={{
+        background:
+          'radial-gradient(116.66% 150.89% at 90% 4%, rgba(43, 189, 184, 0.12) 0%, rgba(43, 189, 184, 0) 25%), linear-gradient(180deg, rgba(244, 246, 246, 0.984314) 99.99%, #F4F6F6 100%)',
+      }}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 end-24 size-[300px] rounded-full border-[33px] border-[rgba(43,189,184,0.065)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-16 -start-24 size-[230px] rounded-full border-[39px] border-[rgba(43,189,184,0.065)]"
+      />
+
       <div className="relative mx-auto flex w-full max-w-[1248px] flex-col gap-7 px-4 pt-8 sm:px-6 sm:pt-10">
         <EventDesignStepper
           currentStep={draft.currentStep}
           onStepSelect={goToStep}
         />
 
-        <header className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex max-w-[550px] flex-col items-start gap-2 text-right">
-            {draft.currentStep === 'preferences' ? (
-              <p className="flex items-center gap-2 text-sm leading-5 font-bold text-[#27847F]">
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 rounded-full bg-[#2CBCB6]"
-                />
-                {t('events.design.eyebrow')}
+        {draft.currentStep === 'preferences' ? (
+          <BandCustomizeHero
+            eyebrow={t('events.design.eyebrow')}
+            subtitle={t('events.design.subtitle')}
+            title={t('events.design.title')}
+            titleAccent={t('events.design.titleAccent')}
+            titleId="event-design-title"
+          />
+        ) : (
+          <header className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex max-w-[550px] flex-col items-start gap-2 text-right">
+              <h1
+                className="text-3xl leading-tight font-bold text-event-heading sm:text-4xl sm:leading-[45px]"
+                id="event-design-title"
+              >
+                {title}
+              </h1>
+              <p className="max-w-[440px] text-base leading-7 text-[#507780] sm:text-lg">
+                {t(`events.design.flow.${draft.currentStep}.subtitle`)}
               </p>
-            ) : null}
-            <h1
-              className="text-3xl leading-tight font-bold text-event-heading sm:text-4xl sm:leading-[45px]"
-              id="event-design-title"
-            >
-              {title}
-            </h1>
-            <p className="max-w-[440px] text-base leading-7 text-[#507780] sm:text-lg">
-              {draft.currentStep === 'preferences'
-                ? t('events.design.subtitle')
-                : t(`events.design.flow.${draft.currentStep}.subtitle`)}
-            </p>
-          </div>
-
-          {draft.currentStep === 'preferences' ? (
-            <AppImage
-              alt={t('events.design.heroAlt')}
-              className="h-[132px] w-full max-w-[240px] self-start rounded-2xl object-cover sm:h-[156px] sm:self-auto"
-              height={192}
-              src="/images/events/hero/darbuka.png"
-              width={288}
-            />
-          ) : null}
-        </header>
+            </div>
+          </header>
+        )}
 
         <form
           className="flex flex-col gap-6"
@@ -578,6 +581,7 @@ export function EventDesignPage() {
                   <EventProgramStep
                     bands={bandsQuery.data ?? []}
                     addonQuantities={draft.addonQuantities}
+                    performanceCustomizations={draft.performanceCustomizations}
                     onSelectBand={handleBandSelect}
                     onToggleAddon={(id) =>
                       updateDraft({
@@ -603,12 +607,23 @@ export function EventDesignPage() {
                         ),
                       })
                     }
+                    onReorderPerformances={(ids) =>
+                      updateDraft({ selectedPerformanceIds: ids })
+                    }
                     onToggleSong={(id) =>
                       updateDraft({
                         selectedSongIds: toggleValue(
                           draft.selectedSongIds,
                           id,
                         ),
+                      })
+                    }
+                    onSavePerformanceCustomization={(performanceId, value) =>
+                      updateDraft({
+                        performanceCustomizations: {
+                          ...draft.performanceCustomizations,
+                          [performanceId]: value,
+                        },
                       })
                     }
                     performances={performancesQuery.data ?? []}

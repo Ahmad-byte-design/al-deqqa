@@ -72,7 +72,7 @@
       "bands": "فرق موثوقة ومحترفة",
       "support": "دعم ومتابعة دائمة"
     },
-    "options": {  
+    "options": {
       "title": "كيف حابب تبلش؟",
       "alts": {
         "oud": "عازف يعزف على العود عن قرب",
@@ -223,7 +223,7 @@
     },
     "footerHome": {
       "brand": "عالدّقّة",
-      "title":"ع هواك... و ع الدقة",
+      "title": "ع هواك... و ع الدقة",
       "description": "فريق بيحكي الفرح بكل لغات العالم من اول دقة لاخر رقصة",
       "licensed": "مرخص ومعتمد رسمياً",
       "trustTitle": "معايير الثقة والأمان",
@@ -257,9 +257,9 @@
         "details": "تفاصيل المناسبة",
         "review": "مراجعة الحجز"
       },
-      "eyebrow": "فرحتك، على ذوقك",
+      "eyebrow": "التفاصيل تصنع الفرق",
       "title": "صمم مناسبتك",
-      "subtitle": "كل فرحة إلها إيقاعها… خلينا نلاقي إيقاع فرحتك.",
+      "subtitle": "اختر مناسبتك والطابع ونوع الأداء الذي تفضله من أجل بناء مناسبتك.",
       "heroAlt": "تشكيلة من الآلات الشامية المستخدمة في المناسبات",
       "sections": {
         "occasion": {
@@ -348,7 +348,45 @@
           "addonPrice": "{{price}} $",
           "noAddons": "ما في خدمات إضافية متاحة من هالفرقة.",
           "quantity": "الكمية",
-          "quantityFor": "كمية {{name}}"
+          "quantityFor": "كمية {{name}}",
+          "programTitle": "برنامج فرحتك",
+          "segments": "فقرات",
+          "moveUp": "تحريك للأعلى",
+          "moveDown": "تحريك للأسفل",
+          "timeLabel": "الساعة {{time}}",
+          "liveShow": "عرض فني مباشر",
+          "performersCount": "{{count}} مؤدين",
+          "minutesCount": "{{count}} دقيقة",
+          "estimatedLabel": "السعر التقديري",
+          "removeSegment": "حذف الفقرة ×",
+          "customizeSegment": "تخصيص الفقرة",
+          "noPerformancesSelected": "اختر فقرات من القائمة بالأسفل لبناء برنامج فرحتك.",
+          "addSegmentTitle": "أضف فقرات للبرنامج",
+          "customize": {
+            "eyebrow": "تفاصيل صغيرة، بتفرق كتير",
+            "title": "تخصيص {{name}}",
+            "close": "إغلاق",
+            "lineup": "تكوين الفرقة",
+            "lineupAny": "ما عندي تفضيل",
+            "lineupMixed": "مختلط",
+            "lineupFemale": "بنات",
+            "lineupMale": "شباب",
+            "duration": "مدة العرض (دقيقة)",
+            "minutesOption": "{{count}} دقيقة",
+            "performers": "عدد المؤدين",
+            "startTime": "ساعة بداية الفقرة",
+            "timeHint": "إذا تداخل الوقت مع فقرة تانية، منؤخر البداية تلقائيًا وبنرتب الفقرات اللي بعدها.",
+            "personalTouch": "ضيف لمستك الخاصة",
+            "songRequest": "أغاني من اختيارك",
+            "songRequestPlaceholder": "اكتب أسماء الأغاني أو روابطها…",
+            "shoutout": "نداء خاص",
+            "shoutoutPlaceholder": "شو بتحب نقول لأحبابك؟",
+            "addons": "إضافات للعرض",
+            "notes": "ملاحظات إضافية (اختياري)",
+            "notesPlaceholder": "أي تفصيل بتحب نعرفه…",
+            "save": "حفظ التعديلات",
+            "estimatedPrice": "السعر التقديري"
+          }
         },
         "details": {
           "subtitle": "أضف موعد المناسبة ومكانها وعدد الضيوف لنبعت طلب مكتمل.",
@@ -379,15 +417,19 @@
           "performanceNote": "العروض المطلوبة: {{items}}"
         },
         "summary": {
-          "eyebrow": "اختياراتك",
-          "title": "ملخص المناسبة",
+          "eyebrow": "كل الفرح بمكان واحد",
+          "title": "ملخص برنامجك",
           "notSelected": "لم يتم الاختيار",
           "occasion": "المناسبة",
           "band": "الفرقة",
           "performances": "العروض",
           "schedule": "الموعد",
           "scheduleLater": "غير محدد",
-          "guests": "ضيف"
+          "guests": "ضيف",
+          "performancesCount": "فقرات",
+          "minutes": "دقيقة",
+          "totalEstimated": "الإجمالي المتوقع",
+          "totalNote": "يتم تأكيد السعر النهائي بعد مراجعة الطلب."
         },
         "errors": {
           "occasionRequired": "اختار نوع المناسبة للمتابعة.",
@@ -408,7 +450,8 @@
           "reference": "رقم الطلب: {{id}}",
           "newRequest": "تصميم مناسبة جديدة"
         }
-      }
+      },
+      "titleAccent": "كما تحب"
     }
   },
   "contact": {

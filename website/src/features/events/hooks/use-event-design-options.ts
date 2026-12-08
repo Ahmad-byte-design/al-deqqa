@@ -9,6 +9,7 @@ import {
   EVENT_REGIONAL_GROUPS,
   EVENT_STYLES,
 } from '../data/event-design-content'
+import { MOCK_EVENT_TYPES, MOCK_THEMES } from '../data/event-design-mock-data'
 import type {
   EventOccasionOption,
   EventRegionalGroup,
@@ -60,8 +61,8 @@ export function useEventDesignOptions() {
     staleTime: 5 * 60_000,
   })
 
-  const themes = useMemo(() => themesQuery.data ?? [], [themesQuery.data])
-  const eventTypes = useMemo(() => eventTypesQuery.data ?? [], [eventTypesQuery.data])
+  const themes = useMemo(() => (themesQuery.data?.length ? themesQuery.data : MOCK_THEMES), [themesQuery.data])
+  const eventTypes = useMemo(() => (eventTypesQuery.data?.length ? eventTypesQuery.data : MOCK_EVENT_TYPES), [eventTypesQuery.data])
 
   const occasions = useMemo<EventOccasionOption[]>(() => {
     return EVENT_OCCASIONS.map((option) => {

@@ -256,9 +256,9 @@
         "details": "Event details",
         "review": "Booking review"
       },
-      "eyebrow": "Your joy, your taste",
+      "eyebrow": "Details make the difference",
       "title": "Design your event",
-      "subtitle": "Every celebration has its own rhythm. Let’s find the rhythm of yours.",
+      "subtitle": "Choose your occasion, vibe, and performance style to build your event.",
       "heroAlt": "A collection of Levantine instruments used at celebrations",
       "sections": {
         "occasion": {
@@ -347,7 +347,45 @@
           "addonPrice": "${{price}}",
           "noAddons": "This band has no available additional services.",
           "quantity": "Quantity",
-          "quantityFor": "{{name}} quantity"
+          "quantityFor": "{{name}} quantity",
+          "programTitle": "Your event program",
+          "segments": "segments",
+          "moveUp": "Move up",
+          "moveDown": "Move down",
+          "timeLabel": "{{time}}",
+          "liveShow": "Live performance",
+          "performersCount": "{{count}} performers",
+          "minutesCount": "{{count}} min",
+          "estimatedLabel": "Estimated price",
+          "removeSegment": "Remove segment ×",
+          "customizeSegment": "Customize segment",
+          "noPerformancesSelected": "Pick segments from the list below to build your program.",
+          "addSegmentTitle": "Add segments to the program",
+          "customize": {
+            "eyebrow": "Small details make a big difference",
+            "title": "Customize {{name}}",
+            "close": "Close",
+            "lineup": "Band lineup",
+            "lineupAny": "No preference",
+            "lineupMixed": "Mixed",
+            "lineupFemale": "Women",
+            "lineupMale": "Men",
+            "duration": "Performance duration (minutes)",
+            "minutesOption": "{{count}} min",
+            "performers": "Number of performers",
+            "startTime": "Segment start time",
+            "timeHint": "If this overlaps with another segment, we’ll adjust the start time and reorder the next segments automatically.",
+            "personalTouch": "Add your personal touch",
+            "songRequest": "Your song picks",
+            "songRequestPlaceholder": "Write song names or links…",
+            "shoutout": "Special shoutout",
+            "shoutoutPlaceholder": "What would you like us to say to your guests?",
+            "addons": "Show add-ons",
+            "notes": "Additional notes (optional)",
+            "notesPlaceholder": "Anything else we should know…",
+            "save": "Save changes",
+            "estimatedPrice": "Estimated price"
+          }
         },
         "details": {
           "subtitle": "Add the event date, venue, and guest count to complete your request.",
@@ -378,15 +416,19 @@
           "performanceNote": "Requested performances: {{items}}"
         },
         "summary": {
-          "eyebrow": "Your selections",
-          "title": "Event summary",
+          "eyebrow": "Everything for your celebration",
+          "title": "Your program summary",
           "notSelected": "Not selected",
           "occasion": "Occasion",
           "band": "Band",
           "performances": "Performances",
           "schedule": "Date and time",
           "scheduleLater": "Not set",
-          "guests": "guests"
+          "guests": "guests",
+          "performancesCount": "segments",
+          "minutes": "min",
+          "totalEstimated": "Estimated total",
+          "totalNote": "Final price is confirmed after your request is reviewed."
         },
         "errors": {
           "occasionRequired": "Choose an event type to continue.",
@@ -407,7 +449,8 @@
           "reference": "Request number: {{id}}",
           "newRequest": "Design another event"
         }
-      }
+      },
+      "titleAccent": "Your way"
     }
   },
   "contact": {

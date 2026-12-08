@@ -19,34 +19,42 @@ export function IconOptionButton({
     <button
       aria-pressed={selected}
       className={[
-        'relative flex min-h-[112px] w-full flex-col items-center justify-center gap-3 rounded-2xl border px-4 py-4 text-center transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading',
+        'relative flex min-h-[120px] w-full flex-col items-center justify-center gap-3 rounded-[16px] border px-4 py-5 text-center transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#229A97]',
         selected
-          ? 'border-event-heading bg-event-heading text-white shadow-[0px_1px_3px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]'
-          : 'border-event-option-border bg-white text-event-heading hover:border-event-heading/30 hover:bg-[#F8FBFA]',
+          ? 'border-[#229A97] bg-[#F3FBFA] shadow-[0_8px_20px_rgba(34,154,151,0.10)]'
+          : 'border-[#E3E9EB] bg-white hover:border-[#B9D9D7] hover:bg-[#FAFDFD]',
       ].join(' ')}
       onClick={onSelect}
       type="button"
     >
-      {selected ? (
-        <span
-          aria-hidden="true"
-          className="absolute end-2 top-2 flex size-[18px] items-center justify-center rounded-full border border-white"
-        >
-          <Check className="size-3" strokeWidth={2.5} />
-        </span>
-      ) : null}
-      <AppImage
-        alt=""
+      <span
         aria-hidden="true"
         className={[
-          'size-11 object-contain transition-[filter] duration-150',
-          selected ? 'brightness-0 invert' : '',
+          'absolute start-3 top-3 flex size-5 items-center justify-center rounded-full border transition-colors',
+          selected
+            ? 'border-[#229A97] bg-[#229A97] text-white'
+            : 'border-[#CFDBDD] bg-white',
         ].join(' ')}
-        height={54}
-        src={iconSrc}
-        width={54}
-      />
-      <span className="text-lg leading-7 font-medium">{label}</span>
+      >
+        {selected ? <Check className="size-3" strokeWidth={2.5} /> : null}
+      </span>
+      <span
+        aria-hidden="true"
+        className={[
+          'flex size-12 items-center justify-center rounded-[14px] transition-colors',
+          selected ? 'bg-[#EAF8F6]' : 'bg-[#F5F8F8]',
+        ].join(' ')}
+      >
+        <AppImage
+          alt=""
+          aria-hidden="true"
+          className="size-7 object-contain"
+          height={28}
+          src={iconSrc}
+          width={28}
+        />
+      </span>
+      <span className="text-[16px] font-normal leading-6 text-[#245563]">{label}</span>
     </button>
   )
 }
@@ -67,14 +75,25 @@ export function TextOptionButton({
     <button
       aria-pressed={selected}
       className={[
-        'flex min-h-14 w-full items-center justify-center rounded-2xl border px-4 py-[15.678px] text-center text-lg leading-7 font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading',
+        'relative flex min-h-14 w-full items-center justify-center rounded-[16px] border px-4 py-4 text-center text-[16px] leading-6 font-normal transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#229A97]',
         selected
-          ? 'border-event-heading bg-event-heading text-white shadow-[0px_1px_3px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]'
-          : 'border-event-option-border bg-white text-event-heading hover:border-event-heading/30 hover:bg-[#F8FBFA]',
+          ? 'border-[#229A97] bg-[#F3FBFA] text-[#245563] shadow-[0_8px_20px_rgba(34,154,151,0.10)]'
+          : 'border-[#E3E9EB] bg-white text-[#245563] hover:border-[#B9D9D7] hover:bg-[#FAFDFD]',
       ].join(' ')}
       onClick={onSelect}
       type="button"
     >
+      <span
+        aria-hidden="true"
+        className={[
+          'absolute start-3 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded-full border transition-colors',
+          selected
+            ? 'border-[#229A97] bg-[#229A97] text-white'
+            : 'border-[#CFDBDD] bg-white',
+        ].join(' ')}
+      >
+        {selected ? <Check className="size-3" strokeWidth={2.5} /> : null}
+      </span>
       {label}
     </button>
   )

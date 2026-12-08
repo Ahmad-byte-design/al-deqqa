@@ -2,6 +2,17 @@ import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
 import type { EventDesignStepId } from '../types/event-design.types'
 
+export interface PerformanceCustomization {
+  lineup: 'any' | 'male' | 'female' | 'mixed'
+  durationMinutes: string
+  performersCount: string
+  startTime: string
+  songRequest: string
+  shoutout: string
+  notes: string
+  addonIds: string[]
+}
+
 export interface EventDesignDraft {
   currentStep: EventDesignStepId
   occasionId: string
@@ -12,6 +23,7 @@ export interface EventDesignDraft {
   selectedSongIds: string[]
   selectedAddonIds: string[]
   addonQuantities: Record<string, number>
+  performanceCustomizations: Record<string, PerformanceCustomization>
   scheduleUnknown: boolean
   eventDate: string
   startTime: string
@@ -39,6 +51,7 @@ export const initialEventDesignDraft: EventDesignDraft = {
   selectedSongIds: [],
   selectedAddonIds: [],
   addonQuantities: {},
+  performanceCustomizations: {},
   scheduleUnknown: true,
   eventDate: '',
   startTime: '',

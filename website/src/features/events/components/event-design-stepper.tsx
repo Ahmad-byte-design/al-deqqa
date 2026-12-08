@@ -1,3 +1,4 @@
+import { CalendarDays, Check, ClipboardCheck, Music2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { EVENT_DESIGN_STEPS } from '../data/event-design-content'
 import type { EventDesignStepId } from '../types/event-design.types'
@@ -7,10 +8,13 @@ interface EventDesignStepperProps {
   onStepSelect?: (step: EventDesignStepId) => void
 }
 
-/**
- * Four-step progress indicator for the custom event wizard.
- * The active chip uses the deep brand colour; future steps stay neutral.
- */
+const STEP_ICONS = {
+  preferences: Check,
+  program: Music2,
+  details: CalendarDays,
+  review: ClipboardCheck,
+} as const
+
 export function EventDesignStepper({
   currentStep = 'preferences',
   onStepSelect,
@@ -22,62 +26,73 @@ export function EventDesignStepper({
   )
 
   return (
-    <nav
-      aria-label={t('events.design.stepper.label')}
-      className="mx-auto w-full max-w-[930px]"
-    >
-      <ol className="flex w-full items-center gap-2 overflow-x-auto pb-1 md:min-w-0 md:overflow-visible">
+    <nav aria-label={t('events.design.stepper.label')} className="w-full">
+      <ol className="flex w-full items-start">
         {EVENT_DESIGN_STEPS.map((step, index) => {
           const isCurrent = index === currentIndex
+          const isCompleted = index < currentIndex
+          const isUpcoming = index > currentIndex
+          const Icon = STEP_ICONS[step.id]
+          const canSelect = Boolean(onStepSelect) && isCompleted
+
+          const circle = (
+            <span
+              className={[
+                'relative flex size-[43px] shrink-0 items-center justify-center rounded-full border transition',
+                isCompleted
+                  ? 'border-[#1AA7A1] bg-[#1AA7A1] text-white'
+                  : isCurrent
+                    ? 'border-[#D8E0E2] bg-white text-[#1AA7A1] shadow-[0_0_0_6px_rgba(26,167,161,0.1)]'
+                    : 'border-[#818080]/60 bg-[#F8FAFA] text-[#818080]',
+              ].join(' ')}
+            >
+              <Icon aria-hidden="true" className="size-5" strokeWidth={1.8} />
+            </span>
+          )
 
           return (
             <li
-              className="flex shrink-0 items-center gap-2 md:min-w-0 md:flex-1 last:flex-none"
+              className={['flex min-w-0 flex-1 items-start', index === EVENT_DESIGN_STEPS.length - 1 ? 'flex-none' : ''].join(' ')}
               key={step.id}
             >
-              {index > 0 ? (
-                <span
-                  aria-hidden="true"
-                  className="h-px min-w-2 flex-1 bg-event-step-line"
-                />
-              ) : null}
-              {onStepSelect && index < currentIndex ? (
-                <button
-                  aria-label={t(step.labelKey)}
-                  className="flex h-9 shrink-0 items-center gap-2 rounded-full bg-[#ECECEC] px-3 py-2 text-sm leading-5 font-bold whitespace-nowrap text-[#6E777C] transition-colors hover:bg-[#DFE7E7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading"
-                  onClick={() => onStepSelect(step.id)}
-                  type="button"
-                >
-                  <span className="hidden md:inline">{t(step.labelKey)}</span>
-                  <span className="flex size-5 items-center justify-center rounded-full bg-white/70 text-xs leading-4 text-[#6E777C]">
-                    {index + 1}
-                  </span>
-                </button>
-              ) : (
-                <span
-                  aria-current={isCurrent ? 'step' : undefined}
-                  className={[
-                    'flex h-9 shrink-0 items-center gap-2 rounded-full px-3 py-2 text-sm leading-5 font-bold whitespace-nowrap',
-                    isCurrent
-                      ? 'bg-event-heading text-white'
-                      : 'bg-[#ECECEC] text-[#6E777C]',
-                  ].join(' ')}
-                >
-                  <span className={isCurrent ? undefined : 'hidden md:inline'}>
-                    {t(step.labelKey)}
-                  </span>
+              <div className="flex w-full min-w-0 items-start">
+                <div className="flex shrink-0 flex-col items-center gap-3">
+                  {canSelect ? (
+                    <button
+                      aria-label={t(step.labelKey)}
+                      className="rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1AA7A1]"
+                      onClick={() => onStepSelect?.(step.id)}
+                      type="button"
+                    >
+                      {circle}
+                    </button>
+                  ) : (
+                    <span aria-current={isCurrent ? 'step' : undefined}>{circle}</span>
+                  )}
                   <span
                     className={[
-                      'flex size-5 items-center justify-center rounded-full text-xs leading-4',
-                      isCurrent
-                        ? 'bg-white text-event-heading'
-                        : 'bg-white/70 text-[#6E777C]',
+                      'text-center text-[13px] font-medium leading-[18px] sm:text-[15px]',
+                      isCompleted ? 'text-[#0C726F]' : isCurrent ? 'text-[#0C726F]' : 'text-[#727272]',
+                      isUpcoming ? 'opacity-70' : '',
                     ].join(' ')}
                   >
-                    {index + 1}
+                    {t(step.labelKey)}
                   </span>
-                </span>
-              )}
+                </div>
+
+                {index < EVENT_DESIGN_STEPS.length - 1 ? (
+                  <div className="mt-[21px] flex min-w-[16px] flex-1 items-center px-2 sm:px-4" aria-hidden="true">
+                    <span className="relative h-px w-full bg-[#D8DEE0]">
+                      <span
+                        className={[
+                          'absolute inset-y-0 right-0 h-full bg-[#1AA7A1] transition-all',
+                          isCompleted ? 'w-full' : isCurrent ? 'w-1/2' : 'w-0',
+                        ].join(' ')}
+                      />
+                    </span>
+                  </div>
+                ) : null}
+              </div>
             </li>
           )
         })}

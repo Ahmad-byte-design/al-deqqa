@@ -13,7 +13,7 @@ import {
   BandDetailError,
   BandDetailLoading,
 } from "../components/band-detail-status";
-import { BandCustomizeHero } from "../components/band-customize-hero";
+import { BandCustomizeHero } from "@/shared/components/band-customize-hero";
 import { BandCustomizeSummary } from "../components/band-customize-summary";
 import { BandNextCta } from "../components/band-next-cta";
 import { BandSongSelectionSection } from "../components/band-song-selection-section";
@@ -133,7 +133,12 @@ export function BandCustomizePage() {
         </Reveal>
 
         <Reveal className="mt-10 sm:mt-12" distance={24}>
-          <BandCustomizeHero />
+          <BandCustomizeHero
+            eyebrow={t('bandDetails.customize.heroEyebrow')}
+            subtitle={t('bandDetails.customize.heroDescription')}
+            title={t('bandDetails.customize.heroTitle')}
+            titleAccent={t('bandDetails.customize.heroTitleEmphasis')}
+          />
         </Reveal>
 
         <div className="mt-10 grid gap-6 xl:mt-14 xl:grid-cols-[minmax(0,1fr)_324px] xl:items-start xl:gap-8">
