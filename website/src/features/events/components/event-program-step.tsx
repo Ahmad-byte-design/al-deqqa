@@ -87,8 +87,7 @@ export function EventProgramStep({
     <div className="flex flex-col gap-6">
      
       <section aria-labelledby="event-program-builder-title" className="flex flex-col gap-4">
-       
-
+        
         {selectedPerformances.length > 0 ? (
           <div className="flex flex-col gap-4">
             {selectedPerformances.map((performance, index) => {

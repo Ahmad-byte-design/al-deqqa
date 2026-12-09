@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowRight, LoaderCircle } from 'lucide-react'
@@ -64,6 +64,15 @@ export function EventDesignPage() {
   const performanceNames = selectedPerformances.map((item) => item.name)
 
   const updateDraft = useEventDesignStore((state) => state.updateDraft)
+
+  // If themes were chosen in step 1, ensure performances are selected (no UI change requested)
+  useEffect(() => {
+    if (draft.selectedThemeIds.length > 0 && draft.selectedPerformanceIds.length === 0 && performanceSource.length > 0) {
+      updateDraft({ selectedPerformanceIds: performanceSource.map((p) => p.id) })
+    }
+  }, [draft.selectedThemeIds.length, draft.selectedPerformanceIds.length, performanceSource, updateDraft])
+
+  // (removed auto-sync by theme ids because UI theme ids don't map to backend style ids)
   const canShowSummary = draft.currentStep !== 'preferences'
   const title = draft.currentStep === 'preferences' ? t('events.design.title') : t(`events.design.stepper.${draft.currentStep}`)
 
@@ -94,10 +103,6 @@ export function EventDesignPage() {
       return
     }
     if (draft.currentStep === 'program') {
-      if (!selectedBand) {
-        setFlowError(t('events.design.flow.errors.bandRequired'))
-        return
-      }
       goToStep('review')
     }
   }
@@ -109,13 +114,8 @@ export function EventDesignPage() {
   const handleSubmit = async () => {
     setFlowError(null)
 
-    if (!selectedBand?.id) {
-      setFlowError(t('events.design.flow.errors.bandRequired'))
-      return
-    }
-
     // Mock-data flow: allow completion without backend/auth.
-    if (!isAuthenticated || !selectedOccasion?.backendId) {
+    if (!isAuthenticated || !selectedOccasion?.backendId || !selectedBand?.id) {
       const mockBookingId = `mock-${Date.now()}`
       updateDraft({ completedBookingId: mockBookingId })
       setCreatedBookingId(mockBookingId)

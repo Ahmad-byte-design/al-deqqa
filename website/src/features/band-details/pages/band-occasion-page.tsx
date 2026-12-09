@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { CalendarDays, CheckCircle2, Clock3, Home, MapPin, Music2, ShieldCheck, Sun, Truck } from 'lucide-react'
-import { Modal } from '@/shared/components/ui/modal'
+import { CalendarDays, Clock3, Home, MapPin, Music2, ShieldCheck, Sun, Truck } from 'lucide-react'
+import { ReservationPhoneModal } from '@/shared/components/reservation-phone-modal'
 import { buildLoginUrl, getBandSuccessRoute } from '@/app/router/routes'
 import { Reveal } from '@/shared/components/motion'
 import { NotFoundPage } from '@/shared/components/feedback/not-found-page'
@@ -64,7 +64,7 @@ export function BandOccasionPage() {
   const [address, setAddress] = useState(t('bandDetails.occasion.defaults.address'))
   const [area, setArea] = useState(t('bandDetails.occasion.defaults.area'))
   const [guestCount] = useState('100')
-  const [confirmedOpen, setConfirmedOpen] = useState(false)
+  const [phoneModalOpen, setPhoneModalOpen] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [createdBookingId, setCreatedBookingId] = useState<string | null>(null)
 
@@ -173,7 +173,7 @@ export function BandOccasionPage() {
       sessionStorage.setItem('lastBookingId', booking.id)
       setCreatedBookingId(booking.id)
       draft.reset()
-      setConfirmedOpen(true)
+      setPhoneModalOpen(true)
     } catch (error: unknown) {
       setSubmitError(isApiError(error) ? error.message : t('errors.generic'))
     }
@@ -477,36 +477,22 @@ export function BandOccasionPage() {
             </Reveal>
       </div>
 
-      <Modal
-        open={confirmedOpen}
-        onClose={() => setConfirmedOpen(false)}
-        panelClassName="max-w-[420px] rounded-[24px]"
-        contentClassName="p-8 text-center"
-      >
-        <div dir="rtl">
-          <div className="mx-auto flex size-[72px] items-center justify-center rounded-full bg-[#EDF8F5] text-[#1AABA3]">
-            <CheckCircle2 className="size-10" aria-hidden="true" />
-          </div>
-          <h2 className="mt-5 text-[24px] font-bold text-[#244B59]">
-            {t('bandDetails.success.title', { defaultValue: 'تم تأكيد الحجز' })}
-          </h2>
-          <p className="mt-2 text-[14px] leading-7 text-[#7D9199]">
-            {t('bandDetails.success.message', { defaultValue: 'تم استلام طلبك بنجاح، وسنتواصل معك قريباً لتأكيد التفاصيل.' })}
-          </p>
-          <button
-            className="mt-6 inline-flex h-[46px] min-w-[160px] items-center justify-center rounded-[14px] bg-[#19AAA5] px-6 text-[14px] font-bold text-white transition hover:bg-[#159892] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#19AAA5]"
-            onClick={() => {
-              setConfirmedOpen(false)
-              navigate(getBandSuccessRoute(detail.id), {
-                state: createdBookingId ? { bookingId: createdBookingId } : undefined,
-              })
-            }}
-            type="button"
-          >
-            {t('bandDetails.success.action', { defaultValue: 'حسناً' })}
-          </button>
-        </div>
-      </Modal>
+      <ReservationPhoneModal
+        open={phoneModalOpen}
+        initialPhone={useAuthStore.getState().user?.phone ?? ''}
+        onClose={() => {
+          setPhoneModalOpen(false)
+          navigate(getBandSuccessRoute(detail.id), {
+            state: createdBookingId ? { bookingId: createdBookingId } : undefined,
+          })
+        }}
+        onConfirm={() => {
+          setPhoneModalOpen(false)
+          navigate(getBandSuccessRoute(detail.id), {
+            state: createdBookingId ? { bookingId: createdBookingId } : undefined,
+          })
+        }}
+      />
     </div>
   )
 }
