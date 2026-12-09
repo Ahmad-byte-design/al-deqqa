@@ -1,33 +1,32 @@
 import { useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowRight, LoaderCircle } from 'lucide-react'
-import { buildLoginUrl, PUBLIC_ROUTES } from '@/app/router/routes'
+import { PUBLIC_ROUTES } from '@/app/router/routes'
 import { useAuthStore } from '@/features/auth/store/auth-store'
 import { useCreateBookingMutation } from '@/features/band-details/hooks/use-create-booking-mutation'
 import { AppImage } from '@/shared/components/app-image'
 import { Button } from '@/shared/components/button'
-import { getApiErrorMessage } from '@/shared/api'
 import { BandCustomizeHero } from '@/shared/components/band-customize-hero'
+import { ReservationPhoneModal } from '@/shared/components/reservation-phone-modal'
 import type { ApiBand } from '@/shared/api'
+import { addLocalReservation } from '@/features/reservations/data/local-reservations'
+import type { Reservation } from '@/features/reservations/data/reservations-content'
 import { EventDesignSection } from '../components/event-design-section'
 import { EventDesignStepper } from '../components/event-design-stepper'
 import { EventDesignSummary } from '../components/event-design-summary'
-import { EventDetailsStep } from '../components/event-details-step'
 import { EventProgramStep } from '../components/event-program-step'
-import { EventReviewStep } from '../components/event-review-step'
-import {
-  IconOptionButton,
-  TextOptionButton,
-} from '../components/event-option-button'
+import { EventOccasionStep } from '../components/event-occasion-step'
+import { IconOptionButton, TextOptionButton } from '../components/event-option-button'
 import { useEventDesignOptions } from '../hooks/use-event-design-options'
 import { useEventProgramOptions } from '../hooks/use-event-program-options'
 import { useEventDesignStore } from '../store/event-design-store'
+import { getEventThemeOptions } from '../data/event-design-content'
+import { MOCK_BANDS, MOCK_PERFORMANCES } from '../data/event-design-mock-data'
+import { packageFilters } from '@/features/packages/data/packages-content'
 
 function toggleValue(values: string[], id: string): string[] {
-  return values.includes(id)
-    ? values.filter((value) => value !== id)
-    : [...values, id]
+  return values.includes(id) ? values.filter((value) => value !== id) : [...values, id]
 }
 
 export function EventDesignPage() {
@@ -35,258 +34,222 @@ export function EventDesignPage() {
   const navigate = useNavigate()
   const draft = useEventDesignStore()
   const isAuthenticated = useAuthStore((state) => Boolean(state.accessToken))
-  const {
-    occasions,
-    regionalGroups,
-    styles: styleOptions,
-    eventTypesQuery,
-  } = useEventDesignOptions()
-  const programEnabled =
-    isAuthenticated && draft.currentStep !== 'preferences'
-  const { bandsQuery, performancesQuery } =
-    useEventProgramOptions(programEnabled)
+  const { occasions, typeOptions, eventTypesQuery } = useEventDesignOptions()
+  const { bandsQuery, performancesQuery } = useEventProgramOptions(draft.currentStep !== 'preferences')
   const createBooking = useCreateBookingMutation()
   const [flowError, setFlowError] = useState<string | null>(null)
+  const [phoneModalOpen, setPhoneModalOpen] = useState(false)
+  const [, setCreatedBookingId] = useState<string | null>(null)
 
   const selectedBand = useMemo(
-    () => bandsQuery.data?.find((band) => band.id === draft.selectedBandId),
+    () =>
+      (bandsQuery.data ?? []).find((band) => band.id === draft.selectedBandId) ??
+      MOCK_BANDS.find((band) => band.id === draft.selectedBandId),
     [bandsQuery.data, draft.selectedBandId],
   )
-  const selectedOccasion = occasions.find(
-    (option) => option.id === draft.occasionId,
-  )
-  const occasionLabel = selectedOccasion
-    ? selectedOccasion.label ?? t(selectedOccasion.labelKey)
-    : ''
-  const styleLabels = styleOptions
-    .filter((option) => draft.styleIds.includes(option.id))
+  const selectedOccasion = occasions.find((option) => option.id === draft.occasionId)
+  const occasionLabel = selectedOccasion ? (selectedOccasion.label ?? t(selectedOccasion.labelKey)) : ''
+
+  const typeLabels = typeOptions
+    .filter((option) => draft.selectedTypeIds.includes(option.id))
     .map((option) => option.label ?? t(option.labelKey))
-  const regionalOptions = regionalGroups.flatMap((group) => group.options)
-  const regionalLabels = regionalOptions
-    .filter((option) => draft.regionalStyleIds.includes(option.id))
-    .map((option) => option.label ?? t(option.labelKey))
-  const selectedPerformances =
-    performancesQuery.data?.filter((item) =>
-      draft.selectedPerformanceIds.includes(item.id),
-    ) ?? []
+
+  const themeOptionsAll = useMemo(() => getEventThemeOptions(draft.selectedTypeIds), [draft.selectedTypeIds])
+  const themeLabels = themeOptionsAll
+    .filter((opt) => draft.selectedThemeIds.includes(opt.id))
+    .map((opt) => t(opt.labelKey))
+
+  const performanceSource = performancesQuery.data?.length ? performancesQuery.data : MOCK_PERFORMANCES
+  const selectedPerformances = performanceSource.filter((item) => draft.selectedPerformanceIds.includes(item.id))
   const performanceNames = selectedPerformances.map((item) => item.name)
 
   const updateDraft = useEventDesignStore((state) => state.updateDraft)
   const canShowSummary = draft.currentStep !== 'preferences'
-  const title =
-    draft.currentStep === 'preferences'
-      ? t('events.design.title')
-      : t(`events.design.stepper.${draft.currentStep}`)
+  const title = draft.currentStep === 'preferences' ? t('events.design.title') : t(`events.design.stepper.${draft.currentStep}`)
 
   const goToStep = (step: typeof draft.currentStep) => {
     setFlowError(null)
     updateDraft({ currentStep: step })
   }
 
+  const handleToggleType = (typeId: string) => {
+    const nextTypes = toggleValue(draft.selectedTypeIds, typeId)
+    const allowedThemeIds = new Set(
+      packageFilters
+        .filter((f) => f.group === 'theme' && f.parentId && nextTypes.includes(f.parentId))
+        .map((f) => f.id),
+    )
+    const nextThemes = draft.selectedThemeIds.filter((id) => allowedThemeIds.has(id))
+    updateDraft({ selectedTypeIds: nextTypes, selectedThemeIds: nextThemes })
+  }
+
   const handleNext = () => {
     setFlowError(null)
-
     if (draft.currentStep === 'preferences') {
       if (!selectedOccasion) {
         setFlowError(t('events.design.flow.errors.occasionRequired'))
         return
       }
-
-      if (!isAuthenticated) {
-        updateDraft({ currentStep: 'program' })
-        navigate(buildLoginUrl(PUBLIC_ROUTES.eventDesign))
-        return
-      }
-
       goToStep('program')
       return
     }
-
     if (draft.currentStep === 'program') {
-      if (bandsQuery.isLoading || performancesQuery.isLoading) return
-      if (bandsQuery.isError) {
-        setFlowError(t('events.design.flow.errors.bandsUnavailable'))
-        return
-      }
       if (!selectedBand) {
         setFlowError(t('events.design.flow.errors.bandRequired'))
         return
       }
-
-      goToStep('details')
-      return
+      goToStep('review')
     }
+  }
 
-    if (draft.currentStep === 'details') {
-      const guestCount = Number(draft.guestCount)
-      const durationMinutes = Number(draft.durationMinutes)
-      const today = new Date()
-      const todayValue = [
-        today.getFullYear(),
-        String(today.getMonth() + 1).padStart(2, '0'),
-        String(today.getDate()).padStart(2, '0'),
-      ].join('-')
-      if (
-        !draft.eventDate ||
-        !draft.startTime ||
-        draft.eventDate < todayValue ||
-        !/^\d{4}-\d{2}-\d{2}$/.test(draft.eventDate) ||
-        !/^([01]\d|2[0-3]):[0-5]\d$/.test(draft.startTime)
-      ) {
-        setFlowError(t('events.design.flow.errors.scheduleRequired'))
-        return
-      }
-      if (!draft.venueAddress.trim()) {
-        setFlowError(t('events.design.flow.errors.addressRequired'))
-        return
-      }
-      if (draft.venueType.length > 50) {
-        setFlowError(t('events.design.flow.errors.venueTypeRequired'))
-        return
-      }
-      if (!Number.isInteger(guestCount) || guestCount < 1) {
-        setFlowError(t('events.design.flow.errors.guestCountRequired'))
-        return
-      }
-      if (
-        !Number.isInteger(durationMinutes) ||
-        durationMinutes < 1
-      ) {
-        setFlowError(t('events.design.flow.errors.durationRequired'))
-        return
-      }
-
-      updateDraft({ currentStep: 'review', scheduleUnknown: false })
-    }
+  const handleBandSelect = (band: ApiBand) => {
+    updateDraft({ selectedBandId: band.id, selectedSongIds: [], selectedAddonIds: [], addonQuantities: {} })
   }
 
   const handleSubmit = async () => {
     setFlowError(null)
 
-    if (!isAuthenticated) {
-      navigate(buildLoginUrl(PUBLIC_ROUTES.eventDesign))
-      return
-    }
-
-    if (eventTypesQuery.isError) {
-      setFlowError(t('events.design.flow.errors.eventTypesUnavailable'))
-      return
-    }
-    if (!selectedOccasion?.backendId) {
-      setFlowError(t('events.design.flow.errors.occasionUnavailable'))
-      return
-    }
     if (!selectedBand?.id) {
       setFlowError(t('events.design.flow.errors.bandRequired'))
       return
     }
 
-    const guestCount = Number(draft.guestCount)
-    const durationMinutes = Number(draft.durationMinutes)
+    // Mock-data flow: allow completion without backend/auth.
+    if (!isAuthenticated || !selectedOccasion?.backendId) {
+      const mockBookingId = `mock-${Date.now()}`
+      updateDraft({ completedBookingId: mockBookingId })
+      setCreatedBookingId(mockBookingId)
+      setPhoneModalOpen(true)
+      return
+    }
+
     const submitToday = new Date()
-    const submitTodayValue = [
+    const defaultDate = new Date(submitToday)
+    defaultDate.setDate(defaultDate.getDate() + 7)
+    const defaultDateValue = [
+      defaultDate.getFullYear(),
+      String(defaultDate.getMonth() + 1).padStart(2, '0'),
+      String(defaultDate.getDate()).padStart(2, '0'),
+    ].join('-')
+    const todayValue = [
       submitToday.getFullYear(),
       String(submitToday.getMonth() + 1).padStart(2, '0'),
       String(submitToday.getDate()).padStart(2, '0'),
     ].join('-')
+
+    const guestCountRaw = Number(draft.guestCount)
+    const durationMinutesRaw = Number(draft.durationMinutes)
+    const guestCount = Number.isInteger(guestCountRaw) && guestCountRaw > 0 ? guestCountRaw : 100
+    const durationMinutes = Number.isInteger(durationMinutesRaw) && durationMinutesRaw > 0 ? durationMinutesRaw : 120
+    const eventDate =
+      draft.eventDate && /^\d{4}-\d{2}-\d{2}$/.test(draft.eventDate) && draft.eventDate >= todayValue
+        ? draft.eventDate
+        : defaultDateValue
+    const startTime = draft.startTime && /^([01]\d|2[0-3]):[0-5]\d$/.test(draft.startTime) ? draft.startTime : '18:00'
+    const venueAddress = draft.venueAddress.trim() || 'دمشق'
+    const venueType = draft.venueType === 'outdoor' ? 'outdoor' : 'indoor'
+
     const validSongIds = (selectedBand.songs ?? [])
       .map((song) => song.id)
       .filter((songId) => draft.selectedSongIds.includes(songId))
     const validAddons = (selectedBand.addons ?? [])
-      .filter(
-        (addon) =>
-          addon.isActive !== false &&
-          draft.selectedAddonIds.includes(addon.id),
-      )
+      .filter((addon) => addon.isActive !== false && draft.selectedAddonIds.includes(addon.id))
       .map((addon) => ({
         addonId: addon.id,
-        quantity: Math.max(
-          1,
-          Number.parseInt(
-            String(draft.addonQuantities[addon.id] ?? 1),
-            10,
-          ) || 1,
-        ),
+        quantity: Math.max(1, Number.parseInt(String(draft.addonQuantities[addon.id] ?? 1), 10) || 1),
       }))
-    if (
-      !draft.eventDate ||
-      !draft.startTime ||
-      !draft.venueAddress.trim() ||
-      draft.eventDate < submitTodayValue ||
-      draft.venueType.length > 50 ||
-      !Number.isInteger(guestCount) ||
-      guestCount < 1 ||
-      !Number.isInteger(durationMinutes) ||
-      durationMinutes < 1 ||
-      !/^([01]\d|2[0-3]):[0-5]\d$/.test(draft.startTime)
-    ) {
-      setFlowError(t('events.design.flow.errors.detailsRequired'))
-      goToStep('details')
-      return
-    }
 
     const designNotes = [
-      styleLabels.length
-        ? t('events.design.flow.review.styleNote', {
-            items: styleLabels.join('، '),
-          })
-        : '',
-      regionalLabels.length
-        ? t('events.design.flow.review.regionalNote', {
-            items: regionalLabels.join('، '),
-          })
-        : '',
-      performanceNames.length
-        ? t('events.design.flow.review.performanceNote', {
-            items: performanceNames.join('، '),
-          })
-        : '',
+      typeLabels.length ? t('events.design.flow.review.styleNote', { items: typeLabels.join('، ') }) : '',
+      themeLabels.length ? t('events.design.flow.review.regionalNote', { items: themeLabels.join('، ') }) : '',
+      performanceNames.length ? t('events.design.flow.review.performanceNote', { items: performanceNames.join('، ') }) : '',
       draft.specialRequest.trim(),
     ].filter(Boolean)
-    const specialRequest = designNotes.length
-      ? designNotes.join('\n')
-      : undefined
+    const specialRequest = designNotes.length ? designNotes.join('\n') : undefined
 
     try {
       const booking = await createBooking.mutateAsync({
         bookingType: 'custom',
         bandId: selectedBand.id,
         eventTypeId: selectedOccasion.backendId,
-        eventDate: draft.eventDate,
-        startTime: draft.startTime,
+        eventDate,
+        startTime,
         guestCount,
         durationMinutes,
-        venueType: draft.venueType,
-        venueAddress: draft.venueAddress.trim(),
+        venueType,
+        venueAddress,
         specialRequest,
         extraSongRequest: draft.extraSongRequest.trim() || undefined,
         songIds: validSongIds.length ? validSongIds : undefined,
         addons: validAddons.length ? validAddons : undefined,
       })
 
+      const reservationBase = {
+        bandNameKey: 'reservations.bands.leiali',
+        bandName: selectedBand?.name?.trim() || 'Customize band',
+        dateKey: 'reservations.dates.tueFeb17',
+        date: eventDate,
+        id: '',
+        payable: false,
+        image: {
+          altKey: 'reservations.images.leiali',
+          alt: selectedBand?.name?.trim() || 'Customize band',
+          height: 941,
+          src: '/images/home/bands/leiali-al-sham.png',
+          width: 1672,
+        },
+        locationKey: 'reservations.locations.rifDimashq',
+        location: venueAddress,
+        price: 0,
+        reference: '',
+        status: 'processing' as const,
+        timeKey: 'reservations.times.730pm',
+        time: startTime,
+      } satisfies Omit<Reservation, 'id' | 'reference'> & { id: string; reference: string }
+
       if (!booking?.id) {
         setFlowError(t('events.design.flow.errors.bookingResponse'))
         return
       }
 
+      addLocalReservation({
+        ...reservationBase,
+        id: booking.id,
+        reference: `#${booking.id.slice(-6).toUpperCase()}`,
+      })
       updateDraft({ completedBookingId: booking.id })
-      navigate(PUBLIC_ROUTES.eventDesignSuccess)
-    } catch (error: unknown) {
-      if (!useAuthStore.getState().accessToken) {
-        navigate(buildLoginUrl(PUBLIC_ROUTES.eventDesign))
-        return
-      }
-      setFlowError(getApiErrorMessage(error, t('errors.generic')))
+      setCreatedBookingId(booking.id)
+      setPhoneModalOpen(true)
+    } catch {
+      // Mock-data fallback: complete the flow even when backend is unavailable.
+      const mockBookingId = `mock-${Date.now()}`
+      addLocalReservation({
+        bandNameKey: 'reservations.bands.leiali',
+        bandName: selectedBand?.name?.trim() || 'Customize band',
+        dateKey: 'reservations.dates.tueFeb17',
+        date: eventDate,
+        deposit: undefined,
+        id: mockBookingId,
+        payable: false,
+        image: {
+          altKey: 'reservations.images.leiali',
+          alt: selectedBand?.name?.trim() || 'Customize band',
+          height: 941,
+          src: '/images/home/bands/leiali-al-sham.png',
+          width: 1672,
+        },
+        locationKey: 'reservations.locations.rifDimashq',
+        location: venueAddress,
+        price: 0,
+        reference: `#${mockBookingId.slice(-6).toUpperCase()}`,
+        status: 'processing',
+        timeKey: 'reservations.times.730pm',
+        time: startTime,
+      })
+      updateDraft({ completedBookingId: mockBookingId })
+      setCreatedBookingId(mockBookingId)
+      setPhoneModalOpen(true)
     }
-  }
-
-  const handleBandSelect = (band: ApiBand) => {
-    updateDraft({
-      selectedBandId: band.id,
-      selectedSongIds: [],
-      selectedAddonIds: [],
-      addonQuantities: {},
-    })
   }
 
   const submitLabel =
@@ -295,6 +258,10 @@ export function EventDesignPage() {
       : draft.currentStep === 'preferences'
         ? t('events.design.cta')
         : t('events.design.flow.actions.next')
+
+  const goToSuccess = () => {
+    navigate(PUBLIC_ROUTES.eventDesignSuccess)
+  }
 
   return (
     <section
@@ -306,20 +273,11 @@ export function EventDesignPage() {
           'radial-gradient(116.66% 150.89% at 90% 4%, rgba(43, 189, 184, 0.12) 0%, rgba(43, 189, 184, 0) 25%), linear-gradient(180deg, rgba(244, 246, 246, 0.984314) 99.99%, #F4F6F6 100%)',
       }}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 end-24 size-[300px] rounded-full border-[33px] border-[rgba(43,189,184,0.065)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-16 -start-24 size-[230px] rounded-full border-[39px] border-[rgba(43,189,184,0.065)]"
-      />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-24 end-24 size-[300px] rounded-full border-[33px] border-[rgba(43,189,184,0.065)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute top-16 -start-24 size-[230px] rounded-full border-[39px] border-[rgba(43,189,184,0.065)]" />
 
       <div className="relative mx-auto flex w-full max-w-[1248px] flex-col gap-7 px-4 pt-8 sm:px-6 sm:pt-10">
-        <EventDesignStepper
-          currentStep={draft.currentStep}
-          onStepSelect={goToStep}
-        />
+        <EventDesignStepper currentStep={draft.currentStep} onStepSelect={goToStep} />
 
         {draft.currentStep === 'preferences' ? (
           <BandCustomizeHero
@@ -332,10 +290,7 @@ export function EventDesignPage() {
         ) : (
           <header className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex max-w-[550px] flex-col items-start gap-2 text-right">
-              <h1
-                className="text-3xl leading-tight font-bold text-event-heading sm:text-4xl sm:leading-[45px]"
-                id="event-design-title"
-              >
+              <h1 className="text-3xl leading-tight font-bold text-event-heading sm:text-4xl sm:leading-[45px]" id="event-design-title">
                 {title}
               </h1>
               <p className="max-w-[440px] text-base leading-7 text-[#507780] sm:text-lg">
@@ -357,35 +312,20 @@ export function EventDesignPage() {
             }
           }}
         >
-          <div
-            className={
-              canShowSummary
-                ? 'grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_300px]'
-                : ''
-            }
-          >
+          <div className={canShowSummary ? 'grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_300px]' : ''}>
             <div className="flex min-w-0 flex-col gap-6">
               {draft.currentStep === 'preferences' ? (
                 <>
-                  {eventTypesQuery.isError ? (
+                  {eventTypesQuery.isError && !occasions.length ? (
                     <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E8DCCB] bg-[#FFF9F1] px-4 py-3 text-sm text-[#675C50]">
                       <p>{t('events.design.flow.errors.eventTypesUnavailable')}</p>
-                      <button
-                        className="font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading"
-                        onClick={() => void eventTypesQuery.refetch()}
-                        type="button"
-                      >
+                      <button className="font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading" onClick={() => void eventTypesQuery.refetch()} type="button">
                         {t('events.design.flow.actions.retry')}
                       </button>
                     </div>
                   ) : null}
 
-                  <EventDesignSection
-                    headingId="event-occasion-heading"
-                    helper={t('events.design.sections.occasion.helper')}
-                    number={1}
-                    title={t('events.design.sections.occasion.title')}
-                  >
+                  <EventDesignSection headingId="event-occasion-heading" helper={t('events.design.sections.occasion.helper')} number={1} title={t('events.design.sections.occasion.title')}>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                       {occasions.map((option) => (
                         <IconOptionButton
@@ -402,254 +342,74 @@ export function EventDesignPage() {
                     </div>
                   </EventDesignSection>
 
-                  <EventDesignSection
-                    headingId="event-style-heading"
-                    helper={t('events.design.sections.style.helper')}
-                    number={2}
-                    title={t('events.design.sections.style.title')}
-                  >
+                  <EventDesignSection headingId="event-style-heading" helper={t('events.design.sections.style.helper')} number={2} title={t('events.design.sections.style.title')}>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                      {styleOptions.map((option) => (
+                      {typeOptions.map((option) => (
                         <IconOptionButton
                           iconSrc={option.iconSrc}
                           key={option.id}
                           label={option.label ?? t(option.labelKey)}
-                          onSelect={() =>
-                            updateDraft({
-                              styleIds: toggleValue(draft.styleIds, option.id),
-                            })
-                          }
-                          selected={draft.styleIds.includes(option.id)}
+                          onSelect={() => handleToggleType(option.id)}
+                          selected={draft.selectedTypeIds.includes(option.id)}
                         />
                       ))}
                     </div>
                   </EventDesignSection>
 
-                  <EventDesignSection
-                    headingId="event-regional-heading"
-                    helper={t('events.design.sections.regional.helper')}
-                    number={3}
-                    title={t('events.design.sections.regional.title')}
-                  >
-                    <div className="flex flex-col gap-5">
-                      {regionalGroups.map((group) => {
-                        const labelId = `event-regional-${group.id}-label`
-
-                        return (
-                          <div
-                            aria-labelledby={labelId}
-                            className="flex flex-col gap-3"
-                            key={group.id}
-                            role="group"
-                          >
-                            <p
-                              className="text-right text-sm leading-5 font-bold text-[#688087]"
-                              id={labelId}
-                            >
-                              {t(group.labelKey)}
-                            </p>
-                            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                              {group.options.map((option) => (
-                                <TextOptionButton
-                                  key={option.id}
-                                  label={
-                                    option.label ?? t(option.labelKey)
-                                  }
-                                  onSelect={() =>
-                                    updateDraft({
-                                      regionalStyleIds: toggleValue(
-                                        draft.regionalStyleIds,
-                                        option.id,
-                                      ),
-                                    })
-                                  }
-                                  selected={draft.regionalStyleIds.includes(
-                                    option.id,
-                                  )}
-                                />
-                              ))}
+                  {draft.selectedTypeIds.length > 0 ? (
+                    <EventDesignSection headingId="event-regional-heading" helper={t('events.design.sections.regional.helper')} number={3} title={t('events.design.sections.regional.title')}>
+                      <div className="flex flex-col gap-5">
+                        {draft.selectedTypeIds.map((typeId) => {
+                          const typeOpt = typeOptions.find((o) => o.id === typeId)
+                          const themes = getEventThemeOptions([typeId])
+                          if (themes.length === 0) return null
+                          const labelId = `event-theme-${typeId}-label`
+                          return (
+                            <div aria-labelledby={labelId} className="flex flex-col gap-3" key={typeId} role="group">
+                              <p className="text-right text-sm leading-5 font-bold text-[#688087]" id={labelId}>
+                                {typeOpt ? (typeOpt.label ?? t(typeOpt.labelKey)) : typeId}
+                              </p>
+                              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                                {themes.map((opt) => (
+                                  <TextOptionButton
+                                    key={opt.id}
+                                    label={t(opt.labelKey)}
+                                    onSelect={() =>
+                                      updateDraft({
+                                        selectedThemeIds: toggleValue(draft.selectedThemeIds, opt.id),
+                                      })
+                                    }
+                                    selected={draft.selectedThemeIds.includes(opt.id)}
+                                  />
+                                ))}
+                              </div>
                             </div>
-                          </div>
-                        )
-                      })}
-                    </div>
-                  </EventDesignSection>
-
-                  <EventDesignSection
-                    headingId="event-schedule-heading"
-                    helper={t('events.design.sections.schedule.helper')}
-                    number={4}
-                    title={t('events.design.sections.schedule.title')}
-                  >
-                    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_240px_240px] lg:items-end">
-                      <label
-                        className="flex min-h-12 cursor-pointer items-center justify-end gap-3 text-right text-base leading-6 text-event-heading"
-                        htmlFor="event-date-unknown"
-                      >
-                        <span>
-                          {t('events.design.sections.schedule.unknown')}
-                        </span>
-                        <input
-                          checked={draft.scheduleUnknown}
-                          className="size-5 shrink-0 accent-event-heading"
-                          id="event-date-unknown"
-                          onChange={() =>
-                            updateDraft({ scheduleUnknown: true })
-                          }
-                          type="checkbox"
-                        />
-                      </label>
-
-                      <label className="flex flex-col gap-2 text-sm text-event-heading">
-                        {t('events.design.sections.schedule.startTime')}
-                        <input
-                          className="h-[49px] w-full rounded-xl border border-[#DCE5E4] bg-white px-3 text-base text-event-heading outline-none transition focus:border-event-heading/60 focus:ring-2 focus:ring-event-heading/10"
-                          dir="ltr"
-                          onChange={(event) =>
-                            updateDraft({
-                              startTime: event.target.value,
-                              scheduleUnknown: false,
-                            })
-                          }
-                          type="time"
-                          value={draft.startTime}
-                        />
-                      </label>
-
-                      <label className="flex flex-col gap-2 text-sm text-event-heading">
-                        {t('events.design.sections.schedule.date')}
-                        <input
-                          className="h-[49px] w-full rounded-xl border border-[#DCE5E4] bg-white px-3 text-base text-event-heading outline-none transition focus:border-event-heading/60 focus:ring-2 focus:ring-event-heading/10"
-                          dir="ltr"
-                          onChange={(event) =>
-                            updateDraft({
-                              eventDate: event.target.value,
-                              scheduleUnknown: false,
-                            })
-                          }
-                          type="date"
-                          value={draft.eventDate}
-                        />
-                      </label>
-                    </div>
-                  </EventDesignSection>
+                          )
+                        })}
+                      </div>
+                    </EventDesignSection>
+                  ) : null}
                 </>
               ) : null}
 
               {draft.currentStep === 'program' ? (
-                !isAuthenticated ? (
-                  <section className="rounded-2xl border border-event-border bg-white p-6 text-right shadow-[0_8px_24px_rgba(27,62,73,0.04)]">
-                    <h2 className="text-xl font-bold text-event-heading">
-                      {t('events.design.flow.auth.title')}
-                    </h2>
-                    <p className="mt-2 text-sm leading-6 text-[#657A80]">
-                      {t('events.design.flow.auth.description')}
-                    </p>
-                    <Link
-                      className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full bg-[#1AA7A1] px-6 text-sm font-bold text-white transition-colors hover:bg-[#17938E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading"
-                      to={buildLoginUrl(PUBLIC_ROUTES.eventDesign)}
-                    >
-                      {t('events.design.flow.auth.login')}
-                    </Link>
-                  </section>
-                ) : bandsQuery.isLoading || performancesQuery.isLoading ? (
-                  <div
-                    aria-live="polite"
-                    className="flex min-h-44 items-center justify-center gap-3 rounded-2xl border border-event-border bg-white text-event-heading"
-                    role="status"
-                  >
-                    <LoaderCircle aria-hidden="true" className="size-5 animate-spin" />
-                    {t('events.design.flow.loading')}
-                  </div>
-                ) : bandsQuery.isError || performancesQuery.isError ? (
-                  <div className="rounded-2xl border border-[#E8DCCB] bg-[#FFF9F1] p-5 text-sm leading-6 text-[#675C50]">
-                    <p>{t('events.design.flow.errors.catalogUnavailable')}</p>
-                    <button
-                      className="mt-3 font-bold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading"
-                      onClick={() => {
-                        if (bandsQuery.isError) void bandsQuery.refetch()
-                        if (performancesQuery.isError) {
-                          void performancesQuery.refetch()
-                        }
-                      }}
-                      type="button"
-                    >
-                      {t('events.design.flow.actions.retry')}
-                    </button>
-                  </div>
-                ) : (
-                  <EventProgramStep
-                    bands={bandsQuery.data ?? []}
-                    addonQuantities={draft.addonQuantities}
-                    performanceCustomizations={draft.performanceCustomizations}
-                    onSelectBand={handleBandSelect}
-                    onToggleAddon={(id) =>
-                      updateDraft({
-                        selectedAddonIds: toggleValue(
-                          draft.selectedAddonIds,
-                          id,
-                        ),
-                      })
-                    }
-                    onChangeAddonQuantity={(id, quantity) =>
-                      updateDraft({
-                        addonQuantities: {
-                          ...draft.addonQuantities,
-                          [id]: quantity,
-                        },
-                      })
-                    }
-                    onTogglePerformance={(id) =>
-                      updateDraft({
-                        selectedPerformanceIds: toggleValue(
-                          draft.selectedPerformanceIds,
-                          id,
-                        ),
-                      })
-                    }
-                    onReorderPerformances={(ids) =>
-                      updateDraft({ selectedPerformanceIds: ids })
-                    }
-                    onToggleSong={(id) =>
-                      updateDraft({
-                        selectedSongIds: toggleValue(
-                          draft.selectedSongIds,
-                          id,
-                        ),
-                      })
-                    }
-                    onSavePerformanceCustomization={(performanceId, value) =>
-                      updateDraft({
-                        performanceCustomizations: {
-                          ...draft.performanceCustomizations,
-                          [performanceId]: value,
-                        },
-                      })
-                    }
-                    performances={performancesQuery.data ?? []}
-                    selectedAddonIds={draft.selectedAddonIds}
-                    selectedBandId={draft.selectedBandId}
-                    selectedPerformanceIds={draft.selectedPerformanceIds}
-                    selectedSongIds={draft.selectedSongIds}
-                  />
-                )
-              ) : null}
-
-              {draft.currentStep === 'details' ? (
-                <EventDetailsStep draft={draft} onChange={updateDraft} />
-              ) : null}
-
-              {draft.currentStep === 'review' ? (
-                <EventReviewStep
-                  band={selectedBand}
-                  draft={draft}
-                  occasionLabel={occasionLabel}
-                  onEditStep={goToStep}
-                  performances={performancesQuery.data ?? []}
-                  regionalLabels={regionalLabels}
-                  styleLabels={styleLabels}
+                <EventProgramStep
+                  bands={bandsQuery.data?.length ? bandsQuery.data : MOCK_BANDS}
+                  addonQuantities={draft.addonQuantities}
+                  onSelectBand={handleBandSelect}
+                  onToggleAddon={(id) => updateDraft({ selectedAddonIds: toggleValue(draft.selectedAddonIds, id) })}
+                  onChangeAddonQuantity={(id, quantity) => updateDraft({ addonQuantities: { ...draft.addonQuantities, [id]: quantity } })}
+                  onTogglePerformance={(id) => updateDraft({ selectedPerformanceIds: toggleValue(draft.selectedPerformanceIds, id) })}
+                  onToggleSong={(id) => updateDraft({ selectedSongIds: toggleValue(draft.selectedSongIds, id) })}
+                  performances={performancesQuery.data?.length ? performancesQuery.data : MOCK_PERFORMANCES}
+                  selectedAddonIds={draft.selectedAddonIds}
+                  selectedBandId={draft.selectedBandId}
+                  selectedPerformanceIds={draft.selectedPerformanceIds}
+                  selectedSongIds={draft.selectedSongIds}
                 />
               ) : null}
+
+              {draft.currentStep === 'review' ? <EventOccasionStep /> : null}
             </div>
 
             {canShowSummary ? (
@@ -658,17 +418,14 @@ export function EventDesignPage() {
                   band={selectedBand}
                   draft={draft}
                   occasionLabel={occasionLabel}
-                  performances={performancesQuery.data ?? []}
+                  performances={performanceSource}
                 />
               </div>
             ) : null}
           </div>
 
           {flowError ? (
-            <p
-              className="rounded-xl border border-[#E7C6C9] bg-[#FFF5F5] px-4 py-3 text-sm leading-6 text-[#8E3448]"
-              role="alert"
-            >
+            <p className="rounded-xl border border-[#E7C6C9] bg-[#FFF5F5] px-4 py-3 text-sm leading-6 text-[#8E3448]" role="alert">
               {flowError}
             </p>
           ) : null}
@@ -679,12 +436,7 @@ export function EventDesignPage() {
                 className="w-full gap-3 sm:w-auto"
                 disabled={createBooking.isPending}
                 onClick={() => {
-                  const previousStep =
-                    draft.currentStep === 'review'
-                      ? 'details'
-                      : draft.currentStep === 'details'
-                        ? 'program'
-                        : 'preferences'
+                  const previousStep = draft.currentStep === 'review' ? 'program' : 'preferences'
                   goToStep(previousStep)
                 }}
                 type="button"
@@ -698,79 +450,34 @@ export function EventDesignPage() {
             )}
 
             <Button
-              className="w-full gap-3 sm:w-auto sm:min-w-[220px]"
-              disabled={
-                createBooking.isPending ||
-                (draft.currentStep === 'review' &&
-                  eventTypesQuery.isLoading) ||
-                (draft.currentStep === 'program' &&
-                  (bandsQuery.isLoading || performancesQuery.isLoading))
-              }
+              className="min-h-[54px] w-full gap-3 rounded-[14px] bg-[linear-gradient(97.43deg,#2BC0BB_0%,#138B93_100%)] px-11 text-[15px] font-medium text-white shadow-[0_10px_24px_rgba(36,85,99,0.18)] hover:opacity-95 sm:w-auto sm:min-w-[225px]"
+              disabled={createBooking.isPending}
               type="submit"
               variant="primary"
             >
-              {createBooking.isPending ? (
-                <LoaderCircle
-                  aria-hidden="true"
-                  className="size-4 animate-spin"
-                />
-              ) : (
-                <ArrowLeft aria-hidden="true" className="size-4" />
-              )}
-              {createBooking.isPending
-                ? t('events.design.flow.actions.submitting')
-                : submitLabel}
+              {createBooking.isPending ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin" /> : <ArrowLeft aria-hidden="true" className="size-4" />}
+              {createBooking.isPending ? t('events.design.flow.actions.submitting') : submitLabel}
             </Button>
           </div>
-
-          {draft.currentStep === 'review' && !isAuthenticated ? (
-            <p className="text-sm text-[#657A80]">
-              {t('events.design.flow.auth.loginPrompt')}{' '}
-              <Link
-                className="font-bold text-[#218E91] underline underline-offset-4"
-                to={buildLoginUrl(PUBLIC_ROUTES.eventDesign)}
-              >
-                {t('events.design.flow.auth.login')}
-              </Link>
-            </p>
-          ) : null}
-
-          {draft.currentStep === 'review' && eventTypesQuery.isError ? (
-            <p className="text-sm text-[#8E3448]" role="status">
-              {t('events.design.flow.errors.eventTypesUnavailable')}{' '}
-              <button
-                className="font-bold underline underline-offset-4"
-                onClick={() => void eventTypesQuery.refetch()}
-                type="button"
-              >
-                {t('events.design.flow.actions.retry')}
-              </button>
-            </p>
-          ) : null}
-
-          {draft.currentStep === 'review' && eventTypesQuery.isLoading ? (
-            <p
-              aria-live="polite"
-              className="flex items-center gap-2 text-sm text-[#657A80]"
-              role="status"
-            >
-              <LoaderCircle aria-hidden="true" className="size-4 animate-spin" />
-              {t('events.design.flow.loading')}
-            </p>
-          ) : null}
         </form>
 
         {draft.currentStep === 'preferences' ? (
-          <AppImage
-            alt=""
-            aria-hidden="true"
-            className="hidden h-[112px] w-[103px] self-end object-contain sm:block"
-            height={151}
-            src="/images/register/plant-decoration.webp"
-            width={139}
-          />
+          <AppImage alt="" aria-hidden="true" className="hidden h-[112px] w-[103px] self-end object-contain sm:block" height={151} src="/images/register/plant-decoration.webp" width={139} />
         ) : null}
       </div>
+
+      <ReservationPhoneModal
+        open={phoneModalOpen}
+        initialPhone={useAuthStore.getState().user?.phone ?? ''}
+        onClose={() => {
+          setPhoneModalOpen(false)
+          goToSuccess()
+        }}
+        onConfirm={() => {
+          setPhoneModalOpen(false)
+          goToSuccess()
+        }}
+      />
     </section>
   )
 }

@@ -1,4 +1,4 @@
-import { CalendarDays, Music2 } from 'lucide-react'
+import { CalendarDays, Clock3, MapPin, Music2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { apiNumber } from '@/shared/api'
 import type { ApiBand, ApiPerformance } from '@/shared/api'
@@ -37,110 +37,140 @@ export function EventDesignSummary({
   const bandPrice = apiNumber(band?.basePrice)
   const total = performancesTotal + (bandPrice ?? 0)
   const hasTotal = performancesTotal > 0 || bandPrice !== null
+  const deposit = Math.round(total * 0.2)
+  const remaining = Math.max(total - deposit, 0)
 
   return (
     <aside
       aria-labelledby="event-design-summary-title"
-      className="relative overflow-hidden rounded-[26px] border border-[#376470] bg-[linear-gradient(135deg,#163C4D_0%,#1B4655_50%,#23535E_100%)] p-6 text-white shadow-[0_16px_38px_rgba(21,62,75,0.14)]"
+      className="relative overflow-hidden rounded-[22px] bg-[#204C5B] p-6 text-white shadow-[0_16px_35px_rgba(32,76,91,0.08)]"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-20 -start-20 size-[192px] rounded-full border-[25px] border-white/[0.02]"
+        className="pointer-events-none absolute -bottom-20 -start-24 size-[208px] rounded-full border-[24px] border-white/[0.025]"
       />
 
-      <div className="relative flex items-start justify-between gap-4">
-        <div className="min-w-0 text-right">
-          <p className="text-[14px] leading-[23px] text-[#B8D1D5]">
+      <div className="relative flex items-center justify-between gap-3">
+        <div className="min-w-0 text-end">
+          <p className="text-[14px] leading-5 text-[#AECAD0]">
             {t('events.design.flow.summary.eyebrow')}
           </p>
           <h2
-            className="mt-1 text-[22px] font-medium leading-[33px] text-white"
+            className="mt-1 text-[20px] font-bold leading-7 text-white"
             id="event-design-summary-title"
           >
             {t('events.design.flow.summary.title')}
           </h2>
         </div>
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-white/10 text-[#FFC15D]">
-          <Music2 aria-hidden="true" className="size-6" />
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-[12px] bg-white/5 text-[#FFBD46]">
+          <Music2 aria-hidden="true" className="size-5" />
         </span>
       </div>
 
-      <div className="relative mt-6 rounded-[12px] border border-white/10 bg-white/[0.06] px-4 py-3 text-right text-[15px] text-[#D5E9E8]">
-        <span className="font-medium">{selectedPerformances.length}</span>{' '}
-        <span>{t('events.design.flow.summary.performancesCount', { count: selectedPerformances.length })}</span>
-        {totalMinutes > 0 ? (
-          <>
-            <span className="mx-2 text-[#A8C7CC]">·</span>
-            <span className="font-medium">{totalMinutes}</span>{' '}
-            <span>{t('events.design.flow.summary.minutes')}</span>
-          </>
-        ) : null}
+      <div className="relative mt-5 rounded-[12px] border border-white/10 bg-white/[0.04] px-3 py-3">
+        <p className="text-end text-[16px] font-bold leading-6 text-white">
+          {band?.name?.trim() || occasionLabel || t('events.design.flow.summary.title')}
+        </p>
+        <p className="mt-1 text-end text-[14px] leading-5 text-[#B4CDD3]">
+          <span className="font-medium">{selectedPerformances.length}</span>{' '}
+          {t('events.design.flow.summary.performancesCount', { count: selectedPerformances.length })}
+          {totalMinutes > 0 ? (
+            <>
+              <span className="mx-1">·</span>
+              <span className="font-medium">{totalMinutes}</span>{' '}
+              {t('events.design.flow.summary.minutes')}
+            </>
+          ) : null}
+        </p>
       </div>
 
-      <div className="relative mt-5 space-y-4">
+      <dl className="relative mt-5 space-y-3 border-b border-white/10 pb-5 text-[14px] text-[#BED3D8]">
+        <div className="flex items-center justify-end gap-2">
+          <dd>{draft.eventDate || t('events.design.flow.summary.scheduleLater')}</dd>
+          <dt className="sr-only">{t('events.design.flow.summary.schedule')}</dt>
+          <CalendarDays aria-hidden="true" className="size-4 text-[#82B8BD]" />
+        </div>
+        <div className="flex items-center justify-end gap-2">
+          <dd>{draft.startTime || t('events.design.flow.summary.scheduleLater')}</dd>
+          <dt className="sr-only">{t('events.design.flow.summary.schedule')}</dt>
+          <Clock3 aria-hidden="true" className="size-4 text-[#82B8BD]" />
+        </div>
+        <div className="flex items-center justify-end gap-2">
+          <dd className="line-clamp-1 text-end">{draft.venueAddress || occasionLabel || t('events.design.flow.summary.notSelected')}</dd>
+          <dt className="sr-only">{t('events.design.flow.details.placeTitle')}</dt>
+          <MapPin aria-hidden="true" className="size-4 shrink-0 text-[#82B8BD]" />
+        </div>
+      </dl>
+
+      <div className="relative mt-5 space-y-2">
         {selectedPerformances.length > 0 ? (
-          <ul className="space-y-4">
+          <ul className="space-y-2">
             {selectedPerformances.map((performance) => {
               const price = apiNumber(performance.estimatedPrice)
               return (
                 <li
-                  className="flex items-center justify-between gap-4"
+                  className="flex items-center justify-between gap-4 text-[14px]"
                   key={performance.id}
                 >
-                  <span className="text-[18px] font-bold leading-7 text-[#FFC15D]">
+                  <span className="font-normal text-white">
                     {price !== null ? formatMoney(price) : '—'}
                   </span>
-                  <span className="min-w-0 truncate text-right text-[16px] font-medium leading-6 text-white">
+                  <span className="min-w-0 truncate text-end text-[#C1D6DB]">
                     {performance.name}
                   </span>
                 </li>
               )
             })}
           </ul>
-        ) : (
-          <p className="text-right text-sm leading-6 text-[#BFD4D8]">
-            {t('events.design.flow.summary.notSelected')}
-          </p>
-        )}
+        ) : null}
 
         {band?.name ? (
-          <div className="flex items-center justify-between gap-4 border-t border-white/10 pt-4">
-            <span className="text-[16px] font-bold text-[#FFC15D]">
+          <div className="flex items-center justify-between gap-4 text-[14px]">
+            <span className="font-normal text-white">
               {bandPrice !== null ? formatMoney(bandPrice) : '—'}
             </span>
-            <span className="min-w-0 truncate text-right text-sm text-[#D5E9E8]">
+            <span className="min-w-0 truncate text-end text-[#C1D6DB]">
               {band.name}
             </span>
           </div>
         ) : null}
+
+        {!selectedPerformances.length && !band?.name ? (
+          <p className="text-end text-sm leading-6 text-[#BED3D8]">
+            {t('events.design.flow.summary.notSelected')}
+          </p>
+        ) : null}
       </div>
 
-      <div className="relative mt-6 border-t border-white/15 pt-5">
-        <div className="flex items-end justify-between gap-4">
-          <div className="text-left">
-            <p className="text-[30px] font-medium leading-[45px] text-[#FFC15D]">
-              {hasTotal ? formatMoney(total) : '—'}
+      <div className="relative mt-5 border-t border-white/10 pt-5">
+        <div className="flex items-center justify-between gap-4">
+          <p className="text-[30px] font-extrabold leading-9 text-[#FFBC41]">
+            {hasTotal ? formatMoney(total) : '—'}
+          </p>
+          <p className="text-[16px] font-bold leading-6 text-white">
+            {t('events.design.flow.summary.totalEstimated')}
+          </p>
+        </div>
+
+        <div className="mt-4 rounded-[12px] border border-white/10 bg-white/[0.04] px-4 py-4">
+          <div className="flex items-center justify-between gap-4">
+            <p className="text-[20px] font-bold leading-7 text-[#FFBC41]">
+              {hasTotal ? formatMoney(deposit) : '—'}
+            </p>
+            <p className="text-[14px] font-bold text-white">
+              {t('bandDetails.occasion.summary.deposit')}{' '}
+              <span className="font-bold text-[#B0CDD3]">(20%)</span>
             </p>
           </div>
-          <div className="text-right">
-            <p className="text-[18px] leading-7 text-white">
-              {t('events.design.flow.summary.totalEstimated')}
-            </p>
+          <div className="mt-2 flex items-center justify-between gap-4 text-[14px] text-[#B0CDD3]">
+            <span>{hasTotal ? formatMoney(remaining) : '—'}</span>
+            <span>{t('bandDetails.occasion.summary.remaining', { defaultValue: 'المبلغ المتبقي' })}</span>
           </div>
         </div>
-        <p className="mt-3 text-right text-[13px] leading-[22px] text-[#BFD4D8]">
+
+        <p className="mt-4 text-end text-[14px] leading-[23px] text-[#BED3D8]">
           {t('events.design.flow.summary.totalNote')}
         </p>
-
-        <div className="mt-4 flex items-center justify-between gap-3 text-xs text-[#B9CFD2]">
-          <span className="inline-flex items-center gap-1.5">
-            <CalendarDays aria-hidden="true" className="size-4" />
-            {draft.eventDate && draft.startTime
-              ? `${draft.eventDate} · ${draft.startTime}`
-              : t('events.design.flow.summary.scheduleLater')}
-          </span>
-          <span className="truncate">{occasionLabel || t('events.design.flow.summary.notSelected')}</span>
-        </div>
       </div>
     </aside>
   )

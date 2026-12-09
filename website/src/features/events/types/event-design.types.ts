@@ -2,7 +2,6 @@
 export type EventDesignStepId =
   | 'preferences'
   | 'program'
-  | 'details'
   | 'review'
 
 export interface EventDesignStep {

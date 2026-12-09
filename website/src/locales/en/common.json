@@ -1188,6 +1188,15 @@
       "submit": "Confirm booking",
       "close": "Close"
     },
+    "phoneConfirm": {
+      "title": "Let's stay in touch!",
+      "subtitle": "Add your mobile number so we can contact you and coordinate your event details.",
+      "phoneLabel": "Mobile number",
+      "phonePlaceholder": "9XX XXX XXX",
+      "confirm": "Confirm booking",
+      "skip": "Later",
+      "safety": "Your number is safe and will only be used to coordinate your bookings."
+    },
     "success": {
       "imageAlt": "Illustration of a successfully submitted booking request",
       "eyebrow": "Your celebration has begun!",

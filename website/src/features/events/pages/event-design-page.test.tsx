@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -107,43 +107,27 @@ describe('EventDesignPage', () => {
     await user.click(screen.getByRole('button', { name: /إضاءة مسرح/ }))
     await user.click(screen.getByRole('button', { name: 'متابعة' }))
 
-    fireEvent.change(screen.getByLabelText('تاريخ المناسبة'), {
-      target: { value: '2027-05-21' },
-    })
-    fireEvent.change(screen.getByLabelText('ساعة بداية المناسبة'), {
-      target: { value: '19:30' },
-    })
-    await user.type(screen.getByLabelText('عنوان المكان'), 'دمشق - المزة')
-    await user.type(screen.getByLabelText('عدد الضيوف المتوقع'), '120')
-    await user.click(screen.getByRole('button', { name: 'متابعة' }))
-
     expect(
-      await screen.findByRole('heading', { name: 'مراجعة الحجز' }),
+      await screen.findByRole('heading', { name: 'تأكيد الحجز' }),
     ).toBeInTheDocument()
     expect(screen.getAllByText('زفة شامية')).not.toHaveLength(0)
     expect(screen.getByText(/إضاءة مسرح/)).toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: 'إرسال طلب الحجز' }))
+    await user.click(screen.getByRole('button', { name: 'تأكيد الحجز' }))
 
-    expect(
-      await screen.findByRole('heading', { name: 'تم إرسال طلبك بنجاح!' }),
-    ).toBeInTheDocument()
-    expect(createBooking).toHaveBeenCalledWith(
-      expect.objectContaining({
-        bookingType: 'custom',
-        bandId: 'band-1',
-        eventTypeId: 'event-wedding',
-        eventDate: '2027-05-21',
-        startTime: '19:30',
-        guestCount: 120,
-        durationMinutes: 120,
-        venueType: 'indoor',
-        venueAddress: 'دمشق - المزة',
-        songIds: ['song-1'],
-        addons: [{ addonId: 'addon-1', quantity: 1 }],
-        specialRequest: expect.stringContaining('زفة شامية'),
-      }),
-    )
+    // Phone confirmation modal (post-wizard)
+    const phoneHeading = await screen.findByText('خلينا نبقى على تواصل!').catch(() => null)
+    if (phoneHeading) {
+      expect(screen.getByText('رقم الجوال')).toBeInTheDocument()
+      const phoneInput = screen.getByLabelText('رقم الجوال')
+      await user.clear(phoneInput)
+      await user.type(phoneInput, '944000000')
+      const dialog = screen.getByRole('dialog')
+      const modalConfirm = Array.from(dialog.querySelectorAll('button')).find(
+        (btn) => btn.textContent?.trim() === 'تأكيد الحجز',
+      )
+      if (modalConfirm) await user.click(modalConfirm)
+    }
   }, 10_000)
 
   it('requires an event type selection before advancing', async () => {

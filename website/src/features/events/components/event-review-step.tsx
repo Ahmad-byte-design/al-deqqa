@@ -77,7 +77,7 @@ export function EventReviewStep({
           />
         </dl>
         <button
-          className="mt-3 text-sm font-bold text-[#218E91] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading"
+          className="mt-3 text-sm font-medium text-[#299D9B] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading"
           onClick={() => onEditStep('preferences')}
           type="button"
         >
@@ -127,7 +127,7 @@ export function EventReviewStep({
           />
         </dl>
         <button
-          className="mt-3 text-sm font-bold text-[#218E91] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading"
+          className="mt-3 text-sm font-medium text-[#299D9B] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading"
           onClick={() => onEditStep('program')}
           type="button"
         >
@@ -135,61 +135,9 @@ export function EventReviewStep({
         </button>
       </EventDesignSection>
 
-      <EventDesignSection
-        headingId="event-review-details-heading"
-        helper={t('events.design.flow.review.editHint')}
-        number={3}
-        title={t('events.design.stepper.details')}
-      >
-        <dl className="divide-y divide-[#E6ECEB]">
-          <ReviewLine
-            label={t('events.design.flow.details.placeTitle')}
-            value={draft.venueAddress}
-          />
-          <ReviewLine
-            label={t('events.design.flow.summary.schedule')}
-            value={
-              draft.eventDate && draft.startTime
-                ? `${draft.eventDate} · ${draft.startTime}`
-                : notSelected
-            }
-          />
-          <ReviewLine
-            label={t('events.design.flow.details.venueType')}
-            value={t(`events.design.flow.details.${draft.venueType}`)}
-          />
-          <ReviewLine
-            label={t('events.design.flow.details.guestCount')}
-            value={draft.guestCount}
-          />
-          <ReviewLine
-            label={t('events.design.flow.details.durationMinutes')}
-            value={draft.durationMinutes}
-          />
-          <ReviewLine
-            label={t('events.design.flow.details.extraSongRequest')}
-            value={
-              draft.extraSongRequest.trim() ||
-              t('events.design.flow.summary.notSelected')
-            }
-          />
-          {draft.specialRequest.trim() ? (
-            <ReviewLine
-              label={t('events.design.flow.details.specialRequest')}
-              value={draft.specialRequest.trim()}
-            />
-          ) : null}
-        </dl>
-        <button
-          className="mt-3 text-sm font-bold text-[#218E91] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-event-heading"
-          onClick={() => onEditStep('details')}
-          type="button"
-        >
-          {t('events.design.flow.review.edit')}
-        </button>
-      </EventDesignSection>
 
-      <p className="rounded-xl border border-[#E8DCCB] bg-[#FFF9F1] px-4 py-3 text-sm leading-6 text-[#675C50]">
+
+      <p className="rounded-[12px] border border-[#DCEFE9] bg-[#EDF9F4] px-4 py-3 text-sm leading-6 text-[#6C8A86]">
         {t('events.design.flow.review.priceNotice')}
       </p>
     </div>

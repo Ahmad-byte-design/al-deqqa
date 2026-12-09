@@ -1,10 +1,8 @@
 import { useState } from 'react'
-import { ArrowDown, ArrowUp, Check, GripVertical, Music2, Sparkles } from 'lucide-react'
+import { ArrowDown, ArrowUp, GripVertical, Sparkles } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { apiNumber, resolveApiMediaUrl } from '@/shared/api'
+import { apiNumber } from '@/shared/api'
 import type { ApiBand, ApiPerformance } from '@/shared/api'
-import { AppImage } from '@/shared/components/app-image'
-import { EventDesignSection } from './event-design-section'
 import { EventSegmentCustomizeDialog } from './event-segment-customize-dialog'
 import type { PerformanceCustomization } from '../store/event-design-store'
 
@@ -26,19 +24,6 @@ interface EventProgramStepProps {
   onSavePerformanceCustomization?: (performanceId: string, value: PerformanceCustomization) => void
 }
 
-function ChoiceMark({ selected }: { selected: boolean }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={[
-        'flex size-5 shrink-0 items-center justify-center rounded-full border',
-        selected ? 'border-[#229A97] bg-[#229A97] text-white' : 'border-[#CFDBDD] bg-white text-transparent',
-      ].join(' ')}
-    >
-      <Check className="size-3" strokeWidth={2.5} />
-    </span>
-  )
-}
 
 function formatPrice(value: number | null): string {
   if (value === null) return '—'
@@ -47,7 +32,10 @@ function formatPrice(value: number | null): string {
 
 function getTimeLabel(startTime: string, index: number, performances: ApiPerformance[]) {
   if (!startTime || !/^([01]\d|2[0-3]):[0-5]\d$/.test(startTime)) return null
-  const [h, m] = startTime.split(':').map(Number)
+  const [hStr, mStr] = startTime.split(':')
+  const h = Number(hStr)
+  const m = Number(mStr)
+  if (Number.isNaN(h) || Number.isNaN(m)) return null
   const base = h * 60 + m
   const offset = performances.slice(0, index).reduce((sum, p) => sum + (p.durationMinutes ?? 30), 0)
   const total = (base + offset) % (24 * 60)
@@ -61,20 +49,23 @@ export function EventProgramStep({
   performances,
   selectedBandId,
   selectedPerformanceIds,
-  selectedSongIds,
+  selectedSongIds: _selectedSongIds,
   selectedAddonIds,
   addonQuantities,
   performanceCustomizations = {},
   onSelectBand,
   onTogglePerformance,
   onReorderPerformances,
-  onToggleSong,
+  onToggleSong: _onToggleSong,
   onToggleAddon,
   onChangeAddonQuantity,
   onSavePerformanceCustomization,
 }: EventProgramStepProps) {
   const { t } = useTranslation('common')
   const [customizingPerformanceId, setCustomizingPerformanceId] = useState<string | null>(null)
+  void onSelectBand
+  void _selectedSongIds
+  void _onToggleSong
   const selectedBand = bands.find((band) => band.id === selectedBandId)
   const selectedPerformances = selectedPerformanceIds
     .map((id) => performances.find((p) => p.id === id))
@@ -85,73 +76,18 @@ export function EventProgramStep({
     const nextIdx = idx + dir
     if (idx < 0 || nextIdx < 0 || nextIdx >= selectedPerformanceIds.length) return
     const next = [...selectedPerformanceIds]
-    const [item] = next.splice(idx, 1)
+    const item = next[idx]
+    if (!item) return
+    next.splice(idx, 1)
     next.splice(nextIdx, 0, item)
     onReorderPerformances?.(next)
   }
 
   return (
     <div className="flex flex-col gap-6">
-      <EventDesignSection
-        headingId="event-band-heading"
-        helper={t('events.design.flow.program.bandHelper')}
-        number={1}
-        title={t('events.design.flow.program.bandTitle')}
-      >
-        {bands.length > 0 ? (
-          <div className="grid gap-3 md:grid-cols-2">
-            {bands.map((band) => {
-              const selected = band.id === selectedBandId
-              const image = band.media?.find((item) => item.mediaType !== 'video')?.mediaUrl
-              const price = apiNumber(band.basePrice)
-              return (
-                <button
-                  aria-pressed={selected}
-                  className={[
-                    'flex min-h-[112px] w-full items-center gap-4 rounded-[16px] border p-4 text-start transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#229A97]',
-                    selected ? 'border-[#229A97] bg-[#F3FBFA] shadow-[0_8px_20px_rgba(34,154,151,0.08)]' : 'border-[#E3E9EB] bg-white hover:border-[#B9D9D7]',
-                  ].join(' ')}
-                  key={band.id}
-                  onClick={() => onSelectBand(band)}
-                  type="button"
-                >
-                  <AppImage
-                    alt=""
-                    aria-hidden="true"
-                    className="size-[76px] shrink-0 rounded-[14px] bg-[#EEF3F2] object-cover"
-                    height={76}
-                    src={image ? resolveApiMediaUrl(image) : '/images/events/hero/darbuka.png'}
-                    width={76}
-                  />
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-start justify-between gap-3">
-                      <span className="line-clamp-1 text-base font-bold text-[#245563]">{band.name?.trim() || t('events.design.flow.program.bandFallback')}</span>
-                      <ChoiceMark selected={selected} />
-                    </span>
-                    {band.description?.trim() ? <span className="mt-1 block line-clamp-2 text-sm leading-5 text-[#657A80]">{band.description}</span> : null}
-                    {price !== null ? <span className="mt-2 block text-sm font-bold text-[#1C8C86]" dir="ltr">{formatPrice(price)}</span> : null}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-        ) : (
-          <p className="rounded-xl bg-[#F4F7F6] px-4 py-5 text-sm leading-6 text-[#657A80]">{t('events.design.flow.program.noBands')}</p>
-        )}
-      </EventDesignSection>
-
+     
       <section aria-labelledby="event-program-builder-title" className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <h2 className="text-[22px] font-medium leading-[33px] text-[#245563]" id="event-program-builder-title">
-              {t('events.design.flow.program.programTitle')}
-            </h2>
-            <span className="inline-flex items-center gap-1 rounded-[8px] bg-[#DFF1ED] px-2 py-1 text-[14px] leading-[23px] text-[#285967]">
-              <span>{selectedPerformances.length}</span>
-              <span>{t('events.design.flow.program.segments')}</span>
-            </span>
-          </div>
-        </div>
+       
 
         {selectedPerformances.length > 0 ? (
           <div className="flex flex-col gap-4">
@@ -195,8 +131,8 @@ export function EventProgramStep({
                     </div>
                   </div>
 
-                  <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex min-w-0 flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">
+                  <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between" >
+                    <div className="flex min-w-0   flex-col gap-3 sm:flex-row sm:items-center sm:justify-end" dir='ltr'>
                       <div className="order-2 min-w-0 text-right sm:order-1">
                         <p className="text-[14px] leading-[23px] text-[#33867F]">{t('events.design.flow.program.liveShow')}</p>
                         <h3 className="mt-1 text-[25px] font-medium leading-[38px] text-[#285967]">{performance.name}</h3>
@@ -242,140 +178,9 @@ export function EventProgramStep({
             {t('events.design.flow.program.noPerformancesSelected')}
           </div>
         )}
-
-        <div className="rounded-[24px] border border-[#E8E3DD] bg-white p-5 shadow-[0_5px_20px_rgba(40,89,103,0.016)]">
-          <h3 className="text-right text-base font-medium text-[#245563]">{t('events.design.flow.program.addSegmentTitle')}</h3>
-          {performances.length > 0 ? (
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {performances.map((performance) => {
-                const selected = selectedPerformanceIds.includes(performance.id)
-                const price = apiNumber(performance.estimatedPrice)
-                return (
-                  <button
-                    aria-pressed={selected}
-                    className={[
-                      'flex min-h-[72px] items-center justify-between gap-4 rounded-[14px] border px-4 py-3 text-start transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#229A97]',
-                      selected ? 'border-[#229A97] bg-[#F3FBFA]' : 'border-[#E3E9EB] bg-white hover:border-[#B9D9D7]',
-                    ].join(' ')}
-                    key={performance.id}
-                    onClick={() => onTogglePerformance(performance.id)}
-                    type="button"
-                  >
-                    <span className="flex min-w-0 items-center gap-3">
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#E8F4F2] text-[#245563]">
-                        <Music2 aria-hidden="true" className="size-5" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block line-clamp-1 font-bold text-[#245563]">{performance.name}</span>
-                        {performance.style?.name ? <span className="mt-1 block line-clamp-1 text-xs text-[#657A80]">{performance.style.name}</span> : null}
-                      </span>
-                    </span>
-                    <span className="flex shrink-0 flex-col items-end gap-1">
-                      <ChoiceMark selected={selected} />
-                      {price !== null ? <span className="text-xs text-[#657A80]" dir="ltr">{formatPrice(price)}</span> : null}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-          ) : (
-            <p className="mt-4 rounded-xl bg-[#F4F7F6] px-4 py-5 text-sm leading-6 text-[#657A80]">{t('events.design.flow.program.noPerformances')}</p>
-          )}
-        </div>
+ 
       </section>
-
-      {selectedBand ? (
-        <>
-          <EventDesignSection
-            headingId="event-songs-heading"
-            helper={t('events.design.flow.program.songsHelper')}
-            number={3}
-            title={t('events.design.flow.program.songsTitle')}
-          >
-            {selectedBand.songs?.length ? (
-              <div className="grid gap-2 sm:grid-cols-2">
-                {selectedBand.songs.map((song) => {
-                  const selected = selectedSongIds.includes(song.id)
-                  return (
-                    <button
-                      aria-pressed={selected}
-                      className={[
-                        'flex min-h-12 items-center justify-between gap-3 rounded-[14px] border px-4 py-3 text-start transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#229A97]',
-                        selected ? 'border-[#229A97] bg-[#F3FBFA]' : 'border-[#E3E9EB] bg-white hover:border-[#B9D9D7]',
-                      ].join(' ')}
-                      key={song.id}
-                      onClick={() => onToggleSong(song.id)}
-                      type="button"
-                    >
-                      <span className="flex min-w-0 items-center gap-3">
-                        <Music2 aria-hidden="true" className="size-4 shrink-0 text-[#245563]" />
-                        <span className="line-clamp-1 text-sm font-medium text-[#245563]">{song.title}</span>
-                      </span>
-                      <ChoiceMark selected={selected} />
-                    </button>
-                  )
-                })}
-              </div>
-            ) : (
-              <p className="text-sm leading-6 text-[#657A80]">{t('events.design.flow.program.noSongs')}</p>
-            )}
-          </EventDesignSection>
-
-          <EventDesignSection
-            headingId="event-addons-heading"
-            helper={t('events.design.flow.program.addonsHelper')}
-            number={4}
-            title={t('events.design.flow.program.addonsTitle')}
-          >
-            {selectedBand.addons?.length ? (
-              <div className="grid gap-2 sm:grid-cols-2">
-                {selectedBand.addons
-                  .filter((addon) => addon.isActive !== false)
-                  .map((addon) => {
-                    const selected = selectedAddonIds.includes(addon.id)
-                    const price = apiNumber(addon.price)
-                    return (
-                      <div
-                        className={[
-                          'flex min-h-12 items-center justify-between gap-3 rounded-[14px] border px-4 py-3 transition-colors',
-                          selected ? 'border-[#229A97] bg-[#F3FBFA]' : 'border-[#E3E9EB] bg-white',
-                        ].join(' ')}
-                        key={addon.id}
-                      >
-                        <button
-                          aria-pressed={selected}
-                          className="flex min-w-0 flex-1 items-center gap-3 text-start focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#229A97]"
-                          onClick={() => onToggleAddon(addon.id)}
-                          type="button"
-                        >
-                          <ChoiceMark selected={selected} />
-                          <span className="min-w-0">
-                            <span className="block line-clamp-1 text-sm font-medium text-[#245563]">{addon.name}</span>
-                            {price !== null ? <span className="mt-0.5 block text-xs text-[#657A80]" dir="ltr">{formatPrice(price)}</span> : null}
-                          </span>
-                        </button>
-                        {selected ? (
-                          <label className="flex shrink-0 items-center gap-2 text-xs text-[#657A80]">
-                            <span>{t('events.design.flow.program.qty')}</span>
-                            <input
-                              className="h-9 w-16 rounded-lg border border-[#D7E3E2] bg-white px-2 text-center text-sm text-[#245563] outline-none focus:border-[#229A97]"
-                              min={1}
-                              onChange={(e) => onChangeAddonQuantity(addon.id, Math.max(1, Number.parseInt(e.target.value, 10) || 1))}
-                              type="number"
-                              value={addonQuantities[addon.id] ?? 1}
-                            />
-                          </label>
-                        ) : null}
-                      </div>
-                    )
-                  })}
-              </div>
-            ) : (
-              <p className="text-sm leading-6 text-[#657A80]">{t('events.design.flow.program.noAddons')}</p>
-            )}
-          </EventDesignSection>
-        </>
-      ) : null}
+ 
 
       <EventSegmentCustomizeDialog
         open={customizingPerformanceId !== null}

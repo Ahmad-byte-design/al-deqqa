@@ -16,6 +16,7 @@ import {
 } from '@/shared/lib/booking'
 import type { Reservation, ReservationStatus } from '../data/reservations-content'
 import { reservations as fallbackReservations } from '../data/reservations-content'
+import { readLocalReservations } from '../data/local-reservations'
 
 export function mapBookingStatus(status: ApiBookingStatus): ReservationStatus {
   switch (status) {
@@ -95,17 +96,26 @@ export async function fetchReservations(
   query: ApiBookingListQuery = {},
   signal?: AbortSignal,
 ): Promise<Reservation[]> {
-  const [bookings, bands] = await Promise.all([
-    fetchMyBookings(query, signal),
-    fetchBands(signal).catch((error: unknown) => {
-      if (signal?.aborted) throw error
-      return [] as ApiBand[]
-    }),
-  ])
+  const local = readLocalReservations()
+  try {
+    const [bookings, bands] = await Promise.all([
+      fetchMyBookings(query, signal),
+      fetchBands(signal).catch((error: unknown) => {
+        if (signal?.aborted) throw error
+        return [] as ApiBand[]
+      }),
+    ])
 
-  const bandsById = new Map(bands.map((band) => [band.id, band]))
+    const bandsById = new Map(bands.map((band) => [band.id, band]))
 
-  return bookings.items.map((booking, index) =>
-    mapBookingToReservation(booking, index, bandsById),
-  )
+    const remote = bookings.items.map((booking, index) =>
+      mapBookingToReservation(booking, index, bandsById),
+    )
+    const remoteIds = new Set(remote.map((r) => r.id))
+    return [...local.filter((r) => !remoteIds.has(r.id)), ...remote]
+  } catch (error: unknown) {
+    if (signal?.aborted) throw error
+    if (local.length) return local
+    throw error
+  }
 }

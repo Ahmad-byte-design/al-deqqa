@@ -1,4 +1,4 @@
-import { CalendarDays, Check, ClipboardCheck, Music2 } from 'lucide-react'
+import { Check, ClipboardCheck, Music2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { EVENT_DESIGN_STEPS } from '../data/event-design-content'
 import type { EventDesignStepId } from '../types/event-design.types'
@@ -11,7 +11,6 @@ interface EventDesignStepperProps {
 const STEP_ICONS = {
   preferences: Check,
   program: Music2,
-  details: CalendarDays,
   review: ClipboardCheck,
 } as const
 
@@ -42,7 +41,7 @@ export function EventDesignStepper({
                 isCompleted
                   ? 'border-[#1AA7A1] bg-[#1AA7A1] text-white'
                   : isCurrent
-                    ? 'border-[#D8E0E2] bg-white text-[#1AA7A1] shadow-[0_0_0_6px_rgba(26,167,161,0.1)]'
+                    ? 'border-[#FFFFFF] bg-[#1AA7A1] text-white shadow-[0_0_0_6px_rgba(26,167,161,0.1)]'
                     : 'border-[#818080] bg-[#F8FAFA] text-[#818080]',
               ].join(' ')}
             >
@@ -81,7 +80,7 @@ export function EventDesignStepper({
 
                 {index < EVENT_DESIGN_STEPS.length - 1 ? (
                   <div className="mt-[21px] flex min-w-[12px] flex-1 items-center px-3 sm:px-6" aria-hidden="true">
-                    <span className="relative block h-px w-full bg-[#AEAEAE]">
+                    <span className="relative block h-px w-full bg-[#D8E0E2]">
                       <span
                         className={[
                           'absolute inset-y-0 right-0 block h-[2px] -translate-y-px bg-[#1AA7A1]',

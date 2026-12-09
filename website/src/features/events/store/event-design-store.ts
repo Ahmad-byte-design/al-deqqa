@@ -16,8 +16,8 @@ export interface PerformanceCustomization {
 export interface EventDesignDraft {
   currentStep: EventDesignStepId
   occasionId: string
-  styleIds: string[]
-  regionalStyleIds: string[]
+  selectedTypeIds: string[]
+  selectedThemeIds: string[]
   selectedBandId: string
   selectedPerformanceIds: string[]
   selectedSongIds: string[]
@@ -44,8 +44,8 @@ interface EventDesignStore extends EventDesignDraft {
 export const initialEventDesignDraft: EventDesignDraft = {
   currentStep: 'preferences',
   occasionId: '',
-  styleIds: [],
-  regionalStyleIds: [],
+  selectedTypeIds: [],
+  selectedThemeIds: [],
   selectedBandId: '',
   selectedPerformanceIds: [],
   selectedSongIds: [],
