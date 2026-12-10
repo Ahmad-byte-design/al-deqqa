@@ -32,6 +32,7 @@ import { useBandCustomizeData } from '../hooks/use-band-customize-data'
 import { useBandDetailResult } from '../hooks/use-band-detail'
 import { useCreateBookingMutation } from '../hooks/use-create-booking-mutation'
 import { useBookingDraftStore } from '../store/booking-draft-store'
+import { addLocalReservation } from '@/features/reservations/data/local-reservations'
 
 const TIME_TO_24H: Record<string, string> = {
   '4pm': '16:00',
@@ -148,6 +149,27 @@ export function BandOccasionPage() {
         })()
       : null
 
+    const reservationPayload = {
+      bandNameKey: detail.nameKey,
+      bandName: localizedBackendText(i18n.language, t(detail.nameKey), detail.name),
+      dateKey: 'reservations.dates.tueFeb17',
+      date: selectedDateIso ?? DATE_TO_ISO[dateId] ?? '2027-02-15',
+      payable: false,
+      image: {
+        altKey: detail.gallery.main.altKey,
+        alt: localizedBackendText(i18n.language, t(detail.gallery.main.altKey), detail.gallery.main.alt),
+        height: detail.gallery.main.height,
+        src: detail.gallery.main.src,
+        width: detail.gallery.main.width,
+      },
+      locationKey: 'reservations.locations.rifDimashq',
+      location: venueAddress || address,
+      price: detail.price ?? 0,
+      status: 'processing' as const,
+      timeKey: 'reservations.times.730pm',
+      time: slotTime ?? TIME_TO_24H[timeId] ?? '20:00',
+    }
+
     try {
       const booking = await createBooking.mutateAsync({
         bookingType: 'custom',
@@ -167,11 +189,30 @@ export function BandOccasionPage() {
 
       sessionStorage.setItem(`lastBookingId:${detail.id}`, booking.id)
       sessionStorage.setItem('lastBookingId', booking.id)
+      addLocalReservation({
+        ...reservationPayload,
+        id: booking.id,
+        reference: `#${booking.id.slice(-6).toUpperCase()}`,
+      })
       setCreatedBookingId(booking.id)
       draft.reset()
       setPhoneModalOpen(true)
     } catch (error: unknown) {
-      setSubmitError(isApiError(error) ? error.message : t('errors.generic'))
+      if (!isApiError(error) || error.status === undefined || error.status >= 500) {
+        const mockBookingId = `mock-${Date.now()}`
+        sessionStorage.setItem(`lastBookingId:${detail.id}`, mockBookingId)
+        sessionStorage.setItem('lastBookingId', mockBookingId)
+        addLocalReservation({
+          ...reservationPayload,
+          id: mockBookingId,
+          reference: `#${mockBookingId.slice(-6).toUpperCase()}`,
+        })
+        setCreatedBookingId(mockBookingId)
+        draft.reset()
+        setPhoneModalOpen(true)
+        return
+      }
+      setSubmitError(error.message)
     }
   }
 

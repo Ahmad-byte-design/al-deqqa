@@ -111,8 +111,23 @@ export async function fetchReservations(
     const remote = bookings.items.map((booking, index) =>
       mapBookingToReservation(booking, index, bandsById),
     )
-    const remoteIds = new Set(remote.map((r) => r.id))
-    return [...local.filter((r) => !remoteIds.has(r.id)), ...remote]
+    const localById = new Map(local.map((reservation) => [reservation.id, reservation]))
+    const mergedRemote = remote.map((reservation) => {
+      const snapshot = localById.get(reservation.id)
+      if (!snapshot?.custom) return reservation
+
+      return {
+        ...reservation,
+        bandNameKey: 'reservations.bands.custom',
+        bandName: undefined,
+        custom: true,
+        design: snapshot.design,
+        deposit: reservation.deposit ?? snapshot.deposit,
+        price: reservation.price > 0 ? reservation.price : snapshot.price,
+      }
+    })
+    const remoteIds = new Set(mergedRemote.map((r) => r.id))
+    return [...local.filter((r) => !remoteIds.has(r.id)), ...mergedRemote]
   } catch (error: unknown) {
     if (signal?.aborted) throw error
     if (local.length) return local
