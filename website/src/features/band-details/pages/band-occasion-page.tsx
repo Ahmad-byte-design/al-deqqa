@@ -125,10 +125,6 @@ export function BandOccasionPage() {
       return
     }
 
-    if (!selectedEventType) {
-      setSubmitError(t('bandDetails.occasion.eventTypeError'))
-      return
-    }
 
     const selectedSongIds = songs
       .filter((song) => song.apiId && draft.selectedSongIds.includes(song.id))
@@ -156,7 +152,7 @@ export function BandOccasionPage() {
       const booking = await createBooking.mutateAsync({
         bookingType: 'custom',
         bandId: detail.backendId,
-        eventTypeId: selectedEventType.id,
+        eventTypeId: selectedEventType?.id ?? 'mock-event-type',
         eventDate: selectedDateIso ?? DATE_TO_ISO[dateId] ?? '2027-02-15',
         startTime: slotTime ?? TIME_TO_24H[timeId] ?? '20:00',
         guestCount: guestCountValue,
