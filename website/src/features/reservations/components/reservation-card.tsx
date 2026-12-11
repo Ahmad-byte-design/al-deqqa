@@ -6,6 +6,7 @@ import { formatBookingDate } from '@/shared/lib/booking'
 import {
   getReservationDeposit,
   type Reservation,
+  type ReservationDesignValue,
   type ReservationStatus,
 } from '../data/reservations-content'
 
@@ -54,10 +55,24 @@ export function ReservationCard({
   reservation,
 }: ReservationCardProps) {
   const { i18n, t } = useTranslation('common')
-  const [detailsOpen, setDetailsOpen] = useState(false)
+  const [detailsOpen, setDetailsOpen] = useState(
+    Boolean(reservation.design?.length),
+  )
   const locale = i18n.language?.toLowerCase().startsWith('ar')
     ? 'ar-EG'
     : 'en-US'
+
+  const formatDesignValues = (values: ReservationDesignValue[]) =>
+    values
+      .map((value) =>
+        value.labelKey
+          ? t(value.labelKey, {
+              defaultValue: value.label ?? value.labelKey,
+            })
+          : value.label,
+      )
+      .filter((value): value is string => Boolean(value))
+      .join('، ')
 
   const { status } = reservation
   const { deposit, remaining } = getReservationDeposit(
@@ -208,23 +223,56 @@ export function ReservationCard({
         </div>
 
         {detailsOpen ? (
-          <dl
-            className="grid gap-3 rounded-[12px] bg-[#F6FAF9] p-4 text-[12px] sm:grid-cols-3"
-            id={detailsId}
-          >
-            <div className="flex flex-col gap-1">
-              <dt className="text-[#84999E]">{t('reservations.details.reference')}</dt>
-              <dd className="font-bold text-[#173F49]">{reservation.reference}</dd>
-            </div>
-            <div className="flex flex-col gap-1">
-              <dt className="text-[#84999E]">{t('reservations.details.deposit')}</dt>
-              <dd className="font-bold text-[#173F49]">{formatPrice(deposit)}</dd>
-            </div>
-            <div className="flex flex-col gap-1">
-              <dt className="text-[#84999E]">{t('reservations.details.remaining')}</dt>
-              <dd className="font-bold text-[#173F49]">{formatPrice(remaining)}</dd>
-            </div>
-          </dl>
+          <div className="flex flex-col gap-3" id={detailsId}>
+            <dl className="grid gap-3 rounded-[12px] bg-[#F6FAF9] p-4 text-[12px] sm:grid-cols-3">
+              <div className="flex flex-col gap-1">
+                <dt className="text-[#84999E]">{t('reservations.details.reference')}</dt>
+                <dd className="font-bold text-[#173F49]">{reservation.reference}</dd>
+              </div>
+              <div className="flex flex-col gap-1">
+                <dt className="text-[#84999E]">{t('reservations.details.deposit')}</dt>
+                <dd className="font-bold text-[#173F49]">{formatPrice(deposit)}</dd>
+              </div>
+              <div className="flex flex-col gap-1">
+                <dt className="text-[#84999E]">{t('reservations.details.remaining')}</dt>
+                <dd className="font-bold text-[#173F49]">{formatPrice(remaining)}</dd>
+              </div>
+            </dl>
+
+            {reservation.design?.length ? (
+              <section
+                aria-labelledby={`${detailsId}-design`}
+                className="rounded-[12px] border border-[#DCEAE7] bg-[#FBFEFD] p-4 text-[12px]"
+              >
+                <h3
+                  className="mb-3 text-[14px] font-bold text-[#173F49]"
+                  id={`${detailsId}-design`}
+                >
+                  {t('reservations.details.designTitle')}
+                </h3>
+                <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+                  {reservation.design.map((row, index) => {
+                    const value = formatDesignValues(row.values)
+                    if (!value) return null
+
+                    return (
+                      <div
+                        className="flex flex-col gap-1 border-b border-[#EDF3F1] pb-2 last:border-b-0"
+                        key={`${row.labelKey}-${index}`}
+                      >
+                        <dt className="text-[#84999E]">
+                          {t(row.labelKey, row.labelParams)}
+                        </dt>
+                        <dd className="font-bold leading-6 text-[#173F49]">
+                          {value}
+                        </dd>
+                      </div>
+                    )
+                  })}
+                </dl>
+              </section>
+            ) : null}
+          </div>
         ) : null}
 
         {actionNotice ? (

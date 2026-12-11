@@ -846,14 +846,17 @@
       "close": "Close booking details",
       "reference": "Booking reference",
       "deposit": "Deposit",
-      "remaining": "Remaining"
+      "remaining": "Remaining",
+      "designTitle": "Design details",
+      "venueArea": "Area"
     },
     "priceLabel": "Total price",
     "bands": {
       "leiali": "Leiali Al-Sham",
       "latino": "Latino Rhythm Band",
       "dan": "Dan Band",
-      "nagham": "Nagham Band"
+      "nagham": "Nagham Band",
+      "custom": "Custom band"
     },
     "locations": {
       "rifDimashq": "Rif Dimashq",

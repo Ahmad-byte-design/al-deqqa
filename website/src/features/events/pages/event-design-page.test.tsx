@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -13,6 +13,7 @@ import {
   fetchThemes,
 } from '@/shared/api'
 import type { ApiBand, ApiBooking, ApiPerformance } from '@/shared/api'
+import type { Reservation } from '@/features/reservations/data/reservations-content'
 import { i18n } from '@/shared/lib/i18n'
 import { EventDesignPage } from './event-design-page'
 import { EventDesignSuccessPage } from './event-design-success-page'
@@ -66,16 +67,27 @@ function renderPage() {
             element={<EventDesignSuccessPage />}
             path="/events/new/success"
           />
+          <Route element={<div>تسجيل الدخول</div>} path="/auth/login" />
         </Routes>
       </MemoryRouter>
     </QueryClientProvider>,
   )
 }
 
+async function reachReview(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByRole('button', { name: 'زواج' }))
+  await user.click(screen.getByRole('button', { name: 'عربي وشرق أوسطي' }))
+  await user.click(screen.getByRole('button', { name: 'شامي' }))
+  await user.click(screen.getByRole('button', { name: 'يلا نصمم برنامجك' }))
+  await user.click(screen.getByRole('button', { name: 'متابعة' }))
+  await screen.findByRole('heading', { name: 'تأكيد الحجز' })
+}
+
 describe('EventDesignPage', () => {
   beforeEach(async () => {
     await i18n.changeLanguage('ar')
     useEventDesignStore.getState().reset()
+    window.localStorage.clear()
     useAuthStore.setState({ accessToken: 'test-access-token' })
     vi.clearAllMocks()
     vi.mocked(fetchBands).mockResolvedValue([band])
@@ -91,44 +103,78 @@ describe('EventDesignPage', () => {
     } as ApiBooking)
   })
 
-  it('completes the flow, preserves selections, and submits the supported booking fields', async () => {
+  it('completes the custom event flow and saves the full design snapshot', async () => {
     const user = userEvent.setup()
     renderPage()
 
     await user.click(screen.getByRole('button', { name: 'زواج' }))
-    await user.click(
-      screen.getByRole('button', { name: 'عربي وشرق أوسطي' }),
-    )
+    await user.click(screen.getByRole('button', { name: 'عربي وشرق أوسطي' }))
+    await user.click(screen.getByRole('button', { name: 'شامي' }))
     await user.click(screen.getByRole('button', { name: 'يلا نصمم برنامجك' }))
 
-    await user.click(screen.getByRole('button', { name: /فرقة الشام/ }))
-    await user.click(screen.getByRole('button', { name: /زفة شامية/ }))
-    await user.click(screen.getByRole('button', { name: /يا شام/ }))
-    await user.click(screen.getByRole('button', { name: /إضاءة مسرح/ }))
+    expect(
+      await screen.findByRole('heading', { name: 'زفة شامية' }),
+    ).toBeInTheDocument()
+
     await user.click(screen.getByRole('button', { name: 'متابعة' }))
 
     expect(
       await screen.findByRole('heading', { name: 'تأكيد الحجز' }),
     ).toBeInTheDocument()
     expect(screen.getAllByText('زفة شامية')).not.toHaveLength(0)
-    expect(screen.getByText(/إضاءة مسرح/)).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'تأكيد الحجز' }))
 
-    // Phone confirmation modal (post-wizard)
-    const phoneHeading = await screen.findByText('خلينا نبقى على تواصل!').catch(() => null)
-    if (phoneHeading) {
-      expect(screen.getByText('رقم الجوال')).toBeInTheDocument()
-      const phoneInput = screen.getByLabelText('رقم الجوال')
-      await user.clear(phoneInput)
-      await user.type(phoneInput, '944000000')
-      const dialog = screen.getByRole('dialog')
-      const modalConfirm = Array.from(dialog.querySelectorAll('button')).find(
-        (btn) => btn.textContent?.trim() === 'تأكيد الحجز',
-      )
-      if (modalConfirm) await user.click(modalConfirm)
-    }
-  }, 10_000)
+    expect(
+      await screen.findByText('خلينا نبقى على تواصل!'),
+    ).toBeInTheDocument()
+    const phoneInput = screen.getByLabelText('رقم الجوال')
+    await user.clear(phoneInput)
+    await user.type(phoneInput, '944000000')
+    await user.click(
+      within(screen.getByRole('dialog')).getByRole('button', {
+        name: 'تأكيد الحجز',
+      }),
+    )
+
+    expect(
+      await screen.findByRole('heading', { name: 'تم إرسال طلبك بنجاح!' }),
+    ).toBeInTheDocument()
+
+    const saved = JSON.parse(
+      window.localStorage.getItem('local_reservations_v1') ?? '[]',
+    ) as Reservation[]
+    expect(saved).toHaveLength(1)
+    expect(saved[0]).toMatchObject({
+      bandNameKey: 'reservations.bands.custom',
+      custom: true,
+      status: 'processing',
+    })
+    expect(saved[0]?.price).toBeGreaterThan(0)
+
+    const labelKeys = saved[0]?.design?.map((row) => row.labelKey) ?? []
+    expect(labelKeys).toContain('events.design.flow.summary.occasion')
+    expect(labelKeys).toContain('events.design.sections.style.title')
+    expect(labelKeys).toContain('events.design.sections.regional.title')
+    expect(labelKeys).toContain('events.design.flow.summary.performances')
+    expect(labelKeys).toContain('events.design.flow.summary.schedule')
+    expect(labelKeys).toContain('events.design.flow.details.venueType')
+    expect(labelKeys).toContain('events.design.flow.details.venueAddress')
+  }, 15_000)
+
+  it('sends unauthenticated visitors to login at the review step', async () => {
+    useAuthStore.setState({ accessToken: null })
+    const user = userEvent.setup()
+    renderPage()
+
+    await reachReview(user)
+
+    await user.click(screen.getByRole('button', { name: 'تأكيد الحجز' }))
+
+    expect(await screen.findByText('تسجيل الدخول')).toBeInTheDocument()
+    expect(createBooking).not.toHaveBeenCalled()
+    expect(window.localStorage.getItem('local_reservations_v1')).toBeNull()
+  }, 15_000)
 
   it('requires an event type selection before advancing', async () => {
     const user = userEvent.setup()

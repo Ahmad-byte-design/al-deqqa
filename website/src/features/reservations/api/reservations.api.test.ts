@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ApiBand, ApiBooking } from '@/shared/api'
 import { fetchBands, fetchMyBookings } from '@/shared/api'
+import { readLocalReservations } from '../data/local-reservations'
+import type { Reservation } from '../data/reservations-content'
 import {
   fetchReservations,
   mapBookingStatus,
@@ -16,8 +18,13 @@ vi.mock('@/shared/api', async (importOriginal) => {
   }
 })
 
+vi.mock('../data/local-reservations', () => ({
+  readLocalReservations: vi.fn(),
+}))
+
 const mockedFetchMyBookings = vi.mocked(fetchMyBookings)
 const mockedFetchBands = vi.mocked(fetchBands)
+const mockedReadLocalReservations = vi.mocked(readLocalReservations)
 
 const BAND_ID = 'cc05dfc3-5a86-44fe-99af-6ead4dcadb82'
 const BOOKING_ID = '6f0e9d8c-7b6a-4594-8321-0fedcba98765'
@@ -115,6 +122,7 @@ describe('mapBookingToReservation', () => {
 describe('fetchReservations', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    mockedReadLocalReservations.mockReturnValue([])
   })
 
   it('joins bookings with their band and preserves order', async () => {
@@ -148,5 +156,52 @@ describe('fetchReservations', () => {
     expect(reservations).toHaveLength(1)
     expect(reservations[0]?.id).toBe(BOOKING_ID)
     expect(reservations[0]?.image.src).toMatch(/^\/images\//)
+  })
+
+  it('keeps the custom design snapshot when a remote booking has a local copy', async () => {
+    mockedFetchMyBookings.mockResolvedValue({
+      items: [booking],
+      total: 1,
+      page: 1,
+      limit: 100,
+    })
+    mockedFetchBands.mockResolvedValue([band])
+
+    const design = [
+      {
+        labelKey: 'events.design.sections.style.title',
+        values: [{ labelKey: 'packages.filters.type.arabicMiddleEast' }],
+      },
+    ]
+    const localSnapshot: Reservation = {
+      id: BOOKING_ID,
+      bandNameKey: 'reservations.bands.custom',
+      custom: true,
+      status: 'processing',
+      locationKey: 'reservations.locations.rifDimashq',
+      timeKey: 'reservations.times.730pm',
+      dateKey: 'reservations.dates.tueFeb17',
+      price: 1000,
+      reference: '#LOCAL',
+      design,
+      image: {
+        src: '/images/home/bands/leiali-al-sham.png',
+        altKey: 'reservations.images.leiali',
+        width: 1672,
+        height: 941,
+      },
+    }
+    mockedReadLocalReservations.mockReturnValue([localSnapshot])
+
+    const reservations = await fetchReservations()
+
+    expect(reservations).toHaveLength(1)
+    expect(reservations[0]).toMatchObject({
+      id: BOOKING_ID,
+      bandNameKey: 'reservations.bands.custom',
+      custom: true,
+      design,
+    })
+    expect(reservations[0]?.bandName).toBeUndefined()
   })
 })

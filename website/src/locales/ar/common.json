@@ -848,14 +848,17 @@
       "close": "إغلاق تفاصيل الحجز",
       "reference": "رقم الحجز",
       "deposit": "العربون",
-      "remaining": "المتبقي"
+      "remaining": "المتبقي",
+      "designTitle": "تفاصيل التصميم",
+      "venueArea": "المنطقة"
     },
     "priceLabel": "السعر الإجمالي",
     "bands": {
       "leiali": "فرقة ليالي الشام",
       "latino": "فرقة إيقاع لاتينو",
       "dan": "فرق دان",
-      "nagham": "فرقة نغم"
+      "nagham": "فرقة نغم",
+      "custom": "فرقة مخصصة"
     },
     "locations": {
       "rifDimashq": "ريف دمشق",

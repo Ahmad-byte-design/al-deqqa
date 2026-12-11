@@ -29,6 +29,9 @@ export interface EventDesignDraft {
   startTime: string
   venueType: 'indoor' | 'outdoor'
   venueAddress: string
+  venueArea: string
+  outdoorPlace: string
+  permitChoice: 'hasPermit' | 'needHelp' | ''
   guestCount: string
   durationMinutes: string
   specialRequest: string
@@ -55,8 +58,11 @@ export const initialEventDesignDraft: EventDesignDraft = {
   scheduleUnknown: true,
   eventDate: '',
   startTime: '',
-  venueType: 'indoor',
+  venueType: 'outdoor',
   venueAddress: '',
+  venueArea: '',
+  outdoorPlace: '',
+  permitChoice: '',
   guestCount: '',
   durationMinutes: '120',
   specialRequest: '',

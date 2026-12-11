@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CalendarDays, Clock3, Home, MapPin, ShieldCheck, Sun, Truck } from 'lucide-react'
 import { Reveal } from '@/shared/components/motion'
@@ -13,20 +13,65 @@ import {
   occasionOutdoorPlaces,
   occasionPlaceTypes,
   occasionTimeOptions,
-  type OccasionOutdoorPlaceId,
-  type OccasionPlaceType,
 } from '@/features/band-details/data/occasion-content'
+import { useEventDesignStore } from '../store/event-design-store'
+
+const TIME_TO_24H: Record<string, string> = {
+  '4pm': '16:00',
+  '5pm': '17:00',
+  '7pm': '19:00',
+  '8pm': '20:00',
+}
+
+const DATE_TO_ISO: Record<string, string> = {
+  feb15: '2027-02-15',
+  feb16: '2027-02-16',
+  feb17: '2027-02-17',
+}
 
 export function EventOccasionStep() {
   const { i18n, t } = useTranslation('common')
   const locale = i18n.language === 'ar' ? 'ar-EG' : 'en-US'
-  const [timeId, setTimeId] = useState(OCCASION_DEFAULT_TIME_ID)
+  const draft = useEventDesignStore()
+  const updateDraft = useEventDesignStore((state) => state.updateDraft)
   const [dayId, setDayId] = useState(OCCASION_DEFAULT_DAY_ID)
-  const [dateId, setDateId] = useState(OCCASION_DEFAULT_DATE_ID)
-  const [placeType, setPlaceType] = useState<OccasionPlaceType>(OCCASION_DEFAULT_PLACE_TYPE)
-  const [outdoorPlace, setOutdoorPlace] = useState<OccasionOutdoorPlaceId>(OCCASION_DEFAULT_OUTDOOR_PLACE)
-  const [address, setAddress] = useState(t('bandDetails.occasion.defaults.address'))
-  const [area, setArea] = useState(t('bandDetails.occasion.defaults.area'))
+
+  const timeId =
+    occasionTimeOptions.find((option) => TIME_TO_24H[option.id] === draft.startTime)?.id ??
+    OCCASION_DEFAULT_TIME_ID
+  const dateId =
+    occasionDateOptions.find((option) => DATE_TO_ISO[option.id] === draft.eventDate)?.id ??
+    OCCASION_DEFAULT_DATE_ID
+  const placeType = draft.venueType
+  const outdoorPlace = draft.outdoorPlace || OCCASION_DEFAULT_OUTDOOR_PLACE
+  const address = draft.venueAddress
+  const area = draft.venueArea
+
+  useEffect(() => {
+    const patch: Parameters<typeof updateDraft>[0] = {}
+
+    if (!draft.startTime) patch.startTime = TIME_TO_24H[OCCASION_DEFAULT_TIME_ID]
+    if (!draft.eventDate) patch.eventDate = DATE_TO_ISO[OCCASION_DEFAULT_DATE_ID]
+    if (!draft.venueType) patch.venueType = OCCASION_DEFAULT_PLACE_TYPE
+    if (!draft.venueAddress) {
+      patch.venueAddress = t('bandDetails.occasion.defaults.address')
+    }
+    if (!draft.venueArea) patch.venueArea = t('bandDetails.occasion.defaults.area')
+    if (!draft.outdoorPlace) {
+      patch.outdoorPlace = OCCASION_DEFAULT_OUTDOOR_PLACE
+    }
+
+    if (Object.keys(patch).length) updateDraft(patch)
+  }, [
+    draft.eventDate,
+    draft.outdoorPlace,
+    draft.startTime,
+    draft.venueAddress,
+    draft.venueArea,
+    draft.venueType,
+    t,
+    updateDraft,
+  ])
 
   const formatPrice = (value: number) => `$${new Intl.NumberFormat(locale).format(value)}`
 
@@ -69,7 +114,11 @@ export function EventOccasionStep() {
                 <select
                   aria-label={t('bandDetails.occasion.schedule.time')}
                   className="h-11 w-full appearance-none rounded-[10px] border border-[#E3EAEC] bg-[#FCFDFD] px-4 pe-10 text-[13px] text-[#244B59] outline-none focus:border-[#2AB4AA]"
-                  onChange={(e) => setTimeId(e.target.value)}
+                  onChange={(e) =>
+                    updateDraft({
+                      startTime: TIME_TO_24H[e.target.value] ?? '20:00',
+                    })
+                  }
                   value={timeId}
                 >
                   {occasionTimeOptions.map((option) => (
@@ -109,7 +158,11 @@ export function EventOccasionStep() {
                 <select
                   aria-label={t('bandDetails.occasion.schedule.date')}
                   className="h-11 w-full appearance-none rounded-[10px] border border-[#E3EAEC] bg-[#FCFDFD] px-4 pe-10 text-[13px] text-[#244B59] outline-none focus:border-[#2AB4AA]"
-                  onChange={(e) => setDateId(e.target.value)}
+                  onChange={(e) =>
+                    updateDraft({
+                      eventDate: DATE_TO_ISO[e.target.value] ?? '2027-02-15',
+                    })
+                  }
                   value={dateId}
                 >
                   {occasionDateOptions.map((option) => (
@@ -151,7 +204,9 @@ export function EventOccasionStep() {
                 <input
                   aria-label={t('bandDetails.occasion.place.address')}
                   className="h-11 w-full rounded-[10px] border border-[#DFE7E9] bg-white px-4 text-[13px] text-[#3C5964] outline-none focus:border-[#2AB4AA]"
-                  onChange={(e) => setAddress(e.target.value)}
+                  onChange={(e) =>
+                    updateDraft({ venueAddress: e.target.value })
+                  }
                   value={address}
                 />
               </label>
@@ -162,7 +217,7 @@ export function EventOccasionStep() {
                 <input
                   aria-label={t('bandDetails.occasion.place.area')}
                   className="h-11 w-full rounded-[10px] border border-[#DFE7E9] bg-white px-4 text-[13px] text-[#3C5964] outline-none focus:border-[#2AB4AA]"
-                  onChange={(e) => setArea(e.target.value)}
+                  onChange={(e) => updateDraft({ venueArea: e.target.value })}
                   value={area}
                 />
               </label>
@@ -234,7 +289,9 @@ export function EventOccasionStep() {
                     checked={selected}
                     className="sr-only"
                     name="placeType"
-                    onChange={() => setPlaceType(type.id)}
+                    onChange={() =>
+                      updateDraft({ venueType: type.id })
+                    }
                     type="radio"
                     value={type.id}
                   />
@@ -271,7 +328,9 @@ export function EventOccasionStep() {
                           checked={selected}
                           className="sr-only"
                           name="outdoorPlace"
-                          onChange={() => setOutdoorPlace(place.id)}
+                          onChange={() =>
+                            updateDraft({ outdoorPlace: place.id })
+                          }
                           type="radio"
                           value={place.id}
                         />
@@ -299,12 +358,26 @@ export function EventOccasionStep() {
                 <div className="mt-4 space-y-0">
                   <label className="flex cursor-pointer items-center justify-end gap-3 py-2 text-end text-[13px] text-[#59717A]">
                     <span>{t('bandDetails.occasion.permits.hasPermit')}</span>
-                    <input className="size-4 accent-[#1AA7A1]" name="permit" type="radio" />
+                    <input
+                      checked={draft.permitChoice === 'hasPermit'}
+                      className="size-4 accent-[#1AA7A1]"
+                      name="permit"
+                      onChange={() => updateDraft({ permitChoice: 'hasPermit' })}
+                      type="radio"
+                    />
                   </label>
                   <div className="border-t border-[#E6EFEC] pt-3">
                     <label className="flex cursor-pointer items-center justify-end gap-3 py-2 text-end text-[13px] text-[#59717A]">
                       <span>{t('bandDetails.occasion.permits.needHelp')}</span>
-                      <input className="size-4 accent-[#1AA7A1]" name="permit" type="radio" />
+                      <input
+                        checked={draft.permitChoice === 'needHelp'}
+                        className="size-4 accent-[#1AA7A1]"
+                        name="permit"
+                        onChange={() =>
+                          updateDraft({ permitChoice: 'needHelp' })
+                        }
+                        type="radio"
+                      />
                     </label>
                     <p className="pe-7 text-end text-[11px] text-[#96A5AB]">
                       {t('bandDetails.occasion.permits.helpHint', {

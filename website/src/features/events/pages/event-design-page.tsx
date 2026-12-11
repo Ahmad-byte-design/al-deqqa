@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowRight, LoaderCircle } from 'lucide-react'
-import { PUBLIC_ROUTES } from '@/app/router/routes'
+import { buildLoginUrl, PUBLIC_ROUTES } from '@/app/router/routes'
 import { useAuthStore } from '@/features/auth/store/auth-store'
 import { useCreateBookingMutation } from '@/features/band-details/hooks/use-create-booking-mutation'
 import { AppImage } from '@/shared/components/app-image'
 import { Button } from '@/shared/components/button'
 import { BandCustomizeHero } from '@/shared/components/band-customize-hero'
 import { ReservationPhoneModal } from '@/shared/components/reservation-phone-modal'
+import { apiNumber } from '@/shared/api'
 import type { ApiBand } from '@/shared/api'
 import { addLocalReservation } from '@/features/reservations/data/local-reservations'
 import type { Reservation } from '@/features/reservations/data/reservations-content'
@@ -22,6 +23,7 @@ import { useEventDesignOptions } from '../hooks/use-event-design-options'
 import { useEventProgramOptions } from '../hooks/use-event-program-options'
 import { useEventDesignStore } from '../store/event-design-store'
 import { getEventThemeOptions } from '../data/event-design-content'
+import { buildEventReservationDesign } from '../data/event-reservation-design'
 import { MOCK_BANDS, MOCK_PERFORMANCES } from '../data/event-design-mock-data'
 import { packageFilters } from '@/features/packages/data/packages-content'
 
@@ -30,7 +32,8 @@ function toggleValue(values: string[], id: string): string[] {
 }
 
 export function EventDesignPage() {
-  const { t } = useTranslation('common')
+  const { i18n, t } = useTranslation('common')
+  const location = useLocation()
   const navigate = useNavigate()
   const draft = useEventDesignStore()
   const isAuthenticated = useAuthStore((state) => Boolean(state.accessToken))
@@ -50,27 +53,48 @@ export function EventDesignPage() {
   const selectedOccasion = occasions.find((option) => option.id === draft.occasionId)
   const occasionLabel = selectedOccasion ? (selectedOccasion.label ?? t(selectedOccasion.labelKey)) : ''
 
-  const typeLabels = typeOptions
-    .filter((option) => draft.selectedTypeIds.includes(option.id))
-    .map((option) => option.label ?? t(option.labelKey))
+  const selectedTypeOptions = typeOptions.filter((option) =>
+    draft.selectedTypeIds.includes(option.id),
+  )
+  const typeLabels = selectedTypeOptions.map(
+    (option) => option.label ?? t(option.labelKey),
+  )
 
   const themeOptionsAll = useMemo(() => getEventThemeOptions(draft.selectedTypeIds), [draft.selectedTypeIds])
-  const themeLabels = themeOptionsAll
-    .filter((opt) => draft.selectedThemeIds.includes(opt.id))
-    .map((opt) => t(opt.labelKey))
+  const selectedThemeOptions = themeOptionsAll.filter((opt) =>
+    draft.selectedThemeIds.includes(opt.id),
+  )
+  const themeLabels = selectedThemeOptions.map((opt) => t(opt.labelKey))
 
   const performanceSource = performancesQuery.data?.length ? performancesQuery.data : MOCK_PERFORMANCES
   const selectedPerformances = performanceSource.filter((item) => draft.selectedPerformanceIds.includes(item.id))
   const performanceNames = selectedPerformances.map((item) => item.name)
+  const selectedSongs = (selectedBand?.songs ?? []).filter((song) =>
+    draft.selectedSongIds.includes(song.id),
+  )
+  const selectedAddons = (selectedBand?.addons ?? []).filter(
+    (addon) =>
+      addon.isActive !== false && draft.selectedAddonIds.includes(addon.id),
+  )
 
   const updateDraft = useEventDesignStore((state) => state.updateDraft)
 
-  // If themes were chosen in step 1, ensure performances are selected (no UI change requested)
+  // If themes were chosen in step 1, ensure performances are selected once the
+  // program step is active and the real catalog (not the placeholder) is ready.
   useEffect(() => {
+    if (draft.currentStep !== 'program') return
+    if (performancesQuery.isPlaceholderData) return
     if (draft.selectedThemeIds.length > 0 && draft.selectedPerformanceIds.length === 0 && performanceSource.length > 0) {
       updateDraft({ selectedPerformanceIds: performanceSource.map((p) => p.id) })
     }
-  }, [draft.selectedThemeIds.length, draft.selectedPerformanceIds.length, performanceSource, updateDraft])
+  }, [
+    draft.currentStep,
+    draft.selectedThemeIds.length,
+    draft.selectedPerformanceIds.length,
+    performanceSource,
+    performancesQuery.isPlaceholderData,
+    updateDraft,
+  ])
 
   // (removed auto-sync by theme ids because UI theme ids don't map to backend style ids)
   const canShowSummary = draft.currentStep !== 'preferences'
@@ -108,18 +132,22 @@ export function EventDesignPage() {
   }
 
   const handleBandSelect = (band: ApiBand) => {
-    updateDraft({ selectedBandId: band.id, selectedSongIds: [], selectedAddonIds: [], addonQuantities: {} })
+    updateDraft({
+      selectedBandId: band.id,
+      selectedSongIds: [],
+      selectedAddonIds: [],
+      addonQuantities: {},
+      performanceCustomizations: {},
+    })
   }
 
   const handleSubmit = async () => {
     setFlowError(null)
 
-    // Mock-data flow: allow completion without backend/auth.
-    if (!isAuthenticated || !selectedOccasion?.backendId || !selectedBand?.id) {
-      const mockBookingId = `mock-${Date.now()}`
-      updateDraft({ completedBookingId: mockBookingId })
-      setCreatedBookingId(mockBookingId)
-      setPhoneModalOpen(true)
+    // The review step is the point of confirmation: signed-in customers finish
+    // the request, while visitors are sent to sign in and return to this draft.
+    if (!isAuthenticated) {
+      navigate(buildLoginUrl(`${location.pathname}${location.search}`))
       return
     }
 
@@ -146,18 +174,106 @@ export function EventDesignPage() {
         ? draft.eventDate
         : defaultDateValue
     const startTime = draft.startTime && /^([01]\d|2[0-3]):[0-5]\d$/.test(draft.startTime) ? draft.startTime : '18:00'
-    const venueAddress = draft.venueAddress.trim() || 'دمشق'
+    const venueAddress =
+      [draft.venueAddress.trim(), draft.venueArea.trim()].filter(Boolean).join(' - ') || 'دمشق'
     const venueType = draft.venueType === 'outdoor' ? 'outdoor' : 'indoor'
 
-    const validSongIds = (selectedBand.songs ?? [])
-      .map((song) => song.id)
-      .filter((songId) => draft.selectedSongIds.includes(songId))
-    const validAddons = (selectedBand.addons ?? [])
-      .filter((addon) => addon.isActive !== false && draft.selectedAddonIds.includes(addon.id))
-      .map((addon) => ({
-        addonId: addon.id,
-        quantity: Math.max(1, Number.parseInt(String(draft.addonQuantities[addon.id] ?? 1), 10) || 1),
-      }))
+    const addonQuantity = (id: string) =>
+      Math.max(1, Number.parseInt(String(draft.addonQuantities[id] ?? 1), 10) || 1)
+
+    const validSongIds = selectedSongs.map((song) => song.id)
+    const validAddons = selectedAddons.map((addon) => ({
+      addonId: addon.id,
+      quantity: addonQuantity(addon.id),
+    }))
+
+    const bandPrice = apiNumber(selectedBand?.basePrice) ?? 0
+    const performancesTotal = selectedPerformances.reduce(
+      (sum, performance) => sum + (apiNumber(performance.estimatedPrice) ?? 0),
+      0,
+    )
+    const totalPrice = Math.round(bandPrice + performancesTotal)
+    const locale = i18n.language?.toLowerCase().startsWith('ar')
+      ? 'ar-EG'
+      : 'en-US'
+
+    const design = buildEventReservationDesign({
+      occasion: selectedOccasion
+        ? {
+            label: selectedOccasion.label,
+            labelKey: selectedOccasion.labelKey,
+          }
+        : undefined,
+      types: selectedTypeOptions,
+      themes: selectedThemeOptions,
+      bandName: selectedBand?.name,
+      performances: selectedPerformances.map((performance) => ({
+        name: performance.name,
+        customization: draft.performanceCustomizations[performance.id],
+      })),
+      songs: selectedSongs.map((song) => song.title),
+      addons: selectedAddons.map((addon) => ({
+        name: addon.name,
+        quantity: addonQuantity(addon.id),
+      })),
+      guestCount: String(guestCount),
+      durationMinutes: String(durationMinutes),
+      eventDate,
+      startTime,
+      venueType,
+      venueAddress: draft.venueAddress,
+      venueArea: draft.venueArea,
+      outdoorPlace: draft.outdoorPlace,
+      permitChoice: draft.permitChoice,
+      specialRequest: draft.specialRequest,
+      extraSongRequest: draft.extraSongRequest,
+      locale,
+      t,
+    })
+
+    const reservationBase = {
+      bandNameKey: 'reservations.bands.custom',
+      custom: true,
+      dateKey: 'reservations.dates.tueFeb17',
+      date: eventDate,
+      design,
+      id: '',
+      payable: false,
+      image: {
+        altKey: 'reservations.images.leiali',
+        height: 941,
+        src: '/images/home/bands/leiali-al-sham.png',
+        width: 1672,
+      },
+      locationKey: 'reservations.locations.rifDimashq',
+      location: venueAddress,
+      price: totalPrice,
+      reference: '',
+      status: 'processing' as const,
+      timeKey: 'reservations.times.730pm',
+      time: startTime,
+    } satisfies Omit<Reservation, 'id' | 'reference'> & {
+      id: string
+      reference: string
+    }
+
+    const saveLocalReservation = (bookingId: string) => {
+      addLocalReservation({
+        ...reservationBase,
+        id: bookingId,
+        reference: `#${bookingId.slice(-6).toUpperCase()}`,
+      })
+      updateDraft({ completedBookingId: bookingId })
+      setCreatedBookingId(bookingId)
+      setPhoneModalOpen(true)
+    }
+
+    // Mock catalog fallback: keep the flow usable when the backend cannot
+    // provide an event type or band id.
+    if (!selectedOccasion?.backendId || !selectedBand?.id) {
+      saveLocalReservation(`mock-${Date.now()}`)
+      return
+    }
 
     const designNotes = [
       typeLabels.length ? t('events.design.flow.review.styleNote', { items: typeLabels.join('، ') }) : '',
@@ -184,71 +300,15 @@ export function EventDesignPage() {
         addons: validAddons.length ? validAddons : undefined,
       })
 
-      const reservationBase = {
-        bandNameKey: 'reservations.bands.leiali',
-        bandName: selectedBand?.name?.trim() || 'Customize band',
-        dateKey: 'reservations.dates.tueFeb17',
-        date: eventDate,
-        id: '',
-        payable: false,
-        image: {
-          altKey: 'reservations.images.leiali',
-          alt: selectedBand?.name?.trim() || 'Customize band',
-          height: 941,
-          src: '/images/home/bands/leiali-al-sham.png',
-          width: 1672,
-        },
-        locationKey: 'reservations.locations.rifDimashq',
-        location: venueAddress,
-        price: 0,
-        reference: '',
-        status: 'processing' as const,
-        timeKey: 'reservations.times.730pm',
-        time: startTime,
-      } satisfies Omit<Reservation, 'id' | 'reference'> & { id: string; reference: string }
-
       if (!booking?.id) {
         setFlowError(t('events.design.flow.errors.bookingResponse'))
         return
       }
 
-      addLocalReservation({
-        ...reservationBase,
-        id: booking.id,
-        reference: `#${booking.id.slice(-6).toUpperCase()}`,
-      })
-      updateDraft({ completedBookingId: booking.id })
-      setCreatedBookingId(booking.id)
-      setPhoneModalOpen(true)
+      saveLocalReservation(booking.id)
     } catch {
       // Mock-data fallback: complete the flow even when backend is unavailable.
-      const mockBookingId = `mock-${Date.now()}`
-      addLocalReservation({
-        bandNameKey: 'reservations.bands.leiali',
-        bandName: selectedBand?.name?.trim() || 'Customize band',
-        dateKey: 'reservations.dates.tueFeb17',
-        date: eventDate,
-        deposit: undefined,
-        id: mockBookingId,
-        payable: false,
-        image: {
-          altKey: 'reservations.images.leiali',
-          alt: selectedBand?.name?.trim() || 'Customize band',
-          height: 941,
-          src: '/images/home/bands/leiali-al-sham.png',
-          width: 1672,
-        },
-        locationKey: 'reservations.locations.rifDimashq',
-        location: venueAddress,
-        price: 0,
-        reference: `#${mockBookingId.slice(-6).toUpperCase()}`,
-        status: 'processing',
-        timeKey: 'reservations.times.730pm',
-        time: startTime,
-      })
-      updateDraft({ completedBookingId: mockBookingId })
-      setCreatedBookingId(mockBookingId)
-      setPhoneModalOpen(true)
+      saveLocalReservation(`mock-${Date.now()}`)
     }
   }
 
@@ -401,6 +461,16 @@ export function EventDesignPage() {
                   onChangeAddonQuantity={(id, quantity) => updateDraft({ addonQuantities: { ...draft.addonQuantities, [id]: quantity } })}
                   onTogglePerformance={(id) => updateDraft({ selectedPerformanceIds: toggleValue(draft.selectedPerformanceIds, id) })}
                   onToggleSong={(id) => updateDraft({ selectedSongIds: toggleValue(draft.selectedSongIds, id) })}
+                  onReorderPerformances={(ids) => updateDraft({ selectedPerformanceIds: ids })}
+                  onSavePerformanceCustomization={(performanceId, value) =>
+                    updateDraft({
+                      performanceCustomizations: {
+                        ...draft.performanceCustomizations,
+                        [performanceId]: value,
+                      },
+                    })
+                  }
+                  performanceCustomizations={draft.performanceCustomizations}
                   performances={performancesQuery.data?.length ? performancesQuery.data : MOCK_PERFORMANCES}
                   selectedAddonIds={draft.selectedAddonIds}
                   selectedBandId={draft.selectedBandId}

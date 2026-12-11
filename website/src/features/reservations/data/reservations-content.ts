@@ -8,11 +8,28 @@ export type ReservationStatus =
 
 export type ReservationFilter = 'all' | ReservationStatus
 
+/** One selectable value inside a custom event-design snapshot. */
+export interface ReservationDesignValue {
+  label?: string
+  labelKey?: string
+}
+
+/** A labelled row describing a choice made while designing a custom event. */
+export interface ReservationDesignRow {
+  labelKey: string
+  labelParams?: Record<string, string | number>
+  values: ReservationDesignValue[]
+}
+
 export interface Reservation {
   bandNameKey: string
   bandName?: string
+  /** Custom event-design bookings are grouped under one custom-band title. */
+  custom?: boolean
   dateKey: string
   date?: string
+  /** Snapshot of the event-design wizard, shown in the details panel. */
+  design?: ReservationDesignRow[]
   id: string
   image: {
     altKey: string

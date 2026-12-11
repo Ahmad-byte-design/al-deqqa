@@ -255,6 +255,52 @@ describe('ReservationsPage', () => {
     expect(within(card).getByText('$256')).toBeInTheDocument()
   })
 
+  it('shows custom event designs under the custom band title with details open', () => {
+    reservationsState.data = [
+      {
+        id: 'custom-1',
+        bandNameKey: 'reservations.bands.custom',
+        custom: true,
+        status: 'processing',
+        locationKey: 'reservations.locations.rifDimashq',
+        timeKey: 'reservations.times.730pm',
+        dateKey: 'reservations.dates.tueFeb17',
+        price: 520,
+        reference: '#CUSTOM',
+        design: [
+          {
+            labelKey: 'events.design.sections.style.title',
+            values: [
+              { labelKey: 'packages.filters.type.arabicMiddleEast' },
+            ],
+          },
+          {
+            labelKey: 'events.design.sections.regional.title',
+            values: [{ labelKey: 'packages.filters.theme.shami' }],
+          },
+          {
+            labelKey: 'events.design.flow.summary.performances',
+            values: [{ label: 'زفة شامية' }],
+          },
+        ],
+        image: {
+          src: '/images/home/bands/leiali-al-sham.png',
+          altKey: 'reservations.images.leiali',
+          width: 1672,
+          height: 941,
+        },
+      },
+    ]
+
+    renderPage()
+
+    const card = getCard('فرقة مخصصة')
+    expect(within(card).getByText('تفاصيل التصميم')).toBeInTheDocument()
+    expect(within(card).getByText('عربي وشرق أوسطي')).toBeInTheDocument()
+    expect(within(card).getByText('شامي')).toBeInTheDocument()
+    expect(within(card).getByText('زفة شامية')).toBeInTheDocument()
+  })
+
   it('offers a deposit payment action for confirmed bookings', () => {
     renderPage()
 
